@@ -6,7 +6,6 @@ role: Content Design Lead
 period: "2025"
 team: AI Agents
 status: Complete
-performance_rating: Exceeds expectations
 stats:
   - number: "5×"
     description: Growth in unique tools used by agents after launch
