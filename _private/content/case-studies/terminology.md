@@ -6,7 +6,6 @@ role: Content Designer
 period: "2024–2026"
 status: "Active · 2024–2026"
 strands: 3 active workstreams
-performance_rating: Exceeds expectations
 stats:
   - number: "270k"
     description: Terminology-related issues found in automated scans of live product strings
