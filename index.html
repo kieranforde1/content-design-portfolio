@@ -39,10 +39,6 @@
     .hero-portrait img { display: block; width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 3px solid var(--col-accent-light); }
 
     main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 32px 40px 96px; scroll-margin-top: 80px; }
-    .proof { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 56px; }
-    .proof li { background: rgba(176,120,70,0.07); border: 1.5px solid rgba(176,120,70,0.2); border-radius: 12px; padding: 22px 22px 20px; }
-    .proof-number { display: block; font-family: var(--font-serif); font-weight: 700; font-size: 34px; line-height: 1.1; color: var(--col-primary); margin-bottom: 8px; }
-    .proof-text { font-size: 14px; line-height: 1.5; color: rgba(20,20,20,0.85); }
     .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-primary); margin-bottom: 20px; }
     .project-card { position: relative; background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 32px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(28,43,58,0.10); border-color: rgba(28,43,58,0.18); }
@@ -72,8 +68,7 @@
       .nav-logo { font-size: 18px; white-space: nowrap; }
       .nav-links { gap: 14px; }
       .nav-link { font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; }
-      .proof { grid-template-columns: 1fr; }
-      main { padding: 24px 20px 64px; }
+        main { padding: 24px 20px 64px; }
       .project-card { padding: 22px 20px; }
       footer { padding: 24px 20px; }
     }
@@ -111,18 +106,12 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-  <ul class="proof" aria-label="Key figures">
-    <li><span class="proof-number">200+</span><span class="proof-text">product teams: terminology and standards I build and own at HubSpot</span></li>
-    <li><span class="proof-number">10,000+</span><span class="proof-text">incorrect terms found, 500+ fixed in a manual pilot</span></li>
-    <li><span class="proof-number">30-person</span><span class="proof-text">team led at the Office for National Statistics</span></li>
-  </ul>
-
   <h2 class="section-label" id="selected-work">Selected work</h2>
 
   <article class="project-card">
     <span class="tag">Terminology and AI tooling</span>
     <h3 class="project-title">Terminology governance and AI tooling</h3>
-    <p class="project-desc">I led the programme that turned a terminology checker prototype into a live production system. The first full scan found 10,000+ incorrect terms across the product, and a manual pilot got 500+ fixed. An AI agent now proposes fixes ready to raise as pull requests, and teams are piloting it.</p>
+    <p class="project-desc">I led the programme that turned a terminology checker prototype into a live production system. The first full scan found 10,000+ incorrect terms across the product, and a manual pilot got 500+ fixed. An AI agent now proposes fixes ready to raise as pull requests.</p>
     <a href="terminology-governance-and-ai-tooling.html" class="project-cta">Read the terminology case study →</a>
   </article>
 
