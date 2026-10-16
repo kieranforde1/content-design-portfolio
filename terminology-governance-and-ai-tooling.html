@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminology governance and AI tooling | Kieran Forde</title>
+  <meta name="description" content="An automated terminology governance tool built into engineering's production systems, with an AI agent and Claude skills on top, across a product organisation of 200+ teams. A content design case study." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --col-accent: #B07846;
+      --col-accent-light: #D4A56A;
+      --col-primary: #1C2B3A;
+      --col-cream: #F7F4EF;
+      --col-neutral: #141414;
+      --col-muted: #8FA8B5;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); background: var(--col-cream); color: var(--col-neutral); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100; background: var(--col-primary);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 60px;
+    }
+    .nav-logo { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: #fff; font-weight: 700; text-decoration: none; }
+    .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-muted); text-decoration: none; }
+    .nav-link:hover { color: #fff; }
+
+    /* HERO */
+    .hero { background: var(--col-primary); padding: 72px 40px 100px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px;
+      background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .hero-breadcrumb { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 20px; }
+    .hero-breadcrumb a { color: var(--col-accent-light); text-decoration: none; }
+    .hero-breadcrumb a:hover { text-decoration: underline; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 700; font-style: italic; color: #fff; line-height: 1.12; margin-bottom: 20px; }
+    .hero-subtitle { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.85); max-width: 700px; line-height: 1.6; margin-bottom: 36px; }
+    .hero-meta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px 32px; }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
+    .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+    /* BODY */
+    .page-body { max-width: 860px; margin: 0 auto; padding: 56px 40px 120px; }
+    .section { margin-bottom: 64px; scroll-margin-top: 80px; }
+    .section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 700; font-style: italic; color: var(--col-primary); line-height: 1.25; margin-bottom: 20px; }
+    .sub-title { font-size: 18px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 32px 0 10px; scroll-margin-top: 80px; }
+    .prose { font-size: 16px; line-height: 1.75; color: rgba(20,20,20,0.85); }
+    .prose p { margin-bottom: 16px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 700; color: var(--col-neutral); }
+    .prose ul { margin: 0 0 16px 22px; }
+    .prose li { margin-bottom: 8px; }
+    .prose a { color: var(--col-primary); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .prose a:hover { color: var(--col-accent); }
+    .glance { background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 28px 12px; }
+    .glance p { margin-bottom: 16px; }
+    .demo-link { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--col-primary); background: rgba(176,120,70,0.12); border-radius: 8px; padding: 10px 16px; text-decoration: none; }
+    .demo-link:hover { background: rgba(176,120,70,0.24); }
+    figure.visual { margin: 28px 0; }
+    figure.visual img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1.5px solid rgba(28,43,58,0.1); background: #fff; }
+    figure.embed { margin: 28px 0; border-radius: 10px; border: 1.5px solid rgba(28,43,58,0.1); overflow: hidden; background: #fff; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    .compare { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+    .compare th, .compare td { text-align: left; padding: 12px 14px; border: 1.5px solid rgba(28,43,58,0.1); vertical-align: top; }
+    .compare th { background: rgba(28,43,58,0.06); font-weight: 700; }
+
+    footer { background: var(--col-neutral); padding: 32px 40px; }
+    .footer-note { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .footer-note a { color: rgba(255,255,255,0.85); }
+
+    @media (max-width: 720px) {
+      nav, .hero { padding-left: 20px; padding-right: 20px; }
+      .page-body { padding: 40px 20px 80px; }
+      footer { padding: 24px 20px; }
+      .glance { padding: 20px 18px 8px; }
+    }
+    :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
+    nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
+    .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
+    .skip-link:focus { top: 0; }
+
+    /* Embedded visual: inconsistent labelling. Everything is scoped to .il. */
+    .il {
+      --il-ink: #1b2a41; --il-muted: #4a5568; --il-bar: #2b2f36; --il-accent: #e0a43b; --il-border: #c9d3e3;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--il-ink); max-width: 920px; margin: 0 auto; padding: 16px; background: #fff;
+    }
+    .il-title { font-size: 1.25rem; font-weight: 700; margin: 0 0 24px; }
+    .il-block + .il-block { margin-top: 36px; }
+    .il-block-title { font-size: 1rem; font-weight: 700; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--il-border); }
+    .il-intro { margin: 0 0 16px; font-size: 0.9375rem; line-height: 1.4; }
+    .il-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+    .il-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .il-list--rows { grid-template-columns: 1fr; gap: 14px; }
+    .il-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+    .il-row .il-means { margin: 0; }
+    .il-bigword { font-size: 2rem; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 14px; }
+    .il-where { margin: 0 0 8px; font-size: 0.8125rem; font-weight: 600; color: var(--il-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .il-means { margin: 10px 0 0; padding-left: 12px; border-left: 4px solid var(--il-accent); font-size: 0.9375rem; line-height: 1.4; }
+    .il-menu { background: var(--il-bar); color: #fff; border-radius: 6px; padding: 8px; font-size: 0.8125rem; min-height: 132px; }
+    .il-menu-head { margin: 4px 10px 8px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #c3c8d1; }
+    .il-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+    .il-menu li { padding: 8px 10px; border-radius: 4px; }
+    .il-menu li.is-word { background: rgba(255, 255, 255, 0.14); font-weight: 700; text-decoration: underline; }
+    .il-menu--nav li.is-word { border-left: 4px solid var(--il-accent); padding-left: 6px; }
+    .il-card { background: #fff; border: 1.5px solid var(--il-border); border-radius: 8px; padding: 14px 16px; font-size: 0.875rem; min-height: 132px; }
+    .il-card-title { margin: 0 0 10px; font-size: 1rem; font-weight: 700; }
+    .il-card p { margin: 0 0 12px; }
+    .il-card-name { font-weight: 700; }
+    .il-bar { display: flex; align-items: center; gap: 8px; background: var(--il-bar); color: #fff; border-radius: 6px; padding: 7px 12px; min-height: 46px; font-size: 0.8125rem; flex-wrap: wrap; }
+    .il-spacer { flex: 1 1 auto; }
+    .il-status { text-decoration: underline; font-weight: 700; }
+    .il-btn { display: inline-block; padding: 7px 14px; border-radius: 5px; font-weight: 600; border: 1.5px solid #9aa1ad; white-space: nowrap; }
+    .il-btn--solid { background: #fff; color: var(--il-ink); border-color: #fff; }
+    .il-foot { margin: 28px 0 0; font-size: 0.8125rem; color: var(--il-muted); }
+    @media (max-width: 760px) {
+      .il-list--3 { grid-template-columns: 1fr; }
+      .il-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Kieran Forde</a>
+  <a href="index.html" class="nav-link">Selected work</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-breadcrumb"><a href="index.html">Selected work</a> · Terminology and AI tooling</p>
+    <h1 class="hero-title">Terminology governance and AI tooling</h1>
+    <p class="hero-subtitle">I built an automated terminology governance tool and worked with engineering to integrate it into HubSpot's production systems, making content checks an unavoidable part of product updates. I then built an AI agent and Claude skills on top of it, so anyone at HubSpot can check their own work.</p>
+    <dl class="hero-meta-row">
+      <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Owner and content design lead</dd></div>
+      <div class="meta-item"><dt class="meta-label">Scope</dt><dd class="meta-value">A product organisation of 200+ teams</dd></div>
+      <div class="meta-item"><dt class="meta-label">When</dt><dd class="meta-value">2025 to present</dd></div>
+      <div class="meta-item"><dt class="meta-label">Worked with</dt><dd class="meta-value">Engineering partners, product designers, product managers and content design colleagues</dd></div>
+      <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Lovable, Supabase, Claude, Claude Code, Cursor, GitHub</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="page-body" id="main-content" tabindex="-1">
+
+  <section class="section" id="at-a-glance" aria-labelledby="h-glance">
+    <h2 class="section-title" id="h-glance">At a glance</h2>
+    <div class="prose glance">
+      <p><strong>The problem.</strong> The same word meant different things in different parts of the product, and no one could find the inconsistencies across 200+ teams' code, let alone fix them.</p>
+      <p><strong>What I did.</strong> Built a terminology checker prototype, then led work with engineering to make it production tooling that finds and fixes incorrect terms in code. I then built an AI agent and Claude skills on top of the same services.</p>
+      <p><strong>The result.</strong> A full scan flagged over 10,000 instances of incorrect terms across all product code. I ran a manual pilot that fixed 500+ issues in 2 weeks. Now teams can set up automated content checks on their PRs to stop any bad terminology being added to the product, and use my AI agent to spot and fix any existing content debt.</p>
+      <p><a class="demo-link" href="https://terminology-prototype.vercel.app/">Try the demo version of my prototype</a></p>
+    </div>
+    <figure class="visual">
+      <img src="images/terminology/terminology01.png" width="2640" height="2292" loading="lazy" alt="Screenshot of the Terminology checker tool, showing issues found, a filter to navigate issues by product area, and a table showing terms flagged by the tool, with recommendations to fix them." />
+    </figure>
+  </section>
+
+  <section class="section" id="the-problem" aria-labelledby="h-problem">
+    <h2 class="section-title" id="h-problem">The problem</h2>
+    <div class="prose">
+      <p>In daily use, customers see the same word used for different things, and different words used for the same things. There were also hundreds of instances of old or deprecated terms being used. This made the product harder to understand, especially in new areas like AI, where customers were still building their mental model. There was a terminology database of approved and banned terms, but very few people working on the product referenced it.</p>
+    </div>
+
+    <figure class="embed">
+<figure class="il" style="margin:0 auto">
+<figcaption class="il-title">Example: Inconsistent labelling</figcaption>
+
+<section class="il-block" aria-labelledby="il-b1">
+<h3 class="il-block-title" id="il-b1">Same word, different things</h3>
+<p class="il-bigword">“Account”</p>
+<ul class="il-list il-list--3">
+  <li>
+    <p class="il-where">Profile menu</p>
+    <div class="il-menu" role="group" aria-label="Example 1: profile menu">
+      <ul>
+        <li class="is-word">Account</li>
+        <li>Notifications</li>
+        <li>Sign out</li>
+      </ul>
+    </div>
+    <p class="il-means">Means your own login and settings</p>
+  </li>
+
+  <li>
+    <p class="il-where">Company record</p>
+    <div class="il-card" role="group" aria-label="Example 2: company record">
+      <h4 class="il-card-title">Account</h4>
+      <p class="il-card-name">Northwind Traders</p>
+      <span class="il-btn il-btn--solid" style="border-color:#9aa1ad">Edit</span>
+    </div>
+    <p class="il-means">Means a company you sell to</p>
+  </li>
+
+  <li>
+    <p class="il-where">Billing page</p>
+    <div class="il-menu il-menu--nav" role="group" aria-label="Example 3: billing menu">
+      <p class="il-menu-head">Billing</p>
+      <ul>
+        <li class="is-word">Account</li>
+        <li>Invoices</li>
+        <li>Payment methods</li>
+      </ul>
+    </div>
+    <p class="il-means">Means your subscription and invoices</p>
+  </li>
+</ul>
+</section>
+
+<section class="il-block" aria-labelledby="il-b2">
+<h3 class="il-block-title" id="il-b2">Different words, same thing</h3>
+<p class="il-intro">All three toolbars mean the same thing: everything is saved and there is nothing left to do. The buttons are identical. Only the label changes.</p>
+<ul class="il-list il-list--rows">
+  <li class="il-row">
+    <div class="il-bar" role="group" aria-label="Toolbar 1: says no unsaved changes">
+      <span class="il-status"><span aria-hidden="true">✓ </span>No unsaved changes</span>
+      <span class="il-spacer"></span>
+      <span class="il-btn">Preview</span>
+      <span class="il-btn il-btn--solid">Update</span>
+    </div>
+    <p class="il-means">Here, it says “No unsaved changes”.</p>
+  </li>
+
+  <li class="il-row">
+    <div class="il-bar" role="group" aria-label="Toolbar 2: says all changes saved">
+      <span class="il-status">All changes saved</span>
+      <span class="il-spacer"></span>
+      <span class="il-btn">Preview</span>
+      <span class="il-btn il-btn--solid">Update</span>
+    </div>
+    <p class="il-means">Here, it says “All changes saved”.</p>
+  </li>
+
+  <li class="il-row">
+    <div class="il-bar" role="group" aria-label="Toolbar 3: says saved">
+      <span class="il-status">Saved</span>
+      <span class="il-spacer"></span>
+      <span class="il-btn">Preview</span>
+      <span class="il-btn il-btn--solid">Update</span>
+    </div>
+    <p class="il-means">Here, it just says “Saved”.</p>
+  </li>
+</ul>
+</section>
+
+<p class="il-foot">Illustrative mock-ups.</p>
+</figure>
+    </figure>
+  </section>
+
+  <section class="section" id="the-system" aria-labelledby="h-system">
+    <h2 class="section-title" id="h-system">The system: terminology checks built into engineering's tools</h2>
+    <div class="prose">
+      <p>After a detailed <a href="#discovery">discovery</a>, <a href="#prototype">prototyping</a>, and <a href="#manual-pilot">pilot phase</a>, I got buy-in to lead a programme to build my tooling into HubSpot’s engineering stack. I wrote the requirements and worked with a backend engineer to build it, then I tested and managed the rollout of the tool. I also audited and improved the terminology database so the checker would run against a list people could trust.</p>
+      <p>The system detects issues, then creates pull requests that put fixes where engineers already work. Its first full scan flagged over 10,000 instances of incorrect terms across all product code.</p>
+    </div>
+    <!-- Image: Terminology02. Held back: the supplied screenshot shows internal tool names and usernames. Add the redacted file at images/terminology/terminology02.png.
+         Alt: Screenshot of a GitHub pull request comment, showing the tool detecting a banned term and suggesting a replacement. -->
+  </section>
+
+  <section class="section" id="strategy" aria-labelledby="h-strategy">
+    <h2 class="section-title" id="h-strategy">Strategy: making good content unavoidable</h2>
+    <div class="prose">
+      <p>My approach set the template for the content design team strategy: good content should be an unavoidable part of how HubSpot designs and builds, not something people have to remember. That meant building content design infrastructure we could build on top of, rather than a series of one-off tools.</p>
+      <p>In practice, this meant:</p>
+      <ul>
+        <li>Creating definitive sources of information that people and AI could reference, like a database of approved and banned terms</li>
+        <li>Working with engineering to build back-end services that reference these sources.</li>
+        <li>Building agents and skills on top of central information sources and back-end services, so that when we make changes, they show up everywhere.</li>
+        <li>We could make our infrastructure open to everyone at HubSpot, so teams can build their own checks on top of terminology.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="the-ai-agent" aria-labelledby="h-agent">
+    <h2 class="section-title" id="h-agent">The AI agent: from finding issues to proposing fixes</h2>
+    <div class="prose">
+      <p>I built an agent that uses those internal services to review a text string, a code change or a whole repository for terminology issues and propose the fix, ready to raise as a pull request. Teams are piloting it.</p>
+    </div>
+    <!-- Image: Terminology03. Held back: the supplied screenshot shows an internal repository name and file path. Add the redacted file at images/terminology/terminology03.png.
+         Alt: The AI agent reviewing a code change and proposing a replacement term, with the reason. -->
+  </section>
+
+  <section class="section" id="ai-design-tools" aria-labelledby="h-tools">
+    <h2 class="section-title" id="h-tools">Building a suite of AI design tools</h2>
+    <div class="prose">
+      <p>The UX team at HubSpot was encouraging designers to switch to Claude Design and Claude Code to get their work done. I identified Claude Skills as a great way to scale our content design guidance and make sure that any new content generated by these AI tools would meet high content design standards.</p>
+      <p>I built Claude skills covering terminology and accessibility, and set the template for more skills covering grammar and voice and tone. The skills are used across a product organisation of 200+ teams, so designers, PMs and engineers can check their own work before it reaches review.</p>
+      <p>I also built a skill testing tool for the Content Design team. It evaluates skills using sample content, then records its decision-making process so that a person can review and decide whether the skill acted correctly. Based on this, our team could evaluate the success and “false alarm” rate of any new skills compared to existing ones, and generate feedback for AI tools to improve the skill design. My testing tool was adopted by the rest of the content design team.</p>
+      <p><a class="demo-link" href="https://content-design-skills-tester.vercel.app/">Try a demo of the skill testing tool</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="contract" aria-labelledby="h-contract">
+    <h2 class="section-title" id="h-contract">Ending a $1M contract and owning the term database</h2>
+    <div class="prose">
+      <p>The checker's results, and the working relationship I had built with engineering, opened up a new opportunity to stop paying a third-party to host our terminology tool and to build our own tool in-house.</p>
+      <p>I led the evaluation and requirements process that ended a 3-year, $1M third-party contract with that third party. I also oversaw the build of the new tool.</p>
+      <p>This unlocked:</p>
+      <ul>
+        <li><strong>A new term database on internal systems.</strong> Built to replace the third-party tool.</li>
+        <li>More content design infrastructure that other teams could build on top of, making good content part of our default processes.</li>
+        <li><strong>More control.</strong> That control meant we could automate more fixes directly in code.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="how-i-got-there" aria-labelledby="h-how">
+    <h2 class="section-title" id="h-how">How I got there</h2>
+    <div class="prose">
+      <p>Four steps took the idea from interviews to engineering buy-in.</p>
+    </div>
+    <h3 class="sub-title" id="discovery">Discovery: teams wanted to help but lacked tooling</h3>
+    <div class="prose">
+      <p>I interviewed 8 people across 6 product lines. I learned that teams wanted to document and check their terminology, but the process was heavy and only worked when a content designer happened to be in the right conversation. That doesn't work across 200+ teams.</p>
+    </div>
+    <h3 class="sub-title" id="workshop-toolkit">Workshop toolkit: a 60-minute session anyone can run</h3>
+    <div class="prose">
+      <p>I designed a self-serve workshop that any PM, designer or engineer could run without a content designer. Across pilots with three teams, one 60-minute session identified 27 terms. I presented the results to design leadership and secured Director+ support for a 2025 rollout.</p>
+    </div>
+    <h3 class="sub-title" id="prototype">Prototype: showing it worked before asking for engineering time</h3>
+    <div class="prose">
+      <p>Following the workshop rollout, I decided to explore how I might build a more automated way to surface and fix inconsistencies. I built a script to export content strings from hundreds of code repositories, then used Lovable and Claude Code to build an app that checked those strings against our terminology database. It loaded product text through an internal API, compared it with the approved terms, and grouped findings by severity: fix, caution, review and document.</p>
+    </div>
+    <h3 class="sub-title" id="manual-pilot">Manual pilot: teams acted when the report was specific</h3>
+    <div class="prose">
+      <p>I used the prototype to scan live product text and sent 22 reports to product owners across a sample of teams. In response, they fixed 500+ issues. It showed that teams act when the evidence is clear and sent to the person who owns the area. It also showed the limit: every scan needed me to run it by hand, so I made the case for building the checker into engineering's own tools, creating pull requests to fix the code directly from the report.</p>
+    </div>
+  </section>
+
+  <section class="section" id="what-i-learned" aria-labelledby="h-learned">
+    <h2 class="section-title" id="h-learned">What I learned</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Make good design choices unavoidable.</strong> Guidance that people have to remember gets skipped. Checks built into the tools they already use don’t.</li>
+        <li><strong>Stop new problems and clear the backlog at the same time.</strong> I built checks on pull requests to stop bad terms getting in, and an agent to work through problems already in the product.</li>
+        <li><strong>Prove it with a prototype before asking for engineering time.</strong> A working tool with real results was a much easier case than a proposal.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="related-work" aria-labelledby="h-related">
+    <h2 class="section-title" id="h-related">Related work</h2>
+    <div class="prose">
+      <!-- These two pages are not published yet, so they are plain text. Link them when they go live. -->
+      <ul>
+        <li><strong>AI agents and conversational UX:</strong> the naming conventions and terms that the checker enforces in AI products.</li>
+        <li><strong>Design systems:</strong> component guidelines written to be read by engineers and AI agents.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-note">Kieran Forde · Senior Content Designer · <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/">LinkedIn</a></p>
+</footer>
+
+</body>
+</html>

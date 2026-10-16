@@ -1,83 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kieran Forde — Senior Content Designer</title>
+  <title>Kieran Forde | Senior Content Designer</title>
+  <meta name="description" content="Portfolio of Kieran Forde, a senior content designer: product content, content systems and AI tooling." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --col-accent: #B07846;
       --col-accent-light: #D4A56A;
       --col-primary: #1C2B3A;
       --col-cream: #F7F4EF;
+      --col-neutral: #141414;
       --col-muted: #8FA8B5;
-      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
       --font-serif: 'Playfair Display', Georgia, serif;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--font-sans);
-      background: var(--col-primary);
-      color: var(--col-cream);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); background: var(--col-cream); color: var(--col-neutral); min-height: 100vh; display: flex; flex-direction: column; }
+
+    nav { position: sticky; top: 0; z-index: 100; background: var(--col-primary); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 60px; }
+    .nav-logo { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: #fff; font-weight: 700; text-decoration: none; }
+    .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none; }
+
+    .hero { background: var(--col-primary); padding: 80px 40px 100px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px; background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%); }
+    .hero-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+    .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 12px; }
+    .hero-title { font-family: var(--font-serif); font-style: italic; font-size: clamp(34px, 5vw, 54px); line-height: 1.12; color: #fff; margin-bottom: 20px; }
+    .hero-body { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.85); max-width: 560px; }
+    .hero-portrait img { display: block; width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 3px solid var(--col-accent-light); }
+
+    main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 32px 40px 96px; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-primary); margin-bottom: 20px; }
+    .project-card { display: block; background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 32px; text-decoration: none; color: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(28,43,58,0.10); border-color: rgba(28,43,58,0.18); }
+    .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; background: rgba(176,120,70,0.12); color: var(--col-primary); margin-bottom: 14px; }
+    .project-title { font-family: var(--font-serif); font-style: italic; font-size: 26px; line-height: 1.2; color: var(--col-primary); margin-bottom: 10px; }
+    .project-desc { font-size: 15px; line-height: 1.65; color: rgba(20,20,20,0.82); margin-bottom: 14px; }
+    .project-cta { font-size: 13px; font-weight: 700; color: var(--col-primary); }
+
+    footer { background: var(--col-neutral); padding: 32px 40px; }
+    .footer-note { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .footer-note a { color: rgba(255,255,255,0.9); }
+
+    @media (max-width: 720px) {
+      nav, .hero { padding-left: 20px; padding-right: 20px; }
+      .hero { padding-top: 48px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+      .hero-portrait { order: -1; }
+      .hero-portrait img { width: 120px; height: 120px; }
+      main { padding: 24px 20px 64px; }
+      .project-card { padding: 22px 20px; }
+      footer { padding: 24px 20px; }
     }
-    main { max-width: 640px; width: 100%; }
-    .name {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 700;
-      font-size: 22px;
-      margin-bottom: 40px;
-    }
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--col-accent-light);
-      margin-bottom: 12px;
-    }
-    h1 {
-      font-size: clamp(30px, 6vw, 44px);
-      line-height: 1.15;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-    p { font-size: 17px; line-height: 1.6; color: #dfe6ea; margin-bottom: 32px; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; }
-    a.btn {
-      display: inline-block;
-      font-size: 15px;
-      font-weight: 600;
-      padding: 12px 22px;
-      border-radius: 6px;
-      text-decoration: none;
-      border: 2px solid var(--col-accent-light);
-    }
-    a.primary { background: var(--col-accent-light); color: var(--col-primary); }
-    a.secondary { color: var(--col-cream); }
-    a.btn:hover { background: #fff; border-color: #fff; color: var(--col-primary); }
-    a.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
+    nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
+    .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
+    .skip-link:focus { top: 0; }
   </style>
 </head>
 <body>
-  <main id="main-content">
-    <p class="name" aria-hidden="true" style="margin-bottom:40px;color:var(--col-cream)">Kieran Forde</p>
-    <p class="eyebrow">Senior Content Designer</p>
-    <h1>Portfolio under construction</h1>
-    <p>I'm updating my portfolio and it isn't ready to share just yet. In the meantime, you can find my work history on LinkedIn or get in touch by email.</p>
-    <div class="links">
-      <a class="btn primary" href="https://www.linkedin.com/in/kieranforde/">View my LinkedIn profile</a>
-      <a class="btn secondary" href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Kieran Forde</a>
+  <a href="#main-content" class="nav-link">Selected work</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Senior Content Designer</p>
+      <h1 class="hero-title">Content design that works at scale.</h1>
+      <p class="hero-body">I've spent ten years designing product content, building content systems, and leading teams, at a national statistics institute, a product startup, and HubSpot. Here's a selection of the work I'm most proud of.</p>
     </div>
-  </main>
+    <div class="hero-portrait">
+      <img src="images/portrait.jpg" alt="Kieran Forde" width="200" height="200" />
+    </div>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <h2 class="section-label">Selected work</h2>
+
+  <a href="terminology-governance-and-ai-tooling.html" class="project-card">
+    <span class="tag">Terminology and AI tooling</span>
+    <h3 class="project-title">Terminology governance and AI tooling</h3>
+    <p class="project-desc">A full scan flagged over 10,000 instances of incorrect terms across all product code. A manual pilot got 500+ issues fixed. An AI agent now proposes the fix, ready to raise as a pull request, and teams are piloting it.</p>
+    <span class="project-cta">Read the case study →</span>
+  </a>
+</main>
+
+<footer>
+  <p class="footer-note">Kieran Forde · Senior Content Designer · <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/">LinkedIn</a></p>
+</footer>
+
 </body>
 </html>
