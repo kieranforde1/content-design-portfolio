@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kieran Forde | Senior Content Designer</title>
-  <meta name="description" content="Portfolio of Kieran Forde, a senior content designer: product content, content systems and AI tooling." />
+  <title>Kieran Forde | Senior Content Designer: content systems and AI workflows</title>
+  <meta name="description" content="Kieran Forde is a senior content designer with over 10 years' experience, building the content systems and AI workflows that keep product language consistent across 200+ product teams." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
@@ -26,24 +26,34 @@
 
     nav { position: sticky; top: 0; z-index: 100; background: var(--col-primary); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 60px; }
     .nav-logo { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: #fff; font-weight: 700; text-decoration: none; }
-    .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+    .nav-link:hover { border-bottom-color: var(--col-accent-light); }
 
     .hero { background: var(--col-primary); padding: 80px 40px 100px; position: relative; overflow: hidden; }
     .hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px; background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%); }
     .hero-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
     .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 12px; }
-    .hero-title { font-family: var(--font-serif); font-style: italic; font-size: clamp(34px, 5vw, 54px); line-height: 1.12; color: #fff; margin-bottom: 20px; }
-    .hero-body { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.85); max-width: 560px; }
+    .hero-title { font-family: var(--font-serif); font-style: italic; font-size: clamp(28px, 4vw, 42px); line-height: 1.2; color: #fff; margin-bottom: 20px; }
+    .hero-body { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.85); max-width: 600px; }
     .hero-portrait img { display: block; width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 3px solid var(--col-accent-light); }
 
-    main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 32px 40px 96px; }
+    main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 32px 40px 96px; scroll-margin-top: 80px; }
+    .proof { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 56px; }
+    .proof li { background: rgba(176,120,70,0.07); border: 1.5px solid rgba(176,120,70,0.2); border-radius: 12px; padding: 22px 22px 20px; }
+    .proof-number { display: block; font-family: var(--font-serif); font-weight: 700; font-size: 34px; line-height: 1.1; color: var(--col-primary); margin-bottom: 8px; }
+    .proof-text { font-size: 14px; line-height: 1.5; color: rgba(20,20,20,0.85); }
     .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-primary); margin-bottom: 20px; }
-    .project-card { display: block; background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 32px; text-decoration: none; color: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .project-card { position: relative; background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 32px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(28,43,58,0.10); border-color: rgba(28,43,58,0.18); }
     .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; background: rgba(176,120,70,0.12); color: var(--col-primary); margin-bottom: 14px; }
     .project-title { font-family: var(--font-serif); font-style: italic; font-size: 26px; line-height: 1.2; color: var(--col-primary); margin-bottom: 10px; }
     .project-desc { font-size: 15px; line-height: 1.65; color: rgba(20,20,20,0.82); margin-bottom: 14px; }
-    .project-cta { font-size: 13px; font-weight: 700; color: var(--col-primary); }
+    .project-cta { font-size: 14px; font-weight: 700; color: var(--col-primary); text-decoration: none; }
+    .project-cta::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+    .project-card:hover .project-cta { text-decoration: underline; text-underline-offset: 3px; }
+    .project-card:focus-within { outline: 2px solid var(--col-accent); outline-offset: 3px; }
+    .project-cta:focus-visible { outline: none; }
 
     .coming-soon { margin-top: 20px; padding: 24px 28px; border: 1.5px dashed rgba(28,43,58,0.3); border-radius: 12px; color: rgba(20,20,20,0.82); }
     .coming-title { font-size: 16px; font-weight: 700; color: var(--col-primary); margin-bottom: 6px; }
@@ -59,6 +69,10 @@
       .hero-inner { grid-template-columns: 1fr; gap: 28px; }
       .hero-portrait { order: -1; }
       .hero-portrait img { width: 120px; height: 120px; }
+      .nav-logo { font-size: 18px; white-space: nowrap; }
+      .nav-links { gap: 14px; }
+      .nav-link { font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; }
+      .proof { grid-template-columns: 1fr; }
       main { padding: 24px 20px 64px; }
       .project-card { padding: 22px 20px; }
       footer { padding: 24px 20px; }
@@ -76,31 +90,42 @@
 
 <nav aria-label="Main">
   <a href="index.html" class="nav-logo">Kieran Forde</a>
-  <a href="#main-content" class="nav-link">Selected work</a>
+  <div class="nav-links">
+    <a href="#selected-work" class="nav-link">Selected work</a>
+    <!-- PLACEHOLDER: add the CV PDF at cv/kieran-forde-cv.pdf (or change this path). The link returns a 404 until the file exists. -->
+    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a href="mailto:kieranforde1@gmail.com" class="nav-link">Contact</a>
+  </div>
 </nav>
 
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-text">
       <p class="hero-eyebrow">Senior Content Designer</p>
-      <h1 class="hero-title">Content design that works at scale.</h1>
-      <p class="hero-body">I've spent ten years designing product content, building content systems, and leading teams, at a national statistics institute, a product startup, and HubSpot. Here's a selection of the work I'm most proud of.</p>
+      <h1 class="hero-title">I build the content systems and AI workflows that keep product language consistent across 200+ product teams.</h1>
+      <p class="hero-body">Senior content designer with over 10 years' experience. At HubSpot I'm in the design systems team. Before that I led a 30-person content design and publishing team at the Office for National Statistics, and took a content analytics product from concept to market.</p>
     </div>
     <div class="hero-portrait">
-      <img src="images/portrait.jpg" alt="Kieran Forde" width="200" height="200" />
+      <img src="images/portrait.jpg" alt="Portrait of Kieran Forde: a smiling man with a short beard, wearing a navy t-shirt, against an orange background." width="200" height="200" />
     </div>
   </div>
 </header>
 
 <main id="main-content" tabindex="-1">
-  <h2 class="section-label">Selected work</h2>
+  <ul class="proof" aria-label="Key figures">
+    <li><span class="proof-number">200+</span><span class="proof-text">product teams: terminology and standards I build and own at HubSpot</span></li>
+    <li><span class="proof-number">10,000+</span><span class="proof-text">incorrect terms found, 500+ fixed in a manual pilot</span></li>
+    <li><span class="proof-number">30-person</span><span class="proof-text">team led at the Office for National Statistics</span></li>
+  </ul>
 
-  <a href="terminology-governance-and-ai-tooling.html" class="project-card">
+  <h2 class="section-label" id="selected-work">Selected work</h2>
+
+  <article class="project-card">
     <span class="tag">Terminology and AI tooling</span>
     <h3 class="project-title">Terminology governance and AI tooling</h3>
-    <p class="project-desc">A full scan flagged over 10,000 instances of incorrect terms across all product code. A manual pilot got 500+ issues fixed. An AI agent now proposes the fix, ready to raise as a pull request, and teams are piloting it.</p>
-    <span class="project-cta">Read the case study →</span>
-  </a>
+    <p class="project-desc">I led the programme that turned a terminology checker prototype into a live production system. The first full scan found 10,000+ incorrect terms across the product, and a manual pilot got 500+ fixed. An AI agent now proposes fixes ready to raise as pull requests, and teams are piloting it.</p>
+    <a href="terminology-governance-and-ai-tooling.html" class="project-cta">Read the terminology case study →</a>
+  </article>
 
   <div class="coming-soon" role="note">
     <h3 class="coming-title">More case studies are on the way</h3>
@@ -109,7 +134,7 @@
 </main>
 
 <footer>
-  <p class="footer-note">Kieran Forde · Senior Content Designer · <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+  <p class="footer-note">Kieran Forde · Senior Content Designer · Contact: <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
 </footer>
 
 </body>
