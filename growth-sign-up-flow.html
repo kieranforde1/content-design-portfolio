@@ -80,7 +80,35 @@
     .footer-note { font-size: 12px; color: rgba(255,255,255,0.7); }
     .footer-note a { color: rgba(255,255,255,0.85); }
 
+    /* Growth01: before and after sign-up comparison */
+    .flow { margin: 32px 0; }
+    .flow-title { font-family: var(--font-serif); font-style: italic; font-size: 24px; line-height: 1.25; color: var(--col-primary); margin-bottom: 8px; }
+    .flow-intro { font-size: 15px; line-height: 1.6; color: rgba(20,20,20,0.85); margin-bottom: 24px; }
+    .flow-group { margin-bottom: 36px; }
+    .flow-label { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 8px; }
+    .flow-label.before { background: rgba(176,120,70,0.16); color: #6B3F14; }
+    .flow-label.after { background: rgba(14,122,134,0.14); color: #0A5560; }
+    .flow-heading { font-size: 17px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 0 0 4px; }
+    .flow-note { font-size: 14px; color: rgba(20,20,20,0.75); margin-bottom: 16px; }
+    .flow-grid { list-style: none; display: grid; gap: 16px; }
+    .flow-grid.before { grid-template-columns: repeat(2, 1fr); }
+    .flow-grid.after { grid-template-columns: repeat(6, 1fr); }
+    .flow-grid.after .flow-card { grid-column: span 2; }
+    .flow-grid.after .flow-card:nth-child(n+4) { grid-column: span 3; }
+    .flow-card { background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .flow-shot { display: block; border-bottom: 1.5px solid rgba(28,43,58,0.12); background: #fff; }
+    .flow-shot img { display: block; width: 100%; height: auto; }
+    .flow-shot:hover img { opacity: 0.92; }
+    .flow-text { padding: 16px 18px 18px; background: rgba(28,43,58,0.04); flex: 1; }
+    .flow-card-title { font-size: 16px; font-weight: 700; color: var(--col-primary); line-height: 1.3; margin: 0 0 8px; }
+    .flow-quote { font-size: 14px; font-weight: 600; line-height: 1.5; color: #0A5560; margin-bottom: 8px; }
+    .flow-desc { font-size: 14px; line-height: 1.55; color: rgba(20,20,20,0.85); }
+    .flow-full { font-size: 14px; }
+    .flow-full a { color: var(--col-primary); text-underline-offset: 3px; }
+
     @media (max-width: 720px) {
+      .flow-grid.before, .flow-grid.after { grid-template-columns: 1fr; }
+      .flow-grid.after .flow-card, .flow-grid.after .flow-card:nth-child(n+4) { grid-column: auto; }
       nav, .hero { padding-left: 20px; padding-right: 20px; }
       .page-body { padding: 40px 20px 80px; }
       footer { padding: 24px 20px; }
@@ -135,8 +163,92 @@
       <p>Larger HubSpot customers speak to a sales rep when they sign up. Someone listens to their goals, then shows how HubSpot can help. Smaller customers sign up through the website, without a person to help them see the value of the product. In user testing, I saw they were frustrated at having to sign up before they could see what the software could do.</p>
       <p>The old flow asked a lot of questions without explaining why. Only 23.8% of website visitors completed it, and 80% of the people who dropped out left on the first page. Of those who did sign up, 70% went on to do nothing in the product. I interviewed customers one-to-one across the different use case groups we were designing for. This helped me understand their pain points and the beats I had to hit in my new sign-up journey.</p>
     </div>
-    <figure class="visual">
-      <img src="images/Growth01.webp" width="2000" height="952" loading="lazy" alt="Before and after comparison of HubSpot's sign-up flow. Before: four sparse screens (account, industry, company name, role), each labelled with a pain point such as no reason given. After: five cropped screens that explain why we ask, show proof, reassure, play back earlier answers and end on a recommended deals template." />
+    <figure class="flow" aria-labelledby="flow-title" aria-describedby="flow-desc">
+      <p class="sr-only" id="flow-desc">Before and after comparison of HubSpot's sign-up flow. Before: four sparse screens (account, industry, company name, role), each labelled with a pain point such as no reason given. After: five cropped screens that explain why we ask, show proof, reassure, play back earlier answers and end on a recommended deals template.</p>
+      <h3 class="flow-title" id="flow-title">Making sign-up feel more like a conversation</h3>
+      <p class="flow-intro">Only 23.8% of visitors from the website completed sign-up, and 80% of drop-offs happened on the first page. 70% of people who did sign up did nothing afterwards.</p>
+      <div class="flow-group">
+        <span class="flow-label before">Before</span>
+        <h4 class="flow-heading">Asking for a lot but explaining very little</h4>
+        <p class="flow-note">Discovery interviews showed us some important pain points in the sign-up journey.</p>
+        <ul class="flow-grid before">
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-before-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-before-1.webp" width="1264" height="752" loading="lazy" alt="Create your free account screen with Continue with Google and Sign up with Microsoft buttons and an email address field." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h5 class="flow-card-title">No motivation to continue</h5>
+          <p class="flow-desc">The first screen asks for an email address but says nothing about what HubSpot will do for you.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-before-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-before-2.webp" width="1264" height="752" loading="lazy" alt="Sign-up screen asking What industry are you in?, with an industry field and a Next button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h5 class="flow-card-title">No reason given</h5>
+          <p class="flow-desc">Each question arrives without explaining why it’s being asked or how the answer will be used.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-before-3.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-before-3.webp" width="1264" height="752" loading="lazy" alt="Sign-up screen asking What is your company’s name?, with a company name field and a Next button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h5 class="flow-card-title">Effort builds without payoff</h5>
+          <p class="flow-desc">Questions keep coming, so the effort grows while the benefit stays unclear.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-before-4.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-before-4.webp" width="1264" height="752" loading="lazy" alt="Screen asking Which of these sounds most like you?, with three options about experience with a CRM, beside an illustration of two people at a laptop." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h5 class="flow-card-title">Answers don’t seem to help</h5>
+          <p class="flow-desc">By the end, it isn’t clear that the answers will lead to a better start.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+      <div class="flow-group">
+        <span class="flow-label after">After</span>
+        <h4 class="flow-heading">Helping people understand how we’re getting them closer to their goal</h4>
+        <ul class="flow-grid after">
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-after-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-after-1.webp" width="1264" height="752" loading="lazy" alt="Sign-up screen reading Hello! Tell us about you. First, which industry is your company in?, with industry options such as Marketing and advertising and Real estate." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h5 class="flow-card-title">Say why we ask</h5>
+          <p class="flow-quote">“We’ll use this to show you useful templates to help you get started faster.”</p>
+          <p class="flow-desc">Industry comes first, and the reason for asking sits under the question.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-after-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-after-2.webp" width="1264" height="752" loading="lazy" alt="Sign-up screen with a note about a marketing and advertising company’s result above the question How many people work for your company?, with company size options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h5 class="flow-card-title">Proof that matches</h5>
+          <p class="flow-quote">“Marketing and advertising company M&amp;C Saatchi increased their marketing-qualified leads 200% using HubSpot.”</p>
+          <p class="flow-desc">The next question shows proof for the industry they just chose, as effort starts to build.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-after-3.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-after-3.webp" width="1264" height="752" loading="lazy" alt="Sign-up screen asking In your role as owner, what do you mostly work on?, with options such as Sales, Marketing and Customer service." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h5 class="flow-card-title">Reassure, don’t restrict</h5>
+          <p class="flow-quote">“Whatever you choose, you’ll still have access to every part of HubSpot.”</p>
+          <p class="flow-desc">Research showed friction around whether this might restrict options later on. The question has a callback to a past answer.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-after-4.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-after-4.webp" width="1264" height="752" loading="lazy" alt="Sign-up screen asking What’s your top sales goal right now?, with options Close more deals, Understand how my business is performing and Improve my business processes." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h5 class="flow-card-title">Goals follow role</h5>
+          <p class="flow-quote">“Choose your main priority and we’ll show you how HubSpot can help.”</p>
+          <p class="flow-desc">The goal options relate to the role they picked, so the question feels relevant.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-after-5.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-after-5.webp" width="1264" height="752" loading="lazy" alt="Template screen reading Try the Track and close more deals template, beside a preview of a deals table." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h5 class="flow-card-title">Goal sets the start</h5>
+          <p class="flow-quote">“Try the track and close more deals template.”</p>
+          <p class="flow-desc">Their goal picks the use case template that sets where they start.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+      <p class="flow-full"><a href="images/Growth01.webp" target="_blank" rel="noopener noreferrer">View the full before and after image<span class="sr-only"> (opens in a new tab)</span></a></p>
     </figure>
     <div class="prose">
       <p>I set the vision and principles for a flow that works more like a good sales conversation:</p>
