@@ -43,6 +43,7 @@
     .project-card { position: relative; background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 32px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(28,43,58,0.10); border-color: rgba(28,43,58,0.18); }
     .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; background: rgba(176,120,70,0.12); color: var(--col-primary); margin-bottom: 14px; }
+    .project-card + .project-card { margin-top: 20px; }
     .project-title { font-family: var(--font-serif); font-style: italic; font-size: 26px; line-height: 1.2; color: var(--col-primary); margin-bottom: 10px; }
     .project-desc { font-size: 15px; line-height: 1.65; color: rgba(20,20,20,0.82); margin-bottom: 14px; }
     .project-cta { font-size: 14px; font-weight: 700; color: var(--col-primary); text-decoration: none; }
@@ -113,6 +114,13 @@
     <h3 class="project-title">Terminology governance and AI tooling</h3>
     <p class="project-desc">I led the programme that turned a terminology checker prototype into a live production system. The first full scan found 10,000+ incorrect terms across the product, and a manual pilot got 500+ fixed. An AI agent now proposes fixes ready to raise as pull requests.</p>
     <a href="terminology-governance-and-ai-tooling.html" class="project-cta">Read the terminology case study →</a>
+  </article>
+
+  <article class="project-card">
+    <span class="tag">Growth</span>
+    <h3 class="project-title">Growth: sign-up flow redesign</h3>
+    <p class="project-desc">A sign-up flow redesign that showed a statistically significant 25% increase in activation in early experiments, and a use case content framework that helped tailor sign-up for a range of industries and roles.</p>
+    <a href="growth-sign-up-flow.html" class="project-cta">Read the sign-up flow case study →</a>
   </article>
 
   <div class="coming-soon" role="note">
