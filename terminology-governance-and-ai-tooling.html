@@ -46,7 +46,8 @@
     .hero-breadcrumb a:hover { text-decoration: underline; }
     .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 700; font-style: italic; color: #fff; line-height: 1.12; margin-bottom: 20px; }
     .hero-subtitle { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.85); max-width: 700px; line-height: 1.6; margin-bottom: 36px; }
-    .hero-meta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px 32px; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+    .hero-meta-row .meta-item { max-width: 460px; }
     .meta-item { display: flex; flex-direction: column; gap: 4px; }
     .meta-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
     .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
@@ -147,10 +148,7 @@
     <p class="hero-subtitle">I built an automated terminology governance tool and worked with engineering to integrate it into HubSpot's production systems, making content checks an unavoidable part of product updates. I then built an AI agent and Claude skills on top of it, so anyone at HubSpot can check their own work.</p>
     <dl class="hero-meta-row">
       <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Owner and content design lead</dd></div>
-      <div class="meta-item"><dt class="meta-label">Scope</dt><dd class="meta-value">A product organisation of 200+ teams</dd></div>
-      <div class="meta-item"><dt class="meta-label">When</dt><dd class="meta-value">2025 to present</dd></div>
-      <div class="meta-item"><dt class="meta-label">Worked with</dt><dd class="meta-value">Engineering partners, product designers, product managers and content design colleagues</dd></div>
-      <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Lovable, Supabase, Claude, Claude Code, Cursor, GitHub</dd></div>
+      <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Lovable, Claude, Claude Code, Cursor, Supabase, GitHub</dd></div>
     </dl>
   </div>
 </header>

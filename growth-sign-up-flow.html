@@ -46,7 +46,8 @@
     .hero-breadcrumb a:hover { text-decoration: underline; }
     .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 700; font-style: italic; color: #fff; line-height: 1.12; margin-bottom: 20px; }
     .hero-subtitle { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.85); max-width: 700px; line-height: 1.6; margin-bottom: 36px; }
-    .hero-meta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px 32px; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+    .hero-meta-row .meta-item { max-width: 460px; }
     .meta-item { display: flex; flex-direction: column; gap: 4px; }
     .meta-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
     .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
@@ -134,8 +135,6 @@
     <p class="hero-subtitle">I led the redesign of HubSpot's main sign-up flow. It plays back what people tell us, as a sales rep would, and a use case content framework I built kept the language consistent through to onboarding. Early experiments showed a statistically significant 25% increase in activation.</p>
     <dl class="hero-meta-row">
       <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Content designer, Growth team</dd></div>
-      <div class="meta-item"><dt class="meta-label">When</dt><dd class="meta-value">2022 to 2024</dd></div>
-      <div class="meta-item"><dt class="meta-label">Worked with</dt><dd class="meta-value">Product designers and go-to-market teams</dd></div>
       <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Figma</dd></div>
     </dl>
   </div>
