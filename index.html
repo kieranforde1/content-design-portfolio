@@ -8,7 +8,7 @@
   <meta name="description" content="Kieran Forde is a senior content designer with over 10 years' experience, building the content systems and AI workflows that keep product language consistent across 200+ product teams." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --col-accent: #B07846;
@@ -17,15 +17,15 @@
       --col-cream: #F7F4EF;
       --col-neutral: #141414;
       --col-muted: #8FA8B5;
-      --font-sans: 'Plus Jakarta Sans', sans-serif;
-      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Roboto', system-ui, sans-serif;
+      --font-serif: 'Cutive', Georgia, serif;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--font-sans); background: var(--col-cream); color: var(--col-neutral); min-height: 100vh; display: flex; flex-direction: column; }
+    body { font-family: var(--font-sans); font-weight: 300; background: var(--col-cream); color: var(--col-neutral); min-height: 100vh; display: flex; flex-direction: column; }
 
     nav { position: sticky; top: 0; z-index: 100; background: var(--col-primary); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 60px; }
-    .nav-logo { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: #fff; font-weight: 700; text-decoration: none; }
+    .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
     .nav-links { display: flex; align-items: center; gap: 28px; }
     .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
     .nav-link:hover { border-bottom-color: var(--col-accent-light); }
@@ -33,8 +33,8 @@
     .hero { background: var(--col-primary); padding: 80px 40px 100px; position: relative; overflow: hidden; }
     .hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px; background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%); }
     .hero-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
-    .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 12px; }
-    .hero-title { font-family: var(--font-serif); font-style: italic; font-size: clamp(28px, 4vw, 42px); line-height: 1.2; color: #fff; margin-bottom: 20px; }
+    .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 20px; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(28px, 4vw, 42px); line-height: 1.3; color: #fff; margin-bottom: 20px; }
     .hero-body { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.85); max-width: 600px; }
     .hero-portrait img { display: block; width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 3px solid var(--col-accent-light); }
 
@@ -42,9 +42,9 @@
     .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-primary); margin-bottom: 20px; }
     .project-card { position: relative; background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 32px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(28,43,58,0.10); border-color: rgba(28,43,58,0.18); }
-    .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; background: rgba(176,120,70,0.12); color: var(--col-primary); margin-bottom: 14px; }
+    .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; background: rgba(176,120,70,0.12); color: var(--col-primary); margin-bottom: 18px; }
     .project-card + .project-card { margin-top: 20px; }
-    .project-title { font-family: var(--font-serif); font-style: italic; font-size: 26px; line-height: 1.2; color: var(--col-primary); margin-bottom: 10px; }
+    .project-title { font-family: var(--font-serif); font-size: 26px; line-height: 1.3; color: var(--col-primary); margin-bottom: 10px; }
     .project-desc { font-size: 15px; line-height: 1.65; color: rgba(20,20,20,0.82); margin-bottom: 14px; }
     .project-cta { font-size: 14px; font-weight: 700; color: var(--col-primary); text-decoration: none; }
     .project-cta::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }

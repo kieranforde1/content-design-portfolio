@@ -8,7 +8,7 @@
   <meta name="description" content="How I defined plain-language concepts, names and structure for HubSpot's AI agent builder, then tested them with users." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --col-accent: #B07846;
@@ -17,12 +17,12 @@
       --col-cream: #F7F4EF;
       --col-neutral: #141414;
       --col-muted: #8FA8B5;
-      --font-sans: 'Plus Jakarta Sans', sans-serif;
-      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Roboto', system-ui, sans-serif;
+      --font-serif: 'Cutive', Georgia, serif;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--font-sans); background: var(--col-cream); color: var(--col-neutral); }
+    body { font-family: var(--font-sans); font-weight: 300; background: var(--col-cream); color: var(--col-neutral); }
 
     /* NAV */
     nav {
@@ -30,7 +30,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 40px; height: 60px;
     }
-    .nav-logo { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: #fff; font-weight: 700; text-decoration: none; }
+    .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
     .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-muted); text-decoration: none; }
     .nav-link:hover { color: #fff; }
 
@@ -41,10 +41,10 @@
       background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%);
     }
     .hero-inner { max-width: 860px; margin: 0 auto; }
-    .hero-breadcrumb { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 20px; }
+    .hero-breadcrumb { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
     .hero-breadcrumb a { color: var(--col-accent-light); text-decoration: none; }
     .hero-breadcrumb a:hover { text-decoration: underline; }
-    .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 700; font-style: italic; color: #fff; line-height: 1.12; margin-bottom: 20px; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 400; color: #fff; line-height: 1.2; margin-bottom: 24px; }
     .hero-subtitle { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.85); max-width: 700px; line-height: 1.6; margin-bottom: 36px; }
     .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
     .hero-meta-row .meta-item { max-width: 460px; }
@@ -55,7 +55,7 @@
     /* BODY */
     .page-body { max-width: 860px; margin: 0 auto; padding: 56px 40px 120px; }
     .section { margin-bottom: 64px; scroll-margin-top: 80px; }
-    .section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 700; font-style: italic; color: var(--col-primary); line-height: 1.25; margin-bottom: 20px; }
+    .section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--col-primary); line-height: 1.3; margin-bottom: 20px; }
     .sub-title { font-size: 18px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 32px 0 10px; scroll-margin-top: 80px; }
     .prose { font-size: 16px; line-height: 1.75; color: rgba(20,20,20,0.85); }
     .prose p { margin-bottom: 16px; }
@@ -142,7 +142,7 @@
     .rule-col.not .rule-box { border-color: #E0663A; }
     .rule-col.say .rule-box { border-color: #0E7A86; }
     /* Matrix embed (scoped) */
-    .ajm { --fg:#1f2933; --muted:#5b6770; --line:#d9dee3; --soft:#f4f6f8; --accent:#c2410c; --accent-soft:#fff3ec; --focus:#1d4ed8; font: 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color: var(--fg); padding: 24px 20px 28px; max-width: 920px; margin: 0 auto; }
+    .ajm { --fg:#1f2933; --muted:#5b6770; --line:#d9dee3; --soft:#f4f6f8; --accent:#c2410c; --accent-soft:#fff3ec; --focus:#1d4ed8; font: 16px/1.5 Roboto, system-ui, -apple-system, "Segoe UI",sans-serif; color: var(--fg); padding: 24px 20px 28px; max-width: 920px; margin: 0 auto; }
     .ajm *, .ajm *::before, .ajm *::after { box-sizing: border-box; }
     .ajm .ajm-title { font-size: 1.5rem; line-height: 1.25; margin: 0 0 8px; font-weight: 800; }
     .ajm .intro { color: var(--muted); margin: 0 0 20px; max-width: 68ch; font-size: 0.9375rem; }
@@ -166,10 +166,10 @@
     .ajm .body ul { margin: 0; padding-left: 1.1em; }
     .ajm .body li { margin: 0 0 4px; }
     .ajm .body p { margin: 0 0 10px; }
-    .ajm .quote { border-left: 3px solid var(--accent); padding-left: 12px; font-style: italic; margin: 0 0 10px; }
+    .ajm .quote { border-left: 3px solid var(--accent); padding-left: 12px; margin: 0 0 10px; }
     .ajm .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
     .ajm .meta span { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: .8125rem; }
-    .ajm .eg li { font-style: italic; }
+    .ajm .eg li { }
 
     @media (max-width: 720px) {
       .cm-grid { display: flex; flex-direction: column; gap: 12px; }
