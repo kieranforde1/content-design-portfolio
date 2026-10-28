@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product bridges demo</title>
+<style>
+:root{
+  --bg:#ffffff;--ink:#1d1f23;--ink-2:#545b67;--ink-3:#7b828e;
+  --line:#e3e6ea;--line-2:#cfd4da;--surface:#f5f6f8;--frame:#ffffff;
+  --bar:#1f2a37;--bar-2:#3a4655;--skel:#eaedf0;--scrim:rgba(16,24,40,.45);
+  --btn:#1d1f23;--on-btn:#ffffff;
+  --a:#15803d;--a-soft:#e5f4ea;--b:#1d5fd6;--b-soft:#e7effc;--f:#7c3aed;--f-soft:#f0e9fd;
+  --shadow:0 10px 28px rgba(16,24,40,.16);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417;--ink:#eceef1;--ink-2:#b0b6c0;--ink-3:#868d98;
+    --line:#2b3037;--line-2:#3a4049;--surface:#1a1d22;--frame:#1c1f24;
+    --bar:#0c1015;--bar-2:#2a323c;--skel:#2a2f36;--scrim:rgba(0,0,0,.6);
+    --btn:#eceef1;--on-btn:#121417;
+    --a:#4ade80;--a-soft:#14301f;--b:#7aa8ff;--b-soft:#172741;--f:#b794ff;--f-soft:#2a1d45;
+    --shadow:0 10px 28px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417;--ink:#eceef1;--ink-2:#b0b6c0;--ink-3:#868d98;
+  --line:#2b3037;--line-2:#3a4049;--surface:#1a1d22;--frame:#1c1f24;
+  --bar:#0c1015;--bar-2:#2a323c;--skel:#2a2f36;--scrim:rgba(0,0,0,.6);
+  --btn:#eceef1;--on-btn:#121417;
+  --a:#4ade80;--a-soft:#14301f;--b:#7aa8ff;--b-soft:#172741;--f:#b794ff;--f-soft:#2a1d45;
+  --shadow:0 10px 28px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+.formula{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.part{text-align:left;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;background:var(--frame);padding:10px 12px;cursor:pointer}
+.part b{display:block;font-size:15px;color:var(--c)}
+.part span{display:block;font-size:13px;color:var(--ink-2);line-height:1.4;margin-top:2px}
+.part[aria-pressed="true"]{background:var(--cs);border-color:var(--c)}
+.part:focus-visible,.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.p-a{--c:var(--a);--cs:var(--a-soft)}.p-b{--c:var(--b);--cs:var(--b-soft)}.p-f{--c:var(--f);--cs:var(--f-soft)}
+
+.tabs{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface);margin-bottom:12px}
+.tabs button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--frame);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+.frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--frame)}
+.appbar{height:44px;background:var(--bar);display:flex;align-items:center;gap:14px;padding:0 14px}
+.logo{width:22px;height:22px;border-radius:6px;background:var(--bar-2)}
+.nb{height:6px;width:56px;border-radius:3px;background:var(--bar-2)}
+.av{margin-left:auto;width:24px;height:24px;border-radius:50%;background:var(--bar-2)}
+.stage{position:relative;min-height:340px;padding:20px}
+.sk{display:block;height:8px;border-radius:4px;background:var(--skel)}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:16px 1.5fr 1fr 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .box{height:14px;width:14px;border-radius:3px;background:var(--skel)}
+
+.cta{display:inline-block;border:0;border-radius:8px;background:var(--btn);color:var(--on-btn);padding:9px 16px 11px;font-size:14px;font-weight:600;cursor:default;white-space:nowrap}
+.ghost{display:inline-block;width:110px;height:38px;border-radius:8px;border:1px solid var(--line-2)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);margin-bottom:16px}
+.banner .msg{flex:1 1 220px;font-size:15px}
+.banner .x{width:20px;height:20px;color:var(--ink-3)}
+
+.split{display:grid;grid-template-columns:150px 1fr;gap:20px}
+.side{display:grid;gap:12px;align-content:start;padding-top:4px}
+.empty{border:1px dashed var(--line-2);border-radius:12px;padding:24px;text-align:center}
+.blob{width:56px;height:56px;border-radius:50%;background:var(--skel);margin:0 auto 12px}
+.h{font-size:18px;font-weight:600;margin:0 0 10px;line-height:1.35}
+.ticks{list-style:none;margin:0 auto 16px;padding:0;display:grid;gap:8px;text-align:left;max-width:420px;font-size:14px}
+.ticks li{display:flex;gap:8px;align-items:flex-start}
+.ticks svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--ink-3)}
+
+.scrim{position:absolute;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:100%;max-width:420px;background:var(--frame);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.m-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px 6px}
+.m-head .h{margin:0}
+.m-head svg{flex:none;width:18px;height:18px;color:var(--ink-3);margin-top:4px}
+.m-body{padding:6px 18px 4px}
+.m-body .ticks{margin:0;max-width:none}
+.m-foot{display:flex;justify-content:flex-end;padding:14px 18px 18px}
+
+.t{border-radius:2px;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-skip-ink:none;transition:opacity .15s,background .15s}
+.t-a{--c:var(--a);--cs:var(--a-soft)}.t-b{--c:var(--b);--cs:var(--b-soft)}.t-f{--c:var(--f);--cs:var(--f-soft)}
+.focus-a .t:not(.t-a),.focus-b .t:not(.t-b),.focus-f .t:not(.t-f){opacity:.35;text-decoration-color:transparent}
+.focus-a .t-a,.focus-b .t-b,.focus-f .t-f{background:var(--cs)}
+.focus-a .cta .t-a,.focus-b .cta .t-b,.focus-f .cta .t-f{background:transparent}
+
+.below{margin-top:12px}
+.when{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.rule{margin:0;font-size:14px;color:var(--ink-2)}
+.foot{margin:16px 0 0;font-size:12px;color:var(--ink-3)}
+
+@media (max-width:600px){
+  .part{padding:8px 10px}
+  .part b{font-size:14px}
+  .part span{font-size:12px}
+  .split{grid-template-columns:1fr}
+  .side{display:none}
+  .row{grid-template-columns:16px 1fr 1fr}
+  .row span:last-child{display:none}
+  .stage{min-height:400px;padding:16px}
+}
+@media (max-width:420px){
+  .part span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+  <h2 class="sr">Interactive demo of the product bridge copy formula, action, benefit and feature, applied to four microapp components.</h2>
+
+  <div class="formula" role="group" aria-label="Highlight a part of the formula">
+    <button type="button" class="part p-a" data-part="a" aria-pressed="false"><b>Action</b><span>What the user should do. “Create” or “Share”, not “Learn more”.</span></button>
+    <button type="button" class="part p-b" data-part="b" aria-pressed="false"><b>Benefit</b><span>How HubSpot makes the task they’re on better.</span></button>
+    <button type="button" class="part p-f" data-part="f" aria-pressed="false"><b>Feature</b><span>Where the bridge goes, described rather than just named.</span></button>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Component">
+    <button type="button" role="tab" id="tab-button" aria-controls="stage" data-tab="button" aria-selected="true">Button</button>
+    <button type="button" role="tab" id="tab-banner" aria-controls="stage" data-tab="banner" aria-selected="false" tabindex="-1">Banner</button>
+    <button type="button" role="tab" id="tab-empty" aria-controls="stage" data-tab="empty" aria-selected="false" tabindex="-1">Empty state</button>
+    <button type="button" role="tab" id="tab-modal" aria-controls="stage" data-tab="modal" aria-selected="false" tabindex="-1">Modal</button>
+  </div>
+
+  <div class="frame" id="frame">
+    <div class="appbar" aria-hidden="true"><span class="logo"></span><span class="nb"></span><span class="nb"></span><span class="av"></span></div>
+    <div class="stage" id="stage" role="tabpanel" aria-labelledby="tab-button"></div>
+  </div>
+
+  <div class="below" aria-live="polite">
+    <p class="when" id="when"></p>
+    <p class="rule" id="rule"></p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  function t(part, text){ return '<span class="t t-' + part + '">' + text + '</span>'; }
+  var TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var X = '<svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  var ROWS = '<div aria-hidden="true">' + [0,1,2,3].map(function(i){
+    var w = [["70%","55%","60%"],["85%","40%","75%"],["60%","65%","50%"],["75%","50%","70%"]][i];
+    return '<div class="row"><span class="box"></span><span class="sk" style="width:' + w[0] + '"></span><span class="sk" style="width:' + w[1] + '"></span><span class="sk" style="width:' + w[2] + '"></span></div>';
+  }).join("") + '</div>';
+
+  var TABS = {
+    button: {
+      html:
+        '<div class="card" aria-hidden="true"><span class="sk" style="width:40%;height:12px"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:86%"></span><span class="sk" style="width:90%"></span><span class="sk" style="width:60%"></span></div>' +
+        '<div class="actions"><span class="ghost" aria-hidden="true"></span><span class="cta">' + t("a","Create") + ' ' + t("b","free") + ' ' + t("f","landing page") + '</span></div>',
+      when: "Use a button when the bridge is intuitive. After someone generates landing page content, a button to create the page is enough on its own.",
+      rule: "Keep button copy short, simple and direct. If all three parts don’t fit, drop the benefit, as long as the page around it makes the value clear."
+    },
+    banner: {
+      html:
+        '<div class="banner"><span class="msg">' + t("b","Connect with website visitors in real time, for free") + '</span><span class="cta">' + t("a","Add") + ' ' + t("f","live chat") + '</span>' + X + '</div>' + ROWS,
+      when: "Use a banner when you need a little more space for benefits.",
+      rule: "The message carries the benefit. The button carries the action and the feature, so people know where it goes. Don’t repeat words between the two."
+    },
+    empty: {
+      html:
+        '<div class="split"><div class="side" aria-hidden="true"><span class="sk" style="width:80%"></span><span class="sk" style="width:65%"></span><span class="sk" style="width:72%"></span><span class="sk" style="width:58%"></span></div>' +
+        '<div class="empty"><div class="blob" aria-hidden="true"></div>' +
+        '<p class="h">' + t("b","Connect with website visitors") + ' ' + t("f","using live chat") + '</p>' +
+        '<ul class="ticks">' +
+          '<li>' + TICK + t("b","Convert new leads and close deals in real time") + '</li>' +
+          '<li>' + TICK + t("b","Offer instant customer support") + '</li>' +
+          '<li>' + TICK + t("b","Use chat automation to give fast replies to common questions") + '</li>' +
+        '</ul>' +
+        '<span class="cta">' + t("a","Add") + ' ' + t("f","live chat to your website") + '</span></div></div>',
+      when: "Use an empty state when you need more room to explain the jump from the microapp to a bigger feature.",
+      rule: "A heading that connects the benefit to the feature, three or four specific benefits, and a button that starts with an action. The bullets start with verbs, but they’re benefits. They describe what the feature lets people do. The only action we ask for is the button."
+    },
+    modal: {
+      html:
+        '<div aria-hidden="true">' + ROWS + '</div>' +
+        '<div class="scrim"><div class="modal" role="dialog" aria-label="Example modal">' +
+          '<div class="m-head"><p class="h">' + t("b","Schedule meetings faster") + '</p>' + X.replace('class="x"','') + '</div>' +
+          '<div class="m-body"><ul class="ticks">' +
+            '<li>' + TICK + '<span>' + t("f","Meeting scheduler") + ' ' + t("b","lets leads book meetings at times that work for both of you") + '</span></li>' +
+            '<li>' + TICK + t("b","Avoid back-and-forth emails and keep your calendar full") + '</li>' +
+            '<li>' + TICK + t("b","Sync with your calendar, for free") + '</li>' +
+          '</ul></div>' +
+          '<div class="m-foot"><span class="cta">' + t("a","Set up") + ' ' + t("f","your meeting scheduler") + '</span></div>' +
+        '</div></div>',
+      when: "Use a modal, like an empty state, when you need more room to explain the jump to a bigger feature.",
+      rule: "It follows the same structure as an empty state. A heading led by the benefit, three or four specific benefits, and a button that starts with an action. Again, the bullets start with verbs but they’re benefits. The only action we ask for is the button."
+    }
+  };
+
+  var S = { tab: "button", focus: null };
+
+  var frame = document.getElementById("frame");
+  var stage = document.getElementById("stage");
+  var when = document.getElementById("when");
+  var rule = document.getElementById("rule");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var parts = Array.prototype.slice.call(document.querySelectorAll(".part"));
+
+  function render(){
+    var d = TABS[S.tab];
+    tabs.forEach(function(b){
+      var on = b.getAttribute("data-tab") === S.tab;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    stage.setAttribute("aria-labelledby", "tab-" + S.tab);
+    stage.innerHTML = d.html;
+    when.textContent = d.when;
+    rule.textContent = d.rule;
+    parts.forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-part") === S.focus)); });
+    frame.classList.remove("focus-a","focus-b","focus-f");
+    if (S.focus) frame.classList.add("focus-" + S.focus);
+  }
+
+  tabs.forEach(function(b, i){
+    b.addEventListener("click", function(){ S.tab = b.getAttribute("data-tab"); render(); });
+    b.addEventListener("keydown", function(e){
+      var dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      var n = tabs[(i + dir + tabs.length) % tabs.length];
+      S.tab = n.getAttribute("data-tab"); render(); n.focus();
+    });
+  });
+  parts.forEach(function(b){
+    b.addEventListener("click", function(){
+      var p = b.getAttribute("data-part");
+      S.focus = S.focus === p ? null : p;
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growth: onboarding and self-serve help | Kieran Forde</title>
+  <meta name="description" content="Content design on HubSpot's Growth team: guided tours and empty states that raised first-time feature use by 14%, a help tool redesign and microapp journeys." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --col-accent: #B07846;
+      --col-accent-light: #D4A56A;
+      --col-primary: #1C2B3A;
+      --col-cream: #F7F4EF;
+      --col-neutral: #141414;
+      --col-muted: #8FA8B5;
+      --font-sans: 'Roboto', system-ui, sans-serif;
+      --font-serif: 'Cutive', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); font-weight: 300; background: var(--col-cream); color: var(--col-neutral); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100; background: var(--col-primary);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 60px;
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
+    .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-muted); text-decoration: none; }
+    .nav-link:hover { color: #fff; }
+
+    /* HERO */
+    .hero { background: var(--col-primary); padding: 72px 40px 100px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px;
+      background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .hero-breadcrumb { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
+    .hero-breadcrumb a { color: var(--col-accent-light); text-decoration: none; }
+    .hero-breadcrumb a:hover { text-decoration: underline; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 400; color: #fff; line-height: 1.2; margin-bottom: 24px; }
+    .hero-subtitle { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.85); max-width: 700px; line-height: 1.6; margin-bottom: 36px; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+    .hero-meta-row .meta-item { max-width: 460px; }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
+    .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+    /* BODY */
+    .page-body { max-width: 860px; margin: 0 auto; padding: 56px 40px 120px; }
+    .section { margin-bottom: 64px; scroll-margin-top: 80px; }
+    .section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--col-primary); line-height: 1.3; margin-bottom: 20px; }
+    .sub-title { font-size: 18px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 32px 0 10px; scroll-margin-top: 80px; }
+    .prose { font-size: 16px; line-height: 1.75; color: rgba(20,20,20,0.85); }
+    .prose p { margin-bottom: 16px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 700; color: var(--col-neutral); }
+    .prose ul { margin: 0 0 16px 22px; }
+    .prose li { margin-bottom: 8px; }
+    .prose a { color: var(--col-primary); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .prose a:hover { color: var(--col-accent); }
+    .glance { background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 28px 12px; }
+    .glance p { margin-bottom: 16px; }
+    .demo-link { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--col-primary); background: rgba(176,120,70,0.12); border-radius: 8px; padding: 10px 16px; text-decoration: none; }
+    .demo-link:hover { background: rgba(176,120,70,0.24); }
+    figure.visual { margin: 28px 0; }
+    figure.visual img { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid rgba(28,43,58,0.45); box-shadow: 0 8px 28px rgba(28,43,58,0.16); background: #fff; }
+    figure.embed { margin: 28px 0; border-radius: 10px; border: 1.5px solid rgba(28,43,58,0.1); overflow: hidden; background: #fff; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    .compare { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+    .compare th, .compare td { text-align: left; padding: 12px 14px; border: 1.5px solid rgba(28,43,58,0.1); vertical-align: top; }
+    .compare th { background: rgba(28,43,58,0.06); font-weight: 700; }
+
+    footer { background: var(--col-neutral); padding: 32px 40px; }
+    .footer-note { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .footer-note a { color: rgba(255,255,255,0.85); }
+
+    /* Growth visuals: cropped screens with real captions */
+    .flow { margin: 32px 0; }
+    .flow-group { margin-bottom: 32px; }
+    .flow-group:last-of-type { margin-bottom: 16px; }
+    .flow-label { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 8px; }
+    .flow-label.before { background: rgba(176,120,70,0.16); color: #6B3F14; }
+    .flow-label.after, .flow-label.path { background: rgba(14,122,134,0.14); color: #0A5560; }
+    .flow-heading { font-size: 17px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 0 0 4px; }
+    .flow-note { font-size: 14px; color: rgba(20,20,20,0.75); margin-bottom: 16px; }
+    .flow-grid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .flow-grid .flow-card.wide { grid-column: 1 / -1; }
+    .flow-card { background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .flow-shot { display: block; border-bottom: 1.5px solid rgba(28,43,58,0.12); background: #fff; }
+    .flow-shot img { display: block; width: 100%; height: auto; }
+    .flow-shot:hover img { opacity: 0.92; }
+    .flow-text { padding: 16px 18px 18px; background: rgba(28,43,58,0.04); flex: 1; }
+    .flow-card-title { font-size: 16px; font-weight: 700; color: var(--col-primary); line-height: 1.3; margin: 0 0 8px; }
+    .flow-quote { font-size: 14px; font-weight: 600; line-height: 1.5; color: #0A5560; margin-bottom: 8px; }
+    .flow-desc { font-size: 14px; line-height: 1.55; color: rgba(20,20,20,0.85); }
+    .flow-foot { font-size: 13px; color: rgba(20,20,20,0.7); margin-top: 8px; }
+    .flow-full { font-size: 14px; margin-top: 8px; }
+    .flow-full a { color: var(--col-primary); text-underline-offset: 3px; }
+
+    @media (max-width: 720px) {
+      .flow-grid { grid-template-columns: 1fr; }
+      nav, .hero { padding-left: 20px; padding-right: 20px; }
+      .page-body { padding: 40px 20px 80px; }
+      footer { padding: 24px 20px; }
+      .glance { padding: 20px 18px 8px; }
+    }
+    :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
+    nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
+    .skip-link:focus { top: 0; }
+
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Kieran Forde</a>
+  <a href="index.html" class="nav-link">Selected work</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-breadcrumb"><a href="index.html">Selected work</a> · Growth</p>
+    <h1 class="hero-title">Growth: onboarding and self-serve help</h1>
+    <p class="hero-subtitle">In HubSpot's Growth team, I designed the onboarding and help journeys that got people to value faster. My guided tours raised first-time feature use by 14%, and my help tool redesign took self-service from 28.9% to 51.8%.</p>
+    <dl class="hero-meta-row">
+      <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Content designer, Growth team</dd></div>
+      <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Figma</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="page-body" id="main-content" tabindex="-1">
+
+  <section class="section" id="at-a-glance" aria-labelledby="h-glance">
+    <h2 class="section-title" id="h-glance">At a glance</h2>
+    <div class="prose glance">
+<p><strong>The problem.</strong> 70% of people who signed up to HubSpot did not go on to activate and use the product. New users needed to reach value faster and be able to solve problems without waiting for in-person support.</p>
+<p><strong>What I did.</strong> I designed guided onboarding tours and empty states to help users find value faster. I redesigned the help tool to get people past common blockers. I led content design for four new microapps to bring in users from new sources, and I wrote the content for a run of growth experiments to find out which growth tactics worked best.</p>
+<p><strong>The result.</strong> My redesigned tours led to a 14% increase in first-time feature use. My help tool redesign took self-service from 28.9% to 51.8%. Sign-up rates for microapp users rose from 7.3% to 21.5% as teams applied the components I built.</p>
+<p><strong>How I worked.</strong> I measured the work through experiments and rollouts, so each result on this page comes from a test or a launch.</p>
+    </div>
+  </section>
+
+  <section class="section" id="tours" aria-labelledby="h-tours">
+    <h2 class="section-title" id="h-tours">Guided tours and empty states</h2>
+    <div class="prose">
+<p>Evidence showed that new users who find value in the product quickly were more likely to become paying customers in future. I used research and analytics to identify the highest-value features for free users. Then I designed “empty state” content that shows users how to get started and why it will help them achieve their goals.</p>
+<figure class="visual">
+      <img src="images/OnboardingHelp01.png" alt="Before and after of the Forms empty state in HubSpot. Before: the heading reads “Turn your website visitors into leads”, followed by three feature-led bullets with jargon such as “regular forms and pop-up forms”. After: the heading reads “Start gathering leads in just a few easy steps”, followed by three bullets that name the goal, such as “No developer needed”." loading="lazy" width="2000" height="723">
+    </figure>
+<p>I also designed new guided onboarding tours, built around “<strong>aha moments</strong>”: the specific point where someone connected with how HubSpot could solve a problem for them.</p>
+<p>The evidence came from user interviews. I asked new users to talk me through their understanding of a HubSpot feature they hadn’t used before. Often, as someone clicked around the product or prototype and talked me through their thinking, you could sense the moment where it “clicked” for them. This was the moment when people saw the value of the feature, and felt motivated to get started using it.</p>
+<p>Over multiple interviews, I identified the right features and framing to get to these aha moments quickly, through guided product tours. Each step says what to do next, in plain words, at the point where the person needs it. My redesigned tours delivered a 22-percentage-point increase in people using the tour, leading to a 14% increase in first-time feature use.</p>
+<figure class="embed">
+      <iframe src="embeds/OnboardingHelp02.html" title="Interactive demo: guided tour on the Forms page" style="display:block;width:100%;height:300px;border:0"></iframe>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section" id="help-tool" aria-labelledby="h-help-tool">
+    <h2 class="section-title" id="h-help-tool">Help tool: giving users answers in context</h2>
+    <div class="prose">
+<p>Working in HubSpot’s Growth Onboarding team, we were successfully converting more users to try out HubSpot for the first time. One consequence was that support costs increased, as more people looked for help when they got stuck.</p>
+<p>To help people get unstuck (and reduce these costs), I helped redesign HubSpot's help tool so customers could solve problems themselves. I worked with a product manager to identify the most common reasons people turned to support.</p>
+<p>The old help tool was a chat in the bottom-right corner. Earlier testing showed the majority of people looked for help in the navigation first, so the new tool moved help to the top navigation and opened on a search screen. When users typed a query, the new design gave short, specific, step-by-step answers instead of a chatbot response.</p>
+<p>I wrote dozens of contextual, step-by-step snippets and designed the panel states and text variations around them. I wrote directly in the Figma designs alongside a principal product designer. Working with a large volume of content, I set up a process to review the copy, agree changes, and check the finished screens. I also started guidance on what makes a good step-by-step answer, and worked with a colleague on a database of the questions people ask, with the short answers, prompts and autocomplete suggestions behind the search. It was a manual process, so managing that content as the library grew became the next problem to solve.</p>
+<p>We tested the change in an experiment with customers on the Starter plan:</p>
+<ul>
+<li><strong>Control:</strong> Help in the bottom-right corner, with the old chat.</li>
+<li><strong>Variant 1:</strong> Help in the top navigation, with the new search screen.</li>
+<li><strong>Variant 2:</strong> Help in the top navigation, with the old chat.</li>
+</ul>
+<p>The third group let us separate the effect of moving Help from the effect of redesigning it. Variant 1 did best. Total self-service (people who found an answer without contacting support, or probably did) rose from 28.9% to 51.8%. Tickets raised per 100 searches or chats fell from 74 to 47, and customer revenue retention held steady.</p>
+<p>It was a great team result: the move and the redesign worked well together, and it was rolled out to Starter customers.</p>
+<figure class="embed">
+      <iframe src="embeds/OnboardingHelp03.html" title="Interactive demo: the redesigned help tool in the top navigation" style="display:block;width:100%;height:300px;border:0"></iframe>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section" id="microapps" aria-labelledby="h-microapps">
+    <h2 class="section-title" id="h-microapps">Microapps: names and journeys that bring people in</h2>
+    <div class="prose">
+<p>HubSpot used microapps to target specific needs that users have when they start a new business, such as creating an email signature. The aim was to meet that need for free, then encourage people to try out HubSpot for any related needs, like sending and tracking emails. I led content design across many new microapps and acquisition plays that the team worked on while I was in Growth, including a data-driven naming process that became the standard approach for go-to-market teams launching new microapps.</p>
+<p>Other highlights included:</p>
+<ul>
+<li><strong>WordPress plugin:</strong> building HubSpot into users’ existing WordPress content management system (CMS). My improved onboarding journey led to an 8.56% higher sign-up conversion rate. I also tested the plugin’s demo. The original told a made-up story (“Imagine you work at SpotFit gym”). In an experiment, a plain, factual version had 12.9% more people complete it. It also let us optimise single steps later, because they no longer needed to support that broader narrative.</li>
+<li><strong>Campaign Assistant:</strong> an early AI-powered tool to generate marketing campaign ideas, which attracted 3,000+ sign-ups in its first 3 months.</li>
+<li><strong>Email signature generator:</strong> I added sign-up prompts after the signature was generated, raising monthly sign-ups from 468 to 6,452.</li>
+</ul>
+    </div>
+  </section>
+
+  <section class="section" id="viral-links" aria-labelledby="h-viral-links">
+    <h2 class="section-title" id="h-viral-links">Viral links design system</h2>
+    <div class="prose">
+<p>I also designed the sign-up prompts that bring people from microapps and shared links into HubSpot. I audited existing viral links, drafted guidance for each place they appear, and designed new treatments. Across three experiments testing my new approach, 42,000 more sign-ups were started and 500 more were completed. I then built the treatments into a design system, with reusable Figma components such as banners and modals, so microapp teams could apply it themselves. The sign-up rate rose from 7.3% to 21.5% between July and December 2024 as teams applied it.</p>
+<figure class="embed">
+      <iframe src="embeds/OnboardingHelp04.html" title="Interactive demo: sign-up prompts that bring people from microapps into HubSpot" style="display:block;width:100%;height:300px;border:0"></iframe>
+    </figure>
+<h3 class="sub-title">HubSpot for Startups: encouraging free and paid sign-ups</h3>
+<p>HubSpot for Startups is a partnership programme that gives new businesses discounts on HubSpot. Eligible startups use a dedicated pricing page and sign-up flow. It wasn’t clear to them that they could start for free, and startups that did sign up for free were never reminded about their discounted plans.</p>
+<p>I designed new flows and content that kept the focus on the discounted paid plans, but made the free option much clearer as a second choice. After sign-up, I wrote calls to action and banner copy that reminded free users of their discount. I tried several copy variations and worked with the product team to choose the best ones to test.</p>
+<p>In the experiment, first-time purchases rose by an average of $16,450 a month, nearly $200k a year in new HubSpot for Startups deal revenue.</p>
+    </div>
+  </section>
+
+  <section class="section" id="learned" aria-labelledby="h-learned">
+    <h2 class="section-title" id="h-learned">What I learned</h2>
+    <div class="prose">
+<ul>
+<li><strong>Put help where people need it.</strong> Tours, empty states and help snippets worked because they appeared in the moment people needed them, not in a separate place that took them away from their core task.</li>
+<li><strong>Give teams reusable parts and guidance they can use.</strong> The microapp sign-up rate rose as teams applied ready-made components, which scaled better than guidance alone.</li>
+<li><strong>Make naming a process, not a favour.</strong> A repeatable, data-driven approach to naming was adopted by go-to-market teams, so it outlasted the four microapps I named.</li>
+</ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-note">Kieran Forde · Senior Content Designer · <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+</footer>
+
+<script>
+  // Size each demo to its content so it neither crops nor scrolls inside the page.
+  (function () {
+    var frames = document.querySelectorAll('figure.embed iframe');
+    function fit(f) {
+      try { var d = f.contentDocument; f.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + 'px'; } catch (e) {}
+    }
+    frames.forEach(function (f) { f.addEventListener('load', function () { fit(f); }); });
+    window.addEventListener('resize', function () { frames.forEach(fit); });
+  })();
+</script>
+
+</body>
+</html>
