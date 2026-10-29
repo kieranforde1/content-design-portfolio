@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms guided tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lexend+Deca:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2D3E50; --ink-2:#4D5E73; --teal:#008CA3; --purple:#6A78D1; --purple-2:#5A67C4;
+  --line:#D1DBE5; --soft:#F5F7FA; --mark:#CDEFEA;
+  --ui-ink:#33475B; --ui-muted:#516F90; --ui-line:#CBD6E2; --ui-bg:#F5F8FA; --ui-nav:#2D3E50; --ui-orange:#FF7A59;
+  --chrome:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --product:"Lexend Deca","Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{font-family:var(--chrome);color:var(--ink);padding:16px}
+.tour{max-width:1040px;margin:0 auto}
+
+/* ---------- stepper ---------- */
+.stepper{display:flex;align-items:flex-start;list-style:none;margin:0 0 20px;padding:0}
+.stepper li{flex:0 0 auto}
+.stepper .conn{flex:1 1 auto;position:relative;height:40px;display:flex;align-items:center;justify-content:space-evenly;padding:0 6px}
+.stepper .conn::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:var(--line)}
+.stepper .conn i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.step{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:128px;text-align:center;border-radius:10px;padding:0 0 6px}
+.step .num{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--purple);color:var(--purple);background:#fff;font-weight:700;font-size:16px;transition:background .2s,color .2s}
+.step .lbl{margin-top:8px;font-size:14px;line-height:1.3;font-weight:600;color:var(--ink-2)}
+.step .aha{display:inline-block;margin-top:4px;background:var(--purple);color:#fff;font-size:10px;letter-spacing:.12em;padding:2px 7px;border-radius:10px}
+.step:hover .num{background:#EEF0FB}
+.step[aria-selected="true"] .num{background:var(--purple);color:#fff}
+.step[aria-selected="true"] .lbl{color:var(--ink)}
+.step:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ---------- stage ---------- */
+.viewport{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--ui-bg)}
+.viewport:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{position:relative;width:100%;aspect-ratio:1000/600;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1000px;height:600px;transform-origin:0 0;font-family:var(--product);color:var(--ui-ink)}
+.scene{position:absolute;inset:0;display:none}
+.scene.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.abs{position:absolute}
+
+/* product bits */
+.bar{position:absolute;left:0;top:0;width:100%;height:44px;background:var(--ui-nav);color:#fff;font-size:13px}
+.bar .l{position:absolute;left:16px;top:13px;font-weight:600}
+.bar .c{position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:300;font-size:15px;color:#EAF0F6}
+.bar .r{position:absolute;right:12px;top:8px;background:var(--ui-orange);border-radius:4px;padding:6px 18px;font-size:13px}
+.bar .ex{position:absolute;left:12px;top:8px;border:1.5px solid #fff;border-radius:4px;padding:5px 16px;font-weight:600}
+.tabs{position:absolute;left:0;top:44px;width:100%;height:40px;background:#fff;border-bottom:1px solid #DFE3EB;text-align:center;font-size:13px;padding-top:11px}
+.tabs span{display:inline-block;margin:0 16px;padding-bottom:9px}
+.tabs .on{border-bottom:3px solid var(--ui-ink);font-weight:600}
+.tile{position:absolute;width:150px;height:172px;background:#fff;border:1px solid #9FDBE6;border-radius:3px;text-align:center;padding:26px 10px 0}
+.tile .ic{width:56px;height:44px;margin:0 auto 12px;border:1px solid #DFE3EB;background:#F5F8FA;position:relative}
+.tile .ic::after{content:"";position:absolute;left:8px;top:10px;width:24px;height:12px;background:#6ED0DF}
+.tile b{display:block;font-weight:400;font-size:14px;margin-bottom:6px}
+.tile span{display:block;font-weight:300;font-size:11px;line-height:1.5;color:var(--ui-muted)}
+.tile .rd{position:absolute;right:10px;top:10px;width:14px;height:14px;border-radius:50%;border:1px solid #7C98B6}
+.tile.sel{background:#E5F8FB;border:2px solid #00A4BD}
+.tile.sel .rd{border:2px solid #00A4BD}
+.tile.sel .rd::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#00A4BD}
+.card{position:absolute;left:14px;width:302px;background:#fff;border:1px solid #9FDBE6;border-radius:3px;padding:12px 12px 12px 64px}
+.card .ic{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:4px;background:#FDE7DF}
+.card b{display:block;font-weight:600;font-size:13px;margin-bottom:3px}
+.card span{display:block;font-weight:300;font-size:11px;line-height:1.45;color:var(--ui-muted)}
+.card.sel{background:#E5F8FB;border:2px solid #00A4BD}
+.lb{position:absolute;font-size:12px;font-weight:600}
+.lb em{font-style:normal;font-weight:400;font-size:10px;margin-left:8px;border:1px solid #00BDA5;background:#E5F8F6;padding:1px 6px;border-radius:2px}
+.in{position:absolute;height:30px;background:#fff;border:1px solid var(--ui-line);border-radius:3px}
+.chip{position:absolute;left:20px;width:250px;height:28px;background:#EAF0F6;border:1px solid var(--ui-line);border-radius:3px;font-size:12px;font-weight:300;padding:6px 10px}
+.chip.used{background:#F5F8FA;color:#B0C1D4;border-color:#EAF0F6}
+.chip::before{content:"⋮⋮";margin-right:10px;color:#7C98B6;letter-spacing:-2px}
+.sec{position:absolute;font-size:12px;font-weight:600}
+.box{position:absolute;background:#fff;border:1px solid #DFE3EB;border-radius:3px}
+.tg{position:absolute;width:40px;height:20px;border-radius:10px;background:#fff;border:1.5px solid var(--ui-line)}
+.tg::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:var(--ui-line)}
+.sk{position:absolute;height:10px;border-radius:5px;background:#DFE3EB}
+
+/* spotlight + tooltip */
+.spot{position:absolute;border-radius:8px;box-shadow:0 0 0 9999px rgba(33,51,67,.58);pointer-events:none;z-index:5}
+.spot::after{content:"";position:absolute;inset:-4px;border:3px solid var(--purple);border-radius:10px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(106,120,209,.55)}50%{box-shadow:0 0 0 8px rgba(106,120,209,0)}}
+.tt{position:absolute;z-index:10;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.22);font-family:var(--product);color:var(--ui-ink);width:380px}
+.tt .hd{background:var(--purple);color:#fff;font-weight:600;font-size:20px;line-height:1.3;padding:14px 46px 14px 20px;border-radius:6px 6px 0 0;position:relative}
+.tt .hd::after{content:"×";position:absolute;right:18px;top:10px;font-weight:300;font-size:24px}
+.tt .bd{padding:12px 20px 18px;font-weight:300;font-size:17px;line-height:1.55}
+.tt .bd p{margin:0}
+.tt .bd p+p{margin-top:12px}
+.tt .n{font-size:13px;color:var(--ui-muted);margin-bottom:4px !important}
+.tt b{font-weight:600}
+.tt u{font-weight:600;text-underline-offset:2px}
+.tt mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tt .nx{display:inline-block;margin-top:14px;background:var(--ui-orange);color:#fff;font-weight:400;font-size:15px;padding:7px 20px;border-radius:4px}
+.tt .ar{position:absolute;width:0;height:0}
+.tt .ar.left{left:-12px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-right:12px solid #fff}
+.tt .ar.right{right:-12px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:12px solid #fff}
+.tt .ar.down{bottom:-12px;border-left:12px solid transparent;border-right:12px solid transparent;border-top:12px solid #fff}
+
+/* ---------- caption + controls ---------- */
+.below{display:flex;gap:24px;align-items:flex-start;justify-content:space-between;margin-top:18px}
+.why .k{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.why .t{margin:0;font-size:18px;line-height:1.5;color:var(--ink);max-width:640px}
+.ctrl{display:flex;gap:8px;flex:0 0 auto}
+.ctrl button{font:600 14px/1 var(--chrome);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:10px 14px;cursor:pointer}
+.ctrl button:hover:not(:disabled){border-color:var(--purple);color:var(--purple-2)}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.ctrl button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ---------- narrow screens: tooltip moves below the screen ---------- */
+.mtip{display:none;padding:14px;background:#fff;border-top:1px solid var(--line)}
+.narrow .mtip{display:block}
+.narrow .mtip .tt{position:relative !important;left:auto !important;top:auto !important;width:auto;box-shadow:none;border:1px solid var(--ui-line)}
+.narrow .mtip .tt .ar{display:none}
+.narrow .mtip .tt .hd{font-size:17px}
+.narrow .mtip .tt .bd{font-size:15px}
+.narrow .step{width:auto;min-width:44px}
+.narrow .step .lbl{display:none}
+.narrow .below{flex-direction:column;gap:14px}
+.why .k .nl{display:none}
+.narrow .why .k .nl{display:inline}
+@media (prefers-reduced-motion:reduce){
+  .scene.on{animation:none}
+  .spot::after{animation:none}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="tour" id="tour">
+  <ol class="stepper" role="tablist" aria-label="Key steps in the 8-step Forms tour">
+    <li role="presentation"><button class="step" role="tab" id="t0" aria-controls="panel" aria-selected="true" tabindex="0"><span class="num">1</span><span class="lbl">Start with an example</span></button></li>
+    <li class="conn" aria-hidden="true"></li>
+    <li role="presentation"><button class="step" role="tab" id="t1" aria-controls="panel" aria-selected="false" tabindex="-1"><span class="num">2</span><span class="lbl">A known priority</span></button></li>
+    <li class="conn" aria-hidden="true"><i></i></li>
+    <li role="presentation"><button class="step" role="tab" id="t2" aria-controls="panel" aria-selected="false" tabindex="-1"><span class="num">4</span><span class="lbl">Make it your own<br><span class="aha">AHA</span></span></button></li>
+    <li class="conn" aria-hidden="true"></li>
+    <li role="presentation"><button class="step" role="tab" id="t3" aria-controls="panel" aria-selected="false" tabindex="-1"><span class="num">5</span><span class="lbl">Fits your CRM</span></button></li>
+    <li class="conn" aria-hidden="true"><i></i><i></i></li>
+    <li role="presentation"><button class="step" role="tab" id="t4" aria-controls="panel" aria-selected="false" tabindex="-1"><span class="num">8</span><span class="lbl">Share and celebrate</span></button></li>
+  </ol>
+
+  <div class="viewport" id="panel" role="tabpanel" aria-labelledby="t0" tabindex="0">
+    <div class="wrap" id="wrap">
+      <div class="stage" id="stage">
+
+        <!-- STEP 1: form type -->
+        <section class="scene on" data-i="0">
+          <div aria-hidden="true">
+            <div class="bar"><span class="l">‹&nbsp; Back to all forms</span><span class="r">Next</span></div>
+            <div class="abs" style="left:0;right:0;top:62px;text-align:center;font-weight:600;font-size:18px">Choose your form type</div>
+            <div class="abs" style="left:0;right:0;top:92px;text-align:center;font-weight:300;font-size:13px">What kind of form would you like to create?</div>
+            <div class="tile sel" style="left:185px;top:125px"><span class="rd"></span><div class="ic"></div><b>Embedded form</b><span>Create a form that you can embed as part of your website.</span></div>
+            <div class="tile" style="left:345px;top:125px"><span class="rd"></span><div class="ic"></div><b>Standalone page</b><span>Create a form on a standalone page that you can share through a link.</span></div>
+            <div class="tile" style="left:505px;top:125px"><span class="rd"></span><div class="ic"></div><b>Pop-up box</b><span>Add a form that pops up as a box in the center of the page.</span></div>
+            <div class="tile" style="left:665px;top:125px"><span class="rd"></span><div class="ic"></div><b>Dropdown banner</b><span>Add a form that will drop down from the top of the screen.</span></div>
+            <div class="tile" style="left:185px;top:307px"><span class="rd"></span><div class="ic"></div><b>Slide in left box</b><span>Add a form that slides in from the left side.</span></div>
+            <div class="tile" style="left:345px;top:307px"><span class="rd"></span><div class="ic"></div><b>Slide in right box</b><span>Add a form that slides in from the right.</span></div>
+            <div class="spot" style="left:181px;top:121px;width:158px;height:180px"></div>
+          </div>
+          <div class="tt" style="left:364px;top:96px">
+            <span class="ar left" style="top:103px"></span>
+            <div class="hd">Start with a form type</div>
+            <div class="bd"><p class="n">1 of 8</p><p><b>Let’s start with the “Embedded form”</b> - this is <mark>a great choice for businesses looking to get their first form set up quickly</mark>.</p><p>You will be able to <mark>embed your form as part of your website or share it as a standalone page via a link</mark>.</p><span class="nx">Next</span></div>
+          </div>
+        </section>
+
+        <!-- STEP 2: template -->
+        <section class="scene" data-i="1">
+          <div aria-hidden="true">
+            <div class="bar"><span class="l">‹&nbsp; Back to all forms</span><span class="c">Select a Template</span><span class="r">Start</span></div>
+            <div class="abs" style="left:0;top:44px;width:330px;height:556px;background:#fff;border-right:1px solid #DFE3EB"></div>
+            <div class="card" style="top:58px"><span class="ic" style="background:#E5F8F6"></span><b>Blank template</b><span>Start with a blank form and add your own fields.</span></div>
+            <div class="abs" style="left:16px;top:146px;font-weight:600;font-size:15px">Templates</div>
+            <div class="card" style="top:176px"><span class="ic"></span><b>Registration</b><span>Add a form to your website and allow visitors to register to your site, service, product, or program.</span></div>
+            <div class="card sel" style="top:282px"><span class="ic" style="background:#EAF0F6"></span><b>Contact us</b><span>Make it easy for visitors to get in touch with you by adding a contact form to your website.</span></div>
+            <div class="card" style="top:388px"><span class="ic"></span><b>Newsletter sign-up</b><span>Get new subscribers by adding a sign-up form for your newsletter.</span></div>
+            <div class="card" style="top:478px"><span class="ic" style="background:#FDE7DF"></span><b>Support</b><span>Add a support form to your website and automatically generate tickets.</span></div>
+            <div class="abs" style="left:354px;top:60px;font-weight:600;font-size:16px">Preview</div>
+            <div class="box" style="left:354px;top:92px;width:622px;height:490px"></div>
+            <div class="lb" style="left:390px;top:136px">First name</div><div class="in" style="left:390px;top:156px;width:300px"></div>
+            <div class="lb" style="left:390px;top:206px">Email*</div><div class="in" style="left:390px;top:226px;width:300px"></div>
+            <div class="lb" style="left:390px;top:276px">Message</div><div class="in" style="left:390px;top:296px;width:300px;height:70px"></div>
+            <div class="abs" style="left:390px;top:390px;background:var(--ui-orange);color:#fff;font-size:12px;padding:7px 18px;border-radius:3px">Submit</div>
+            <div class="spot" style="left:10px;top:278px;width:310px;height:100px"></div>
+          </div>
+          <div class="tt" style="left:342px;top:150px">
+            <span class="ar left" style="top:166px"></span>
+            <div class="hd">Choose a template</div>
+            <div class="bd"><p class="n">2 of 8</p><p><mark>Save time</mark> by starting with a ready made template.</p><p><b>We recommend starting with a simple ‘Contact Us’ form</b> <mark>so customers can easily share their details with you</mark>. You can customize the template later.</p><span class="nx">Next</span></div>
+          </div>
+        </section>
+
+        <!-- STEP 4: fields -->
+        <section class="scene" data-i="2">
+          <div aria-hidden="true">
+            <div class="bar"><span class="l">‹&nbsp; Back to all forms</span><span class="c">New contact us form</span><span class="r">Update</span></div>
+            <div class="tabs"><span class="on">Form</span><span>Options</span><span>Style &amp; preview</span><span>Automation</span></div>
+            <div class="abs" style="left:0;top:84px;width:330px;height:516px;background:#fff;border-right:1px solid #DFE3EB"></div>
+            <div class="abs" style="left:14px;top:96px;width:150px;text-align:center;font-size:12px;font-weight:600;padding-bottom:8px;border-bottom:3px solid var(--ui-ink)">Existing properties</div>
+            <div class="abs" style="left:166px;top:96px;width:150px;text-align:center;font-size:12px">Create new</div>
+            <div class="in" style="left:14px;top:136px;width:302px;font-size:11px;font-weight:300;color:#7C98B6;padding:7px 10px">Search for properties and fields</div>
+            <div class="sec" style="left:16px;top:184px">Frequently used properties</div>
+            <div class="chip used" style="top:208px">First name</div>
+            <div class="chip used" style="top:242px">Last name</div>
+            <div class="chip used" style="top:276px">Email</div>
+            <div class="chip" style="top:316px">Phone number</div>
+            <div class="chip" style="top:350px">Street address</div>
+            <div class="chip" style="top:384px">City</div>
+            <div class="chip" style="top:418px">Company name</div>
+            <div class="chip" style="top:452px">Mobile phone number</div>
+            <div class="lb" style="left:380px;top:116px">Email*<em>Contact property</em></div><div class="in" style="left:380px;top:136px;width:520px"></div>
+            <div class="lb" style="left:380px;top:190px">First name<em>Contact property</em></div><div class="in" style="left:380px;top:210px;width:520px"></div>
+            <div class="lb" style="left:380px;top:264px">Last name<em>Contact property</em></div><div class="in" style="left:380px;top:284px;width:520px"></div>
+            <div class="lb" style="left:380px;top:338px">Message</div><div class="in" style="left:380px;top:358px;width:520px;height:70px"></div>
+            <div class="spot" style="left:12px;top:310px;width:266px;height:176px"></div>
+          </div>
+          <div class="tt" style="left:302px;top:236px">
+            <span class="ar left" style="top:150px"></span>
+            <div class="hd">Manage form fields</div>
+            <div class="bd"><p class="n">4 of 8</p><p>If you want to <mark>capture more information about a contact</mark>, <b>you can add more form fields here</b>.</p><p>Click and drag fields onto the form preview on the right to include them on your form. <u>Learn more</u></p><span class="nx">Next</span></div>
+          </div>
+        </section>
+
+        <!-- STEP 5: options -->
+        <section class="scene" data-i="3">
+          <div aria-hidden="true">
+            <div class="bar"><span class="ex">Exit</span><span class="c">New contact us form</span><span class="r">Update</span></div>
+            <div class="tabs"><span>Form</span><span class="on">Options</span><span>Style &amp; preview</span><span>Automation</span></div>
+            <div class="abs" style="left:0;top:84px;width:100%;height:516px;background:#fff"></div>
+            <div class="sec" style="left:150px;top:104px">Thank you message or page redirect option</div>
+            <div class="box" style="left:150px;top:126px;width:700px;height:60px"></div><div class="sk" style="left:166px;top:150px;width:220px"></div>
+            <div class="sec" style="left:150px;top:206px">Set lifecycle stage when a contact or company is created</div>
+            <div class="in" style="left:150px;top:228px;width:260px;font-size:12px;font-weight:300;padding:7px 10px">Lead</div>
+            <div class="sec" style="left:150px;top:284px">Follow up options</div><div class="sk" style="left:150px;top:310px;width:300px"></div>
+            <div class="sec" style="left:150px;top:344px">Form and error message language</div>
+            <div class="in" style="left:150px;top:366px;width:260px;font-size:12px;font-weight:300;padding:7px 10px">English</div>
+            <div class="sec" style="left:150px;top:418px">Other submission settings</div>
+            <div class="box" style="left:150px;top:440px;width:700px;height:150px"></div>
+            <div class="abs" style="left:166px;top:454px;font-size:13px;font-weight:600">Always create new contact for new email address</div>
+            <div class="abs" style="left:166px;top:474px;width:560px;font-size:11px;font-weight:300;line-height:1.45;color:var(--ui-muted)">Create a new contact when a form is submitted with an email address that doesn’t match any in your existing contacts records.</div>
+            <div class="tg" style="left:790px;top:462px"></div>
+            <div class="abs" style="left:150px;top:514px;width:700px;border-top:1px solid #DFE3EB"></div>
+            <div class="abs" style="left:166px;top:530px;font-size:13px;font-weight:600">Pre-populate contact fields with known values</div>
+            <div class="tg" style="left:790px;top:530px"></div>
+            <div class="spot" style="left:780px;top:452px;width:60px;height:40px"></div>
+          </div>
+          <div class="tt" style="left:390px;top:48px;width:470px">
+            <span class="ar down" style="left:408px"></span>
+            <div class="hd">Submission options</div>
+            <div class="bd"><p class="n">5 of 8</p><p>On this page you can choose what happens after visitors submit your form.</p><p>We recommend you set up your form to <mark>create a new contact</mark> when someone who is not in your contacts submits it. This will help you <mark>grow your contact database and start to find promising leads</mark>.</p><p><b>Click the toggle to switch this feature on.</b></p></div>
+          </div>
+        </section>
+
+        <!-- STEP 8: publish -->
+        <section class="scene" data-i="4">
+          <div aria-hidden="true">
+            <div class="bar"><span class="l">‹&nbsp; Back to all forms</span><span class="c">New contact us form</span><span class="r">Update</span></div>
+            <div class="tabs"><span>Form</span><span>Options</span><span>Style &amp; preview</span><span>Automation</span></div>
+            <div class="box" style="left:40px;top:110px;width:600px;height:460px"></div>
+            <div class="lb" style="left:80px;top:146px">Email*</div><div class="in" style="left:80px;top:166px;width:420px"></div>
+            <div class="lb" style="left:80px;top:220px">First name</div><div class="in" style="left:80px;top:240px;width:420px"></div>
+            <div class="lb" style="left:80px;top:294px">Message</div><div class="in" style="left:80px;top:314px;width:420px;height:70px"></div>
+            <div class="abs" style="left:700px;top:0;width:300px;height:600px;background:#fff;box-shadow:-2px 0 8px rgba(0,0,0,.08)"></div>
+            <div class="abs" style="left:700px;top:0;width:300px;height:44px;background:linear-gradient(90deg,#00A4BD,#00BDA5);color:#fff;font-size:14px;font-weight:600;padding:13px 18px">Review and publish<span style="position:absolute;right:16px;top:9px;font-weight:300;font-size:20px">×</span></div>
+            <div class="abs" style="left:720px;top:70px;font-size:13px;font-weight:600">No warnings to review</div>
+            <div class="abs" style="left:720px;top:104px;width:260px;border-top:1px solid #DFE3EB"></div>
+            <div class="abs" style="left:720px;top:122px;font-size:12px;font-weight:600">What to expect from your submissions</div>
+            <div class="abs" style="left:720px;top:142px;font-size:10px;color:#0091AE;font-weight:600">Learn more about object records and HubSpot CRM</div>
+            <div class="abs" style="left:720px;top:172px;font-size:12px;font-weight:600">›&nbsp; Contacts</div>
+            <div class="abs" style="left:720px;top:202px;width:260px;border-top:1px solid #DFE3EB"></div>
+            <div class="abs" style="left:720px;top:220px;font-size:12px;font-weight:600">Automation</div>
+            <div class="sk" style="left:720px;top:246px;width:220px"></div><div class="sk" style="left:720px;top:266px;width:120px"></div>
+            <div class="abs" style="left:700px;top:544px;width:300px;height:56px;background:#F5F8FA;border-top:1px solid #DFE3EB"></div>
+            <div class="abs" style="left:722px;top:556px;background:var(--ui-orange);color:#fff;font-size:13px;padding:8px 20px;border-radius:3px">Publish</div>
+            <div class="abs" style="left:826px;top:556px;background:#EAF0F6;border:1px solid var(--ui-line);font-size:13px;padding:7px 18px;border-radius:3px">Cancel</div>
+            <div class="spot" style="left:716px;top:550px;width:96px;height:44px"></div>
+          </div>
+          <div class="tt" style="left:322px;top:236px">
+            <span class="ar right" style="top:322px"></span>
+            <div class="hd">Publish your form</div>
+            <div class="bd"><p class="n">8 of 8</p><p>Check the details and publish your form so that you can share it.</p><p>On the next page you’ll get a <mark>sharable link and code</mark> that you can copy to <mark>embed the form on your website</mark>.</p><p><b>Click “Publish” to make your form changes live <span role="img" aria-label="party popper">🎉</span></b></p></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+    <div class="mtip" id="mtip"></div>
+  </div>
+
+  <div class="below">
+    <div class="why" aria-live="polite">
+      <p class="k" id="why-k">Step 1 of 8</p>
+      <p class="t" id="why-t"></p>
+    </div>
+    <div class="ctrl">
+      <button type="button" id="prev" aria-label="Previous step">‹ Previous</button>
+      <button type="button" id="next" aria-label="Next step">Next ›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var steps = [
+    {n:1, lbl:"Start with an example", why:"Makes the first choice for them, says why it suits a small business, and shows they can embed it or share a link."},
+    {n:2, lbl:"A known priority", why:"A contact form was a known priority for small businesses, so the tour recommends one instead of a blank template."},
+    {n:4, lbl:"Make it your own", why:"The aha moment. Adding fields shows people they can shape the form around what their business needs to know."},
+    {n:5, lbl:"Fits your CRM", why:"Shows how the form fits their wider work. Each submission can become a contact, and a lead to follow up."},
+    {n:8, lbl:"Share and celebrate", why:"Ends on what happens next, sharing or embedding the form, with a small moment of celebration."}
+  ];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var panel = document.getElementById('panel');
+  var wrap = document.getElementById('wrap');
+  var stage = document.getElementById('stage');
+  var mtip = document.getElementById('mtip');
+  var tour = document.getElementById('tour');
+  var whyK = document.getElementById('why-k'), whyT = document.getElementById('why-t');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var homes = scenes.map(function(s){ return s; });
+  var tips = scenes.map(function(s){ return s.querySelector('.tt'); });
+  var current = 0, narrow = false;
+
+  function placeTip(){
+    tips.forEach(function(t, i){
+      var target = (narrow && i === current) ? mtip : homes[i];
+      if (t.parentNode !== target) target.appendChild(t);
+    });
+  }
+  function show(i, focus){
+    current = Math.max(0, Math.min(steps.length - 1, i));
+    tabs.forEach(function(t, k){
+      var on = k === current;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    scenes.forEach(function(s, k){ s.classList.toggle('on', k === current); });
+    panel.setAttribute('aria-labelledby', tabs[current].id);
+    whyK.innerHTML = 'Step ' + steps[current].n + ' of 8<span class="nl"> · ' + steps[current].lbl + '</span>';
+    whyT.textContent = steps[current].why;
+    prev.disabled = current === 0;
+    next.disabled = current === steps.length - 1;
+    placeTip();
+    if (focus) tabs[current].focus();
+  }
+  function fit(){
+    var w = wrap.clientWidth;
+    stage.style.transform = 'scale(' + (w / 1000) + ')';
+    var n = w < 700;
+    if (n !== narrow){ narrow = n; tour.classList.toggle('narrow', n); placeTip(); }
+  }
+  tabs.forEach(function(t, k){
+    t.addEventListener('click', function(){ show(k); });
+    t.addEventListener('keydown', function(e){
+      var map = {ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: steps.length - 1};
+      if (e.key in map){ e.preventDefault(); show(map[e.key], true); }
+    });
+  });
+  prev.addEventListener('click', function(){ show(current - 1); });
+  next.addEventListener('click', function(){ show(current + 1); });
+  if ('ResizeObserver' in window){ new ResizeObserver(fit).observe(wrap); } else { window.addEventListener('resize', fit); }
+  fit(); show(0);
+})();
+</script>
+</body>
+</html>

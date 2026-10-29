@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help tool demo</title>
+<style>
+:root{
+  --bg:#ffffff;--ink:#1d1f23;--ink-2:#545b67;--ink-3:#7b828e;
+  --line:#e3e6ea;--line-2:#cfd4da;--surface:#f5f6f8;--frame:#ffffff;
+  --nav:#1f2a37;--nav-2:#3a4655;--skel:#eaedf0;
+  --accent:#0f766e;--accent-soft:#e3f3f1;--on-accent:#ffffff;
+  --mark:#b45309;--mark-soft:#fdf2e3;--shadow:0 10px 28px rgba(16,24,40,.16);
+  --radius:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417;--ink:#eceef1;--ink-2:#b0b6c0;--ink-3:#868d98;
+    --line:#2b3037;--line-2:#3a4049;--surface:#1a1d22;--frame:#1c1f24;
+    --nav:#0c1015;--nav-2:#2a323c;--skel:#2a2f36;
+    --accent:#3fbfb1;--accent-soft:#143b37;--on-accent:#0b1715;
+    --mark:#f0a54a;--mark-soft:#3a2a15;--shadow:0 10px 28px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417;--ink:#eceef1;--ink-2:#b0b6c0;--ink-3:#868d98;
+  --line:#2b3037;--line-2:#3a4049;--surface:#1a1d22;--frame:#1c1f24;
+  --nav:#0c1015;--nav-2:#2a323c;--skel:#2a2f36;
+  --accent:#3fbfb1;--accent-soft:#143b37;--on-accent:#0b1715;
+  --mark:#f0a54a;--mark-soft:#3a2a15;--shadow:0 10px 28px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:6px 16px;border-radius:999px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--frame);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg button:focus-visible,.btn:focus-visible,.help-btn:focus-visible,.bubble:focus-visible,.q:focus-visible,.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.frame{position:relative;min-height:470px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--frame)}
+.nav{height:46px;background:var(--nav);display:flex;align-items:center;gap:16px;padding:0 14px}
+.logo{width:22px;height:22px;border-radius:6px;background:var(--nav-2);flex:none}
+.nbar{height:6px;width:52px;border-radius:3px;background:var(--nav-2);flex:none}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-ico{width:18px;height:18px;color:#9aa6b5;flex:none}
+.avatar{width:24px;height:24px;border-radius:50%;background:var(--nav-2);flex:none}
+.help-btn{position:relative;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:#f3f5f7;font-size:14px;cursor:pointer}
+.help-btn svg{width:16px;height:16px}
+.help-btn:hover{background:rgba(255,255,255,.08)}
+.help-btn[aria-expanded="true"]{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.18)}
+
+.page{padding:20px 22px}
+.ptitle{font-size:18px;font-weight:600;margin:0 0 14px;color:var(--ink)}
+.tools{display:flex;gap:8px;margin-bottom:14px}
+.tools span{height:28px;border-radius:6px;background:var(--skel)}
+.row{display:grid;grid-template-columns:24px 1.4fr 1fr 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row span{height:8px;border-radius:4px;background:var(--skel)}
+.row span:first-child{height:14px;width:14px;border-radius:3px}
+
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid var(--accent);opacity:.9;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .pulse::after{animation:ring 1.6s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.92);opacity:.95}80%,100%{transform:scale(1.18);opacity:0}}
+  .panel,.chat{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .dots i{animation:blink 1s infinite}
+  .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+  @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+}
+
+.panel{position:absolute;top:54px;right:10px;width:350px;display:flex;flex-direction:column;background:var(--frame);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.p-title{font-size:14px;font-weight:600;margin:0}
+.x,.back{border:0;background:transparent;cursor:pointer;color:var(--ink-2);border-radius:6px}
+.x{width:28px;height:28px;display:grid;place-items:center}
+.x svg{width:14px;height:14px}
+.back{font-size:13px;padding:4px 6px;margin-left:-6px;color:var(--accent)}
+.p-body{padding:14px 16px 16px}
+.search{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--frame)}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search svg{width:16px;height:16px;color:var(--ink-3);flex:none}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:14px}
+.label{font-size:12px;color:var(--ink-3);margin:16px 0 4px}
+.q{display:block;width:100%;text-align:left;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--accent);font-size:14px;cursor:pointer}
+.q:hover{text-decoration:underline}
+.q b{font-weight:700}
+.hint{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.asked{font-size:12px;color:var(--ink-3);margin:4px 0 10px}
+.ans{font-size:14px;line-height:1.55}
+.ans p{margin:0 0 6px}
+.intro{font-weight:600}
+.steps{margin:0 0 12px;padding-left:20px}
+.steps li{margin:6px 0;padding-left:2px}
+.kb{display:inline-block;color:var(--accent);font-size:14px}
+.chips{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.chip{display:block;padding:8px 12px;border:1px solid var(--line-2);border-radius:999px;font-size:14px;color:var(--ink)}
+
+.bubble{position:absolute;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+.bubble svg{width:24px;height:24px}
+.chat{position:absolute;right:16px;bottom:82px;width:320px;display:flex;flex-direction:column;background:var(--frame);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.c-body{padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.msg{max-width:88%;padding:9px 12px;border-radius:12px;line-height:1.5}
+.me{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bot p{margin:0 0 6px}.bot p:last-child{margin:0}
+.bot ul{margin:4px 0 0;padding-left:18px}
+.bot a{color:var(--accent)}
+.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
+
+.why-on .p-body,.why-on .c-body{padding-left:38px}
+.why-on .mark{position:relative;outline:2px solid var(--mark);outline-offset:3px;border-radius:3px}
+.why-on .mark::before{content:attr(data-n);position:absolute;left:-30px;top:0;width:20px;height:20px;border-radius:50%;background:var(--mark);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+
+.below{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.caption{margin:0;font-size:15px;color:var(--ink);flex:1 1 320px}
+.btn{border:1px solid var(--line-2);background:var(--frame);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--mark);background:var(--mark-soft)}
+.notes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.notes li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.notes .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--mark);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;margin-top:1px}
+.foot{margin:16px 0 0;font-size:12px;color:var(--ink-3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+@media (max-width:600px){
+  .frame{min-height:560px}
+  .nbar:nth-of-type(n+4){display:none}
+  .panel{left:8px;right:8px;width:auto}
+  .chat{left:12px;right:12px;width:auto}
+  .row{grid-template-columns:24px 1fr 1fr}
+  .row span:last-child{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+  <h2 class="sr">Interactive demo of the old help chat and the new help panel, with real step-by-step answers.</h2>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Show version">
+      <button type="button" data-action="mode" data-mode="old" aria-pressed="false">Before</button>
+      <button type="button" data-action="mode" data-mode="new" aria-pressed="true">After</button>
+    </div>
+  </div>
+
+  <div class="frame" id="frame">
+    <div class="nav">
+      <span class="logo"></span>
+      <span class="nbar"></span><span class="nbar"></span><span class="nbar"></span><span class="nbar"></span>
+      <div class="nav-r">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <button type="button" class="help-btn" id="helpBtn" data-action="toggle-help" aria-expanded="false" aria-controls="panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>
+          Help
+        </button>
+        <span class="avatar"></span>
+      </div>
+    </div>
+
+    <div class="page" aria-hidden="true">
+      <p class="ptitle">Contacts</p>
+      <div class="tools"><span style="width:180px"></span><span style="width:90px"></span><span style="width:90px;margin-left:auto"></span></div>
+      <div class="row"><span></span><span></span><span></span><span></span></div>
+      <div class="row"><span></span><span style="width:70%"></span><span style="width:60%"></span><span style="width:80%"></span></div>
+      <div class="row"><span></span><span style="width:85%"></span><span></span><span style="width:50%"></span></div>
+      <div class="row"><span></span><span style="width:60%"></span><span style="width:75%"></span><span style="width:65%"></span></div>
+      <div class="row"><span></span><span style="width:75%"></span><span style="width:55%"></span><span></span></div>
+      <div class="row"><span></span><span style="width:65%"></span><span style="width:80%"></span><span style="width:70%"></span></div>
+    </div>
+
+    <section class="panel" id="panel" aria-label="Help panel" tabindex="-1" hidden>
+      <div class="p-head" id="pHead"></div>
+      <div class="p-body" id="pBody"></div>
+    </section>
+
+    <button type="button" class="bubble" id="bubble" data-action="toggle-chat" aria-label="Open chat" aria-expanded="false" aria-controls="chat" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+    </button>
+    <section class="chat" id="chat" aria-label="Chat" tabindex="-1" hidden>
+      <div class="p-head"><p class="p-title">Chat</p><button type="button" class="x" data-action="close" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="c-body" id="cBody"></div>
+    </section>
+  </div>
+
+  <div class="below">
+    <p class="caption" id="caption" aria-live="polite"></p>
+  </div>
+  <ol class="notes" id="notes" aria-live="polite"></ol>
+
+</div>
+
+<script>
+(function(){
+  var QA = {
+    list: {
+      type: "answer",
+      q: "How do I export a list?",
+      kw: "export list lists contacts download",
+      intro: "To export a list of contacts:",
+      steps: [
+        "In your HubSpot account, navigate to <b>Lists</b>.",
+        "Hover over the list to export, then click the <b>More</b> dropdown menu and select <b>Export</b>.",
+        "Select the <b>checkbox</b> next to a property to include it; you can click <b>Select all properties</b> at the top.",
+        "Click <b>Next</b>; in the dialog box, select a <b>File format</b> using the dropdown menu.",
+        "Click <b>Export</b>; you'll receive an email with a link to download your export file."
+      ],
+      link: "More about how to export your contacts lists."
+    },
+    calendar: {
+      type: "answer",
+      q: "How do I connect my calendar?",
+      kw: "calendar connect gmail office 365 meetings",
+      intro: "To connect your Gmail or Office 365 calendar:",
+      steps: [
+        "In your HubSpot account, click the <b>settings</b> icon in the navigation.",
+        "In the left sidebar menu, navigate to <b>General</b> and click on the <b>Calendar</b> tab.",
+        "Click <b>Connect your Calendar</b>.",
+        "In the dialog box, click <b>Google/Gmail</b> or <b>Office 365</b>, then click <b>Connect your calendar</b>."
+      ],
+      link: "More about connecting your calendar and managing the meetings tool settings."
+    },
+    email: {
+      type: "clarify",
+      q: "How do I connect my email address?",
+      kw: "email connect inbox gmail office365 gsuite imap",
+      prompt: "What kind of email account would you like to connect?",
+      options: [
+        "How do I connect my Office365 email?",
+        "How do I connect my Gsuite email?",
+        "How do I connect my IMAP email?"
+      ]
+    },
+    contacts: {
+      type: "answer",
+      q: "How do I export contacts?",
+      kw: "export contacts download csv",
+      intro: "To export contacts:",
+      steps: [
+        "In your HubSpot account, navigate to <b>Contacts</b>.",
+        "In the upper right, click the <b>Table actions</b> dropdown menu, then select <b>Export view</b>.",
+        "Select the <b>File format</b> in the dropdown menu and choose between including only some properties or all properties on records.",
+        "If you want to include the email addresses associated with your contacts in the export file, select <b>Include all email addresses</b>.",
+        "Choose which language you'd like column headers to appear; the property values will remain in the language you've selected in your settings.",
+        "Click <b>Export</b>; you'll receive an email with a link to download your export file."
+      ],
+      link: "More about how to export contacts and other records."
+    }
+  };
+  var POPULAR = ["list", "calendar", "email"];
+  var ALL = ["list", "contacts", "calendar", "email"];
+
+  var CAPTIONS = {
+    "new-closed": "Help now sits in the top navigation, where most people looked first. Select Help to try it.",
+    "new-search": "It opens on search, with popular questions. Pick one, or start typing to see suggestions.",
+    "new-answer": "The answer is a few short steps people can follow without leaving the page. After the steps there’s a link to a full Knowledge Base article containing a detailed explanation.",
+    "new-clarify": "A broad question gets one clarifying question before the answer.",
+    "old-closed": "Help used to be a chat bubble in the bottom-right corner. Select it to see the old reply.",
+    "old-chat": "The chat replied with a summary and a list of links."
+  };
+
+  var NOTES = {
+    "new-answer": [
+      "Starts by echoing the question, so people know they’re in the right place.",
+      "One sentence per step, with as few commands as possible. People can follow along as they read.",
+      "The link names where it goes and comes last. The steps solve the problem on their own."
+    ],
+    "new-clarify": [
+      "A clarifying question starts with “What” or “Are you”.",
+      "Each option is a full question, so people can spot the one that matches theirs."
+    ],
+    "old-chat": [
+      "Leads with a feature name instead of an answer.",
+      "Adjectives like “great” are for the customer to decide.",
+      "Three links, so people still have to go and find the answer."
+    ]
+  };
+
+  var S = { mode: "new", view: "search", key: null, why: false, query: "", botReady: false };
+  var timer = null;
+
+  var root = document.getElementById("root");
+  var frame = document.getElementById("frame");
+  var helpBtn = document.getElementById("helpBtn");
+  var bubble = document.getElementById("bubble");
+  var panel = document.getElementById("panel");
+  var pHead = document.getElementById("pHead");
+  var pBody = document.getElementById("pBody");
+  var chat = document.getElementById("chat");
+  var cBody = document.getElementById("cBody");
+  var caption = document.getElementById("caption");
+  var notes = document.getElementById("notes");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var X_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  var S_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function stateKey(){ return S.mode + "-" + S.view; }
+
+  function highlight(text, term){
+    if (!term) return esc(text);
+    var i = text.toLowerCase().indexOf(term.toLowerCase());
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + "<b>" + esc(text.slice(i, i + term.length)) + "</b>" + esc(text.slice(i + term.length));
+  }
+
+  function listHTML(){
+    var t = S.query.trim().toLowerCase();
+    if (!t){
+      return '<p class="label">Popular questions</p>' + POPULAR.map(function(k){
+        return '<button type="button" class="q" data-action="ask" data-key="' + k + '">' + esc(QA[k].q) + '</button>';
+      }).join("");
+    }
+    var hits = ALL.filter(function(k){ return (QA[k].q + " " + QA[k].kw).toLowerCase().indexOf(t) > -1; });
+    if (!hits.length){
+      return '<p class="hint">No suggestions in this demo. Try “calendar”, “export” or “email”.</p>';
+    }
+    return '<p class="label">Suggestions</p>' + hits.map(function(k){
+      return '<button type="button" class="q" data-action="ask" data-key="' + k + '">' + highlight(QA[k].q, S.query.trim()) + '</button>';
+    }).join("");
+  }
+
+  function renderPanel(){
+    var close = '<button type="button" class="x" data-action="close" aria-label="Close help">' + X_ICON + '</button>';
+    if (S.view === "search"){
+      pHead.innerHTML = '<p class="p-title">Help</p>' + close;
+      pBody.innerHTML =
+        '<label class="search">' + S_ICON +
+        '<span class="sr">Search help</span><input id="searchInput" type="search" autocomplete="off" placeholder="Search for help" value="' + esc(S.query) + '"></label>' +
+        '<div id="results">' + listHTML() + '</div>';
+      return;
+    }
+    var item = QA[S.key];
+    pHead.innerHTML = '<button type="button" class="back" data-action="back">‹ Back to search</button>' + close;
+    if (item.type === "answer"){
+      pBody.innerHTML =
+        '<p class="asked">' + esc(item.q) + '</p>' +
+        '<div class="ans">' +
+          '<p class="intro mark" data-n="1">' + esc(item.intro) + '</p>' +
+          '<ol class="steps mark" data-n="2">' + item.steps.map(function(s){ return "<li>" + s + "</li>"; }).join("") + '</ol>' +
+          '<a href="#" class="kb mark" data-n="3" data-action="noop">' + esc(item.link) + '</a>' +
+        '</div>';
+    } else {
+      pBody.innerHTML =
+        '<p class="asked">' + esc(item.q) + '</p>' +
+        '<div class="ans">' +
+          '<p class="intro mark" data-n="1">' + esc(item.prompt) + '</p>' +
+          '<div class="chips mark" data-n="2">' + item.options.map(function(o){ return '<span class="chip">' + esc(o) + '</span>'; }).join("") + '</div>' +
+        '</div>';
+    }
+  }
+
+  function renderChat(){
+    var html = '<div class="msg me">How do I manage users and permissions?</div>';
+    if (!S.botReady){
+      html += '<div class="msg bot" aria-label="Typing"><span class="dots"><i></i><i></i><i></i></span></div>';
+    } else {
+      html += '<div class="msg bot">' +
+        '<p class="mark" data-n="1">With Add &amp; Edit user permissions in your account, you can add new users and customize user permissions.</p>' +
+        '<p class="mark" data-n="2">Here are some great resources to help:</p>' +
+        '<ul class="mark" data-n="3"><li><a href="#" data-action="noop">Add and remove users</a></li><li><a href="#" data-action="noop">HubSpot user permissions guide</a></li><li><a href="#" data-action="noop">Edit user permissions</a></li></ul>' +
+        '</div>';
+    }
+    cBody.innerHTML = html;
+  }
+
+  function render(){
+    var isNew = S.mode === "new";
+    var open = S.view !== "closed";
+    var k = stateKey();
+
+    document.querySelectorAll('.seg button').forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === S.mode));
+    });
+
+    helpBtn.hidden = !isNew;
+    helpBtn.setAttribute("aria-expanded", String(isNew && open));
+    helpBtn.classList.toggle("pulse", isNew && !open);
+
+    bubble.hidden = isNew;
+    bubble.setAttribute("aria-expanded", String(!isNew && open));
+    bubble.setAttribute("aria-label", !isNew && open ? "Close chat" : "Open chat");
+    bubble.classList.toggle("pulse", !isNew && !open);
+
+    panel.hidden = !(isNew && open);
+    chat.hidden = !(!isNew && open);
+    if (!panel.hidden) renderPanel();
+    if (!chat.hidden) renderChat();
+
+    caption.textContent = CAPTIONS[k] || "";
+
+    var list = NOTES[k];
+    var showNotes = !!list && (S.mode === "new" || S.botReady);
+    frame.classList.toggle("why-on", showNotes);
+    notes.innerHTML = showNotes ? list.map(function(t, i){
+      return '<li><span class="n" aria-hidden="true">' + (i + 1) + '</span><span><span class="sr">Note ' + (i + 1) + ': </span>' + esc(t) + '</span></li>';
+    }).join("") : "";
+  }
+
+  function setView(v, key){
+    S.view = v;
+    if (key !== undefined) S.key = key;
+    render();
+  }
+
+  function openChat(){
+    clearTimeout(timer);
+    S.view = "chat"; S.botReady = false; S.why = false;
+    render();
+    timer = setTimeout(function(){ S.botReady = true; render(); }, reduce ? 0 : 900);
+  }
+
+  function closeAll(){
+    clearTimeout(timer);
+    var wasNew = S.mode === "new";
+    S.view = "closed"; S.why = false; S.query = ""; S.botReady = false;
+    render();
+    (wasNew ? helpBtn : bubble).focus();
+  }
+
+  root.addEventListener("click", function(e){
+    var el = e.target.closest("[data-action]");
+    if (!el) return;
+    var a = el.getAttribute("data-action");
+    if (a === "noop"){ e.preventDefault(); return; }
+    if (a === "mode"){
+      clearTimeout(timer);
+      S.mode = el.getAttribute("data-mode");
+      S.view = "closed"; S.why = false; S.query = ""; S.botReady = false;
+      render();
+      return;
+    }
+    if (a === "toggle-help"){
+      if (S.view === "closed"){ S.why = false; setView("search"); panel.focus(); }
+      else closeAll();
+      return;
+    }
+    if (a === "toggle-chat"){
+      if (S.view === "closed"){ openChat(); chat.focus(); }
+      else closeAll();
+      return;
+    }
+    if (a === "close"){ closeAll(); return; }
+    if (a === "ask"){
+      var key = el.getAttribute("data-key");
+      setView(QA[key].type === "answer" ? "answer" : "clarify", key);
+      panel.focus();
+      return;
+    }
+    if (a === "back"){
+      S.why = false;
+      setView("search");
+      var inp = document.getElementById("searchInput");
+      if (inp) inp.focus();
+      return;
+    }
+  });
+
+  root.addEventListener("input", function(e){
+    if (e.target.id !== "searchInput") return;
+    S.query = e.target.value;
+    document.getElementById("results").innerHTML = listHTML();
+  });
+
+  root.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && S.view !== "closed"){ closeAll(); return; }
+    if (e.key === "Enter" && e.target.id === "searchInput"){
+      e.preventDefault();
+      var first = document.querySelector("#results .q");
+      if (first) first.click();
+    }
+  });
+
+  render();
+})();
+</script>
+<script>(function(){
+  // The panel and chat are positioned over the page mock-up. Grow the frame so the full answer is always visible.
+  var frame=document.getElementById("frame"),panel=document.getElementById("panel"),chat=document.getElementById("chat");
+  var base=null;
+  function fit(){
+    if(base===null){frame.style.minHeight="";base=frame.offsetHeight;}
+    var need=base;
+    if(!panel.hidden)need=Math.max(need,panel.offsetTop+panel.offsetHeight+16);
+    if(!chat.hidden)need=Math.max(need,chat.offsetHeight+82+16);
+    frame.style.minHeight=need+"px";
+  }
+  if(window.ResizeObserver){var ro=new ResizeObserver(fit);ro.observe(panel);ro.observe(chat);}
+  new MutationObserver(fit).observe(frame,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+  window.addEventListener("resize",function(){base=null;fit();});
+  fit();
+})();
+</script>
+</body>
+</html>
