@@ -117,6 +117,31 @@
     .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
     .skip-link:focus { top: 0; }
 
+
+    /* Empty state before and after, rebuilt as HTML */
+    .es-compare { margin: 28px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .es-col { min-width: 0; display: flex; flex-direction: column; }
+    .es-screen { background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 10px; overflow: hidden; flex: 1; }
+    .es-nav { display: flex; align-items: center; gap: 8px; background: #2D3E50; border-top: 2px solid #FF7A59; padding: 10px 12px; }
+    .es-dot { width: 12px; height: 12px; border-radius: 50%; background: #FF7A59; flex: none; }
+    .es-pill { height: 6px; width: 32px; border-radius: 3px; background: #516F90; }
+    .es-page-title { font-size: 20px; font-weight: 400; color: #33475B; padding: 12px 14px; border-bottom: 1px solid rgba(28,43,58,0.12); }
+    .es-page-title small { font-size: 11px; color: #516F90; }
+    .es-empty { display: flex; gap: 12px; align-items: flex-start; padding: 18px 14px 22px; }
+    .es-copy { flex: 1; min-width: 0; }
+    .es-heading { font-size: 18px; line-height: 1.3; color: #33475B; margin-bottom: 12px; }
+    .prose .es-list { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .prose .es-list li { display: flex; gap: 10px; font-size: 13px; line-height: 1.5; color: #33475B; }
+    .es-arrow { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #6A78D1; color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+    .es-art { flex: none; width: 56px; height: auto; margin-top: 4px; }
+    .es-col mark { color: inherit; border-radius: 3px; padding: 0 2px; }
+    .es-col:first-child mark { background: #FDD9CE; }
+    .es-col:last-child mark { background: #CDEFEA; }
+    .es-note { font-size: 15px; font-weight: 500; color: var(--col-primary); margin-top: 10px; padding-left: 14px; position: relative; }
+    .es-note::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 8px; height: 8px; border-radius: 2px; }
+    .es-note--before::before { background: #FDD9CE; }
+    .es-note--after::before { background: #CDEFEA; }
+    @media (max-width: 720px) { .es-compare { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -156,14 +181,47 @@
     <h2 class="section-title" id="h-tours">Guided tours and empty states</h2>
     <div class="prose">
 <p>Evidence showed that new users who find value in the product quickly were more likely to become paying customers in future. I used research and analytics to identify the highest-value features for free users. Then I designed “empty state” content that shows users how to get started and why it will help them achieve their goals.</p>
-<figure class="visual">
-      <img src="images/OnboardingHelp01.png" alt="Before and after of the Forms empty state in HubSpot. Before: the heading reads “Turn your website visitors into leads”, followed by three feature-led bullets with jargon such as “regular forms and pop-up forms”. After: the heading reads “Start gathering leads in just a few easy steps”, followed by three bullets that name the goal, such as “No developer needed”." loading="lazy" width="2000" height="723">
+<figure class="es-compare" aria-label="Forms empty state, before and after">
+      <div class="es-col">
+        <span class="flow-label before">Before</span>
+        <div class="es-screen">
+          <div class="es-nav" aria-hidden="true"><span class="es-dot"></span><span class="es-pill"></span><span class="es-pill"></span><span class="es-pill"></span><span class="es-pill"></span><span class="es-pill"></span></div>
+          <div class="es-page">
+            <p class="es-page-title">Forms <small>(0 forms)</small></p>
+            <div class="es-empty">
+              <div class="es-copy">
+                <p class="es-heading">Turn your website visitors into leads</p>
+                <ul class="es-list"><li><span class="es-arrow" aria-hidden="true">&rarr;</span><span>Build powerful <mark>regular forms and pop-up forms</mark> to start learning more about your visitors.</span></li><li><span class="es-arrow" aria-hidden="true">&rarr;</span><span>Your forms integrate with your contacts database</span></li><li><span class="es-arrow" aria-hidden="true">&rarr;</span><span>You can keep track of your leads and work on turning them into customers.</span></li></ul>
+              </div>
+              <svg class="es-art" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><rect x="10" y="10" width="42" height="54" rx="7" fill="#fff" stroke="#33475B" stroke-width="3"/><rect x="21" y="4" width="20" height="10" rx="4" fill="#FF7A59" stroke="#33475B" stroke-width="3"/><rect x="17" y="24" width="28" height="5" rx="2.5" fill="#CBD6E2"/><rect x="17" y="34" width="28" height="5" rx="2.5" fill="#CBD6E2"/><rect x="17" y="44" width="28" height="5" rx="2.5" fill="#CBD6E2"/><rect x="17" y="54" width="14" height="5" rx="2.5" fill="#00A38D"/><path d="M44 44l12-14 5 4-12 14-7 3z" fill="#F5C26B" stroke="#33475B" stroke-width="2.5" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="es-note es-note--before">Lists features, with jargon to decode.</p>
+      </div>
+      <div class="es-col">
+        <span class="flow-label after">After</span>
+        <div class="es-screen">
+          <div class="es-nav" aria-hidden="true"><span class="es-dot"></span><span class="es-pill"></span><span class="es-pill"></span><span class="es-pill"></span><span class="es-pill"></span><span class="es-pill"></span></div>
+          <div class="es-page">
+            <p class="es-page-title">Forms <small>(0 forms)</small></p>
+            <div class="es-empty">
+              <div class="es-copy">
+                <p class="es-heading"><mark>Start gathering leads</mark> in just a few easy steps</p>
+                <ul class="es-list"><li><span class="es-arrow" aria-hidden="true">&rarr;</span><span>Start with an <mark>easy-to-use template</mark>, designed to gather the information your business needs.</span></li><li><span class="es-arrow" aria-hidden="true">&rarr;</span><span><mark>No developer needed</mark>; you&rsquo;ll get a link to share your form, or a copy-and-paste code to add it to your website</span></li><li><span class="es-arrow" aria-hidden="true">&rarr;</span><span>When someone completes a form, their details are <mark>automatically added to your contacts</mark>, so you can focus on your most promising leads.</span></li></ul>
+              </div>
+              <svg class="es-art" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><rect x="10" y="10" width="42" height="54" rx="7" fill="#fff" stroke="#33475B" stroke-width="3"/><rect x="21" y="4" width="20" height="10" rx="4" fill="#FF7A59" stroke="#33475B" stroke-width="3"/><rect x="17" y="24" width="28" height="5" rx="2.5" fill="#CBD6E2"/><rect x="17" y="34" width="28" height="5" rx="2.5" fill="#CBD6E2"/><rect x="17" y="44" width="28" height="5" rx="2.5" fill="#CBD6E2"/><rect x="17" y="54" width="14" height="5" rx="2.5" fill="#00A38D"/><path d="M44 44l12-14 5 4-12 14-7 3z" fill="#F5C26B" stroke="#33475B" stroke-width="2.5" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="es-note es-note--after">Names the goal, then shows how easy it is.</p>
+      </div>
     </figure>
 <p>I also designed new guided onboarding tours, built around “<strong>aha moments</strong>”: the specific point where someone connected with how HubSpot could solve a problem for them.</p>
 <p>The evidence came from user interviews. I asked new users to talk me through their understanding of a HubSpot feature they hadn’t used before. Often, as someone clicked around the product or prototype and talked me through their thinking, you could sense the moment where it “clicked” for them. This was the moment when people saw the value of the feature, and felt motivated to get started using it.</p>
 <p>Over multiple interviews, I identified the right features and framing to get to these aha moments quickly, through guided product tours. Each step says what to do next, in plain words, at the point where the person needs it. My redesigned tours delivered a 22-percentage-point increase in people using the tour, leading to a 14% increase in first-time feature use.</p>
 <figure class="embed">
-      <iframe src="embeds/OnboardingHelp02.html" title="Interactive demo: guided tour on the Forms page" style="display:block;width:100%;height:300px;border:0"></iframe>
+      <iframe scrolling="no" src="embeds/OnboardingHelp02.html" title="Interactive demo: guided tour on the Forms page" style="display:block;width:100%;height:300px;border:0"></iframe>
     </figure>
     </div>
   </section>
@@ -184,7 +242,7 @@
 <p>The third group let us separate the effect of moving Help from the effect of redesigning it. Variant 1 did best. Total self-service (people who found an answer without contacting support, or probably did) rose from 28.9% to 51.8%. Tickets raised per 100 searches or chats fell from 74 to 47, and customer revenue retention held steady.</p>
 <p>It was a great team result: the move and the redesign worked well together, and it was rolled out to Starter customers.</p>
 <figure class="embed">
-      <iframe src="embeds/OnboardingHelp03.html" title="Interactive demo: the redesigned help tool in the top navigation" style="display:block;width:100%;height:300px;border:0"></iframe>
+      <iframe scrolling="no" src="embeds/OnboardingHelp03.html" title="Interactive demo: the redesigned help tool in the top navigation" style="display:block;width:100%;height:300px;border:0"></iframe>
     </figure>
     </div>
   </section>
@@ -207,7 +265,7 @@
     <div class="prose">
 <p>I also designed the sign-up prompts that bring people from microapps and shared links into HubSpot. I audited existing viral links, drafted guidance for each place they appear, and designed new treatments. Across three experiments testing my new approach, 42,000 more sign-ups were started and 500 more were completed. I then built the treatments into a design system, with reusable Figma components such as banners and modals, so microapp teams could apply it themselves. The sign-up rate rose from 7.3% to 21.5% between July and December 2024 as teams applied it.</p>
 <figure class="embed">
-      <iframe src="embeds/OnboardingHelp04.html" title="Interactive demo: sign-up prompts that bring people from microapps into HubSpot" style="display:block;width:100%;height:300px;border:0"></iframe>
+      <iframe scrolling="no" src="embeds/OnboardingHelp04.html" title="Interactive demo: sign-up prompts that bring people from microapps into HubSpot" style="display:block;width:100%;height:300px;border:0"></iframe>
     </figure>
 <h3 class="sub-title">HubSpot for Startups: encouraging free and paid sign-ups</h3>
 <p>HubSpot for Startups is a partnership programme that gives new businesses discounts on HubSpot. Eligible startups use a dedicated pricing page and sign-up flow. It wasn’t clear to them that they could start for free, and startups that did sign up for free were never reminded about their discounted plans.</p>
@@ -234,13 +292,22 @@
 </footer>
 
 <script>
-  // Size each demo to its content so it neither crops nor scrolls inside the page.
+  // Size each demo to its content so it never crops or scrolls inside the page.
   (function () {
     var frames = document.querySelectorAll('figure.embed iframe');
     function fit(f) {
-      try { var d = f.contentDocument; f.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + 'px'; } catch (e) {}
+      try { f.style.height = Math.ceil(f.contentDocument.documentElement.getBoundingClientRect().height) + 'px'; } catch (e) {}
     }
-    frames.forEach(function (f) { f.addEventListener('load', function () { fit(f); }); });
+    frames.forEach(function (f) {
+      f.addEventListener('load', function () {
+        fit(f);
+        try {
+          var d = f.contentDocument;
+          if (window.ResizeObserver) new ResizeObserver(function () { fit(f); }).observe(d.body);
+          if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { fit(f); });
+        } catch (e) {}
+      });
+    });
     window.addEventListener('resize', function () { frames.forEach(fit); });
   })();
 </script>

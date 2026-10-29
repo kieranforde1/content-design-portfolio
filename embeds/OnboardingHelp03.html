@@ -39,7 +39,7 @@ button{font:inherit;color:inherit}
 .seg button[aria-pressed="true"]{background:var(--frame);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .seg button:focus-visible,.btn:focus-visible,.help-btn:focus-visible,.bubble:focus-visible,.q:focus-visible,.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-.frame{position:relative;height:470px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--frame)}
+.frame{position:relative;min-height:470px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--frame)}
 .nav{height:46px;background:var(--nav);display:flex;align-items:center;gap:16px;padding:0 14px}
 .logo{width:22px;height:22px;border-radius:6px;background:var(--nav-2);flex:none}
 .nbar{height:6px;width:52px;border-radius:3px;background:var(--nav-2);flex:none}
@@ -70,14 +70,14 @@ button{font:inherit;color:inherit}
   @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 }
 
-.panel{position:absolute;top:54px;right:10px;width:350px;max-height:calc(100% - 64px);display:flex;flex-direction:column;background:var(--frame);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.panel{position:absolute;top:54px;right:10px;width:350px;display:flex;flex-direction:column;background:var(--frame);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .p-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}
 .p-title{font-size:14px;font-weight:600;margin:0}
 .x,.back{border:0;background:transparent;cursor:pointer;color:var(--ink-2);border-radius:6px}
 .x{width:28px;height:28px;display:grid;place-items:center}
 .x svg{width:14px;height:14px}
 .back{font-size:13px;padding:4px 6px;margin-left:-6px;color:var(--accent)}
-.p-body{padding:14px 16px 16px;overflow:auto}
+.p-body{padding:14px 16px 16px}
 .search{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--frame)}
 .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .search svg{width:16px;height:16px;color:var(--ink-3);flex:none}
@@ -99,8 +99,8 @@ button{font:inherit;color:inherit}
 
 .bubble{position:absolute;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
 .bubble svg{width:24px;height:24px}
-.chat{position:absolute;right:16px;bottom:82px;width:320px;max-height:calc(100% - 140px);display:flex;flex-direction:column;background:var(--frame);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-.c-body{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.chat{position:absolute;right:16px;bottom:82px;width:320px;display:flex;flex-direction:column;background:var(--frame);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.c-body{padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
 .msg{max-width:88%;padding:9px 12px;border-radius:12px;line-height:1.5}
 .me{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:4px}
 .bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
@@ -125,7 +125,7 @@ button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 
 @media (max-width:600px){
-  .frame{height:560px}
+  .frame{min-height:560px}
   .nbar:nth-of-type(n+4){display:none}
   .panel{left:8px;right:8px;width:auto}
   .chat{left:12px;right:12px;width:auto}
@@ -189,7 +189,6 @@ button{font:inherit;color:inherit}
   </div>
   <ol class="notes" id="notes" aria-live="polite"></ol>
 
-  <p class="foot">Illustrative mock-ups. Answers use the original 2022 copy.</p>
 </div>
 
 <script>
@@ -475,6 +474,23 @@ button{font:inherit;color:inherit}
   });
 
   render();
+})();
+</script>
+<script>(function(){
+  // The panel and chat are positioned over the page mock-up. Grow the frame so the full answer is always visible.
+  var frame=document.getElementById("frame"),panel=document.getElementById("panel"),chat=document.getElementById("chat");
+  var base=null;
+  function fit(){
+    if(base===null){frame.style.minHeight="";base=frame.offsetHeight;}
+    var need=base;
+    if(!panel.hidden)need=Math.max(need,panel.offsetTop+panel.offsetHeight+16);
+    if(!chat.hidden)need=Math.max(need,chat.offsetHeight+82+16);
+    frame.style.minHeight=need+"px";
+  }
+  if(window.ResizeObserver){var ro=new ResizeObserver(fit);ro.observe(panel);ro.observe(chat);}
+  new MutationObserver(fit).observe(frame,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+  window.addEventListener("resize",function(){base=null;fit();});
+  fit();
 })();
 </script>
 </body>
