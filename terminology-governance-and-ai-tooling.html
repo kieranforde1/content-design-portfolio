@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminology governance and AI tooling | Kieran Forde</title>
@@ -131,6 +130,7 @@
       .il-row { grid-template-columns: 1fr; gap: 8px; }
     }
   </style>
+  <link rel="stylesheet" href="quotes.css" />
 </head>
 <body>
 
@@ -264,6 +264,13 @@
     <div class="prose">
       <p>After a detailed <a href="#discovery">discovery</a>, <a href="#prototype">prototyping</a>, and <a href="#manual-pilot">pilot phase</a>, I got buy-in to lead a programme to build my tooling into HubSpot’s engineering stack. I wrote the requirements and worked with a backend engineer to build it, then I tested and managed the rollout of the tool. I also audited and improved the terminology database so the checker would run against a list people could trust.</p>
       <p>The system detects issues, then creates pull requests that put fixes where engineers already work. Its first full scan flagged over 10,000 instances of incorrect terms across all product code.</p>
+      <figure class="tq tq--aside">
+        <blockquote><p>“Your terminology tool has shown us an entirely new way to have impact at scale… you always show up with so much HEART.”</p></blockquote>
+        <figcaption>
+          <strong>My manager at HubSpot</strong>
+          <span class="tq-ctx">January 2026</span>
+        </figcaption>
+      </figure>
     </div>
     <figure class="visual">
       <img src="images/Terminology02.png" width="1590" height="1226" loading="lazy" alt="Screenshot of a GitHub pull request comment, showing the tool detecting a banned term and suggesting a replacement." />
@@ -301,6 +308,13 @@
       <p>I built Claude skills covering terminology and accessibility, and set the template for more skills covering grammar and voice and tone. The skills are used across a product organisation of 200+ teams, so designers, PMs and engineers can check their own work before it reaches review.</p>
       <p>I also built a skill testing tool for the Content Design team. It evaluates skills using sample content, then records its decision-making process so that a person can review and decide whether the skill acted correctly. Based on this, our team could evaluate the success and “false alarm” rate of any new skills compared to existing ones, and generate feedback for AI tools to improve the skill design. My testing tool was adopted by the rest of the content design team.</p>
       <p><a class="demo-link" href="https://content-design-skills-tester.vercel.app/" target="_blank" rel="noopener noreferrer">Try a demo of the skill testing tool<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <figure class="tq tq--aside">
+        <blockquote><p>“You vibe-coded AI tools that opened integration opportunities with Developer and Platform teams, going well beyond expectations. You’re not just using AI tools, you’re creating them for integration with engineering.”</p></blockquote>
+        <figcaption>
+          <strong>Senior UX manager at HubSpot</strong>
+          <span class="tq-ctx">2025 review</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -330,6 +344,13 @@
     <h3 class="sub-title" id="workshop-toolkit">Workshop toolkit: a 60-minute session anyone can run</h3>
     <div class="prose">
       <p>I designed a self-serve workshop that any PM, designer or engineer could run without a content designer. Across pilots with three teams, one 60-minute session identified 27 terms. I presented the results to design leadership and secured director-level support for a 2025 rollout.</p>
+      <figure class="tq tq--aside">
+        <blockquote><p>“You’ve come up with a really solid solution to a problem that we NEED to solve and that we can’t solve in central CD with the small team we have.”</p></blockquote>
+        <figcaption>
+          <strong>Senior Director, UX at HubSpot</strong>
+          <span class="tq-ctx">On the terminology workshop rollout, January 2025</span>
+        </figcaption>
+      </figure>
     </div>
     <h3 class="sub-title" id="prototype">Prototype: showing it worked before asking for engineering time</h3>
     <div class="prose">
@@ -371,5 +392,6 @@
 </footer>
 
 <script src="toc.js" defer></script>
+<script src="quotes.js" defer></script>
 </body>
 </html>
