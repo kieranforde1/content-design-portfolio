@@ -115,6 +115,10 @@
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
     .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
 
   </style>
   <link rel="stylesheet" href="quotes.css" />
@@ -157,7 +161,7 @@
       <p>Larger HubSpot customers speak to a sales rep when they sign up. Someone listens to their goals, then shows how HubSpot can help. Smaller customers sign up through the website, without a person to help them see the value of the product. In user testing, I saw they were frustrated at having to sign up before they could see what the software could do.</p>
       <p>The old flow asked a lot of questions without explaining why. Only 23.8% of website visitors completed it, and 80% of the people who dropped out left on the first page. Of those who did sign up, 70% went on to do nothing in the product. I interviewed customers one-to-one across the different use case groups we were designing for. This helped me understand their pain points and the beats I had to hit in my new sign-up journey.</p>
       <figure class="tq tq--aside">
-        <blockquote><p>“Thank you for the amazing work you did mapping the user journey in signup. This is such a great piece of work. You are so structured and methodical in everything you do, with such high impact output!”</p></blockquote>
+        <blockquote><p>“Thank you for the amazing work you did mapping the user journey in sign-up. This is such a great piece of work. You are so structured and methodical in everything you do, with such high impact output!”</p></blockquote>
         <figcaption>
           <strong>Senior Manager, Product Management at HubSpot</strong>
           <span class="tq-ctx">January 2023</span>
@@ -349,11 +353,11 @@
 
     <h3 class="sub-title" id="show-value">Show value: your goal decides where you start</h3>
     <div class="prose">
-      <p>User testing early prototypes of the signup flow showed us that the "aha moment" (where people really clicked with this approach) came when they got to choose a goal that resonated.</p>
-      <p>I prioritised getting to that moment as quickly as possible, “earning the right” to ask the less intuitive but technically necessary questions later on. After signup, I also routed users to new account templates that matched their selections, so that it was clear HubSpot had “listened” during signup and set the account up accordingly.</p>
+      <p>User testing early prototypes of the sign-up flow showed us that the "aha moment" (where people really clicked with this approach) came when they got to choose a goal that resonated.</p>
+      <p>I prioritised getting to that moment as quickly as possible, “earning the right” to ask the less intuitive but technically necessary questions later on. After sign-up, I also routed users to new account templates that matched their selections, so that it was clear HubSpot had “listened” during sign-up and set the account up accordingly.</p>
       <p>Early experiments showed a statistically significant 25% increase in activation. Monetisation rose 52% in the same experiments.</p>
       <figure class="tq tq--aside">
-        <blockquote><p>“You drove principles and vision for the redesign, which is shaking up a stale approach to signup with innovative experiments to boost data insights and personalization for users. You played an important role in leading research projects to inform the work, and fostered collab with Growth Adoption colleagues to make sure the UX is seamless and that we don’t ship the org chart.”</p></blockquote>
+        <blockquote><p>“You drove principles and vision for the redesign, which is shaking up a stale approach to sign-up with innovative experiments to boost data insights and personalization for users. You played an important role in leading research projects to inform the work, and fostered collab with Growth Adoption colleagues to make sure the UX is seamless and that we don’t ship the org chart.”</p></blockquote>
         <figcaption>
           <strong>UX leadership at HubSpot</strong>
           <span class="tq-ctx">2023 review</span>
@@ -385,7 +389,7 @@
     .uc-controls{display:flex;gap:8px;margin:0 0 16px}
     .uc-btn{font:inherit;font-size:.8125rem;font-weight:600;color:var(--il-ink);background:#fff;border:1.5px solid var(--il-border);border-radius:5px;padding:7px 14px;cursor:pointer}
     .uc-btn:hover{background:var(--il-bg)}
-    .uc-btn:focus-visible,.uc-sum:focus-visible{outline:3px solid var(--il-accent);outline-offset:2px}
+    .uc-btn:focus-visible,.uc-sum:focus-visible{outline:3px solid var(--il-ink);outline-offset:2px}
     .uc-item{background:#fff;border:1.5px solid var(--il-border);border-radius:8px;margin:0 0 10px}
     .uc-item[open]{border-color:var(--il-ink)}
     .uc-sum{list-style:none;cursor:pointer;padding:14px 48px 14px 16px;position:relative;border-radius:8px}
@@ -616,7 +620,7 @@
     <h2 class="section-title" id="h-learned">What I learned</h2>
     <div class="prose">
       <ul>
-        <li><strong>People want human-feeling, goal-centred signup.</strong> Playing back what people told us, and explaining why we were asking, was how we built momentum.</li>
+        <li><strong>People want human-feeling, goal-centred sign-up.</strong> Playing back what people told us, and explaining why we were asking, was how we built momentum.</li>
         <li><strong>Give teams clear language to use and reuse across journeys.</strong> The use cases framework meant sign-up, the website, and onboarding described the same jobs in the same words.</li>
       </ul>
     </div>

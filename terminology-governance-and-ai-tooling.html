@@ -91,6 +91,10 @@
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
     .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
 
     /* Embedded visual: inconsistent labelling. Everything is scoped to .il. */
     .il {
@@ -164,7 +168,7 @@
       <p><a class="demo-link" href="https://terminology-prototype.vercel.app/" target="_blank" rel="noopener noreferrer">Try the demo version of my prototype<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
     <figure class="visual">
-      <img src="images/Terminology01.png" width="2640" height="2292" loading="lazy" alt="Screenshot of the Terminology checker tool, showing issues found, a filter to navigate issues by product area, and a table showing terms flagged by the tool, with recommendations to fix them." />
+      <img src="images/Terminology01.webp" width="1720" height="1493" loading="lazy" alt="Screenshot of the Terminology checker tool, showing issues found, a filter to navigate issues by product area, and a table showing terms flagged by the tool, with recommendations to fix them." />
     </figure>
   </section>
 
@@ -273,7 +277,7 @@
       </figure>
     </div>
     <figure class="visual">
-      <img src="images/Terminology02.png" width="1590" height="1226" loading="lazy" alt="Screenshot of a GitHub pull request comment, showing the tool detecting a banned term and suggesting a replacement." />
+      <img src="images/Terminology02.webp" width="1590" height="1226" loading="lazy" alt="Screenshot of a GitHub pull request comment, showing the tool detecting a banned term and suggesting a replacement." />
     </figure>
   </section>
 
@@ -297,7 +301,7 @@
       <p>I built an agent that uses those internal services to review a text string, a code change or a whole repository for terminology issues and propose the fix, ready to raise as a pull request.</p>
     </div>
     <figure class="visual">
-      <img src="images/Terminology03.png" width="2154" height="1484" loading="lazy" alt="The AI agent reviewing a code change and proposing a replacement term, with the reason." />
+      <img src="images/Terminology03.webp" width="1720" height="1185" loading="lazy" alt="The AI agent reviewing a code change and proposing a replacement term, with the reason." />
     </figure>
   </section>
 

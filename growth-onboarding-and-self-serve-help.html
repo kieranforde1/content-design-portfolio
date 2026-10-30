@@ -115,6 +115,10 @@
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
     .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
 
 
     /* Empty state before and after, rebuilt as HTML */
@@ -197,7 +201,7 @@
             </div>
           </div>
         </div>
-        <p class="es-note es-note--before">Focus on features, jargon, and effort.</p>
+        <p class="es-note es-note--before">Highlighted words focus on features, jargon and effort.</p>
       </div>
       <div class="es-col">
         <span class="flow-label after">After</span>
@@ -214,7 +218,7 @@
             </div>
           </div>
         </div>
-        <p class="es-note es-note--after">Names the goal, then shows how easy it is.</p>
+        <p class="es-note es-note--after">Highlighted words name the goal, then show how easy it is.</p>
       </div>
     </figure>
 <p>I also designed new guided onboarding tours, built around “<strong>aha moments</strong>”: the specific point where someone connected with how HubSpot could solve a problem for them.</p>
@@ -228,7 +232,7 @@
   </figcaption>
 </figure>
 <figure class="embed">
-      <iframe scrolling="no" src="images/OnboardingHelp02.html" title="Interactive demo of a HubSpot guided tour. Click through the steps to see how each one names the next action in plain words." style="display:block;width:100%;height:300px;border:0"></iframe>
+      <iframe src="images/OnboardingHelp02.html" title="Interactive demo of a HubSpot guided tour. Click through the steps to see how each one names the next action in plain words." style="display:block;width:100%;height:300px;border:0"></iframe>
     </figure>
     </div>
   </section>
@@ -236,7 +240,7 @@
   <section class="section" id="help-tool" aria-labelledby="h-help-tool">
     <h2 class="section-title" id="h-help-tool">Help tool: giving users answers in context</h2>
     <div class="prose">
-<p>Working in HubSpot’s Growth Onboarding team, we were successfully converting more users to try out HubSpot for the first time. One consequence was that support costs increased, as more people looked for help when they got stuck.</p>
+<p>In HubSpot’s Growth Onboarding team, we were successfully converting more users to try out HubSpot for the first time. One consequence was that support costs increased, as more people looked for help when they got stuck.</p>
 <p>To help people get unstuck (and reduce these costs), I helped redesign HubSpot's help tool so customers could solve problems themselves. I worked with a product manager to identify the most common reasons people turned to support.</p>
 <p>The old help tool was a chat in the bottom-right corner. Earlier testing showed the majority of people looked for help in the navigation first, so the new tool moved help to the top navigation and opened on a search screen. When users typed a query, the new design gave short, specific, step-by-step answers instead of a chatbot response.</p>
 <p>I wrote dozens of contextual, step-by-step snippets and designed the panel states and text variations around them. I wrote directly in the Figma designs alongside a principal product designer. Working with a large volume of content, I set up a process to review the copy, agree changes, and check the finished screens. I also started guidance on what makes a good step-by-step answer, and worked with a colleague on a database of the questions people ask, with the short answers, prompts and autocomplete suggestions behind the search. It was a manual process, so managing that content as the library grew became the next problem to solve.</p>
@@ -249,7 +253,7 @@
 <p>The third group let us separate the effect of moving Help from the effect of redesigning it. Variant 1 did best. Total self-service (people who found an answer without contacting support, or probably did) rose from 28.9% to 51.8%. Tickets raised per 100 searches or chats fell from 74 to 47, and customer revenue retention held steady.</p>
 <p>It was a team result: moving Help and redesigning it worked together, and it was rolled out to Starter customers.</p>
 <figure class="embed">
-      <iframe scrolling="no" src="images/OnboardingHelp03.html" title="Interactive demo of the help panel. Type a question to see short, step-by-step answers." style="display:block;width:100%;height:300px;border:0"></iframe>
+      <iframe src="images/OnboardingHelp03.html" title="Interactive demo of the help panel. Type a question to see short, step-by-step answers." style="display:block;width:100%;height:300px;border:0"></iframe>
     </figure>
     </div>
   </section>
@@ -279,7 +283,7 @@
   </figcaption>
 </figure>
 <figure class="embed">
-      <iframe scrolling="no" src="images/OnboardingHelp04.html" title="Interactive demo of sign-up prompts for microapps, showing what the prompt says, when it appears, where it sits and how it works." style="display:block;width:100%;height:300px;border:0"></iframe>
+      <iframe src="images/OnboardingHelp04.html" title="Interactive demo of sign-up prompts for microapps, showing what the prompt says, when it appears, where it sits and how it works." style="display:block;width:100%;height:300px;border:0"></iframe>
     </figure>
     </div>
   </section>
@@ -308,7 +312,7 @@
     <h2 class="section-title" id="h-related">Related work</h2>
     <div class="prose">
       <ul>
-        <li><a href="growth-sign-up-flow.html"><strong>Redesigning sign-up so it plays back what people tell us</strong></a>: a sign-up flow that plays back what people tell us.</li>
+        <li><a href="growth-sign-up-flow.html"><strong>Redesigning sign-up so it plays back what people tell us</strong></a>: the sign-up flow and the use case content framework behind it.</li>
       </ul>
     </div>
   </section>
