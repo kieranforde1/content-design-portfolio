@@ -8,7 +8,7 @@
 //   node scripts/sync-site.mjs --rows <rows.json>          build, verify, then write
 //   node scripts/sync-site.mjs --rows <rows.json> --check  verify the files as committed, write nothing
 //
-// Each row needs: "Case study", "Area", "Status", "Slug", "Role lens" (JSON string or array), "Short description".
+// Each row needs: "Case study", "Area", "Status", "Slug", "Short description".
 // Exit code 1 means the sync was stopped. Nothing is written in that case.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -37,7 +37,6 @@ const norm = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 
 const rows = JSON.parse(readFileSync(rowsPath, 'utf8')).map((r) => ({
   title: r['Case study'], area: r['Area'], status: r['Status'], slug: r['Slug'], short: r['Short description'],
-  lens: typeof r['Role lens'] === 'string' ? JSON.parse(r['Role lens'] || '[]') : (r['Role lens'] || []),
 }));
 const live = rows.filter((r) => r.status === 'Live');
 const liveBySlug = new Map(live.map((r) => [r.slug, r]));
@@ -50,7 +49,6 @@ const cardInfo = (html) => ({
   cta: (html.match(/class="project-cta">([\s\S]*?)<\/a>/) || [])[1],
   title: strip((html.match(/<h3 class="project-title">([\s\S]*?)<\/h3>/) || [])[1] || ''),
   area: strip((html.match(/<span class="tag">([\s\S]*?)<\/span>/) || [])[1] || ''),
-  lens: [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => strip(m[1])),
   short: strip((html.match(/<p class="project-desc">([\s\S]*?)<\/p>/) || [])[1] || ''),
 });
 const old = new Map(existing.map(cardInfo).map((c) => [c.slug, c]));
@@ -66,7 +64,6 @@ function card(r) {
   const cta = old.get(r.slug)?.cta ?? `Read the case study<span class="sr-only">: ${esc(r.title)}</span> →`;
   return `  <article class="project-card">
     <span class="tag">${esc(r.area)}</span>
-    <ul class="lens-tags" aria-label="Role focus">${r.lens.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
     <h3 class="project-title">${esc(r.title)}</h3>
     <p class="project-desc">${esc(r.short)}</p>
     <a href="${r.slug}.html" class="project-cta">${cta}</a>
@@ -99,7 +96,6 @@ function verify(html, source) {
     diff(`${source}: ${r.slug} text differs from Notion Short description`, r.short, c.short);
     diff(`${source}: ${r.slug} heading differs from Notion Case study`, r.title, c.title);
     diff(`${source}: ${r.slug} label differs from Notion Area`, r.area, c.area);
-    diff(`${source}: ${r.slug} tags differ from Notion Role lens`, r.lens.join(' | '), c.lens.join(' | '));
   }
   for (const c of cards) if (!liveBySlug.has(c.slug)) problems.push(`${source}: card for "${c.slug}" but its Notion Status is not Live`);
   const hasNote = html.includes('class="coming-soon"');
