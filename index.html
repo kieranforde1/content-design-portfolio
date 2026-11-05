@@ -5,9 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kieran Forde | Senior Content Designer: content systems and AI workflows</title>
   <meta name="description" content="Kieran Forde is a senior content designer with over 10 years' experience, building the content systems and AI workflows that keep product language consistent across 200+ product teams." />
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kieran Forde" />
+  <meta property="og:title" content="Kieran Forde | Senior Content Designer: content systems and AI workflows" />
+  <meta property="og:description" content="Kieran Forde is a senior content designer with over 10 years' experience, building the content systems and AI workflows that keep product language consistent across 200+ product teams." />
+  <meta property="og:url" content="https://kieran-forde.vercel.app/" />
+  <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait of Kieran Forde: a smiling man with a short beard, wearing a navy t-shirt, against an orange background." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --col-accent: #B07846;
@@ -21,7 +34,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--font-sans); font-weight: 300; background: var(--col-cream); color: var(--col-neutral); min-height: 100vh; display: flex; flex-direction: column; }
+    body { font-family: var(--font-sans); font-weight: 400; background: var(--col-cream); color: var(--col-neutral); min-height: 100vh; display: flex; flex-direction: column; }
 
     nav { position: sticky; top: 0; z-index: 100; background: var(--col-primary); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 60px; }
     .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
@@ -45,10 +58,10 @@
     .hero-portrait img { display: block; width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 3px solid var(--col-accent-light); }
 
     main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 32px 40px 96px; scroll-margin-top: 80px; }
-    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-primary); margin-bottom: 20px; }
+    .section-label { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-primary); margin-bottom: 20px; }
     .project-card { position: relative; background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 32px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(28,43,58,0.10); border-color: rgba(28,43,58,0.18); }
-    .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; background: rgba(176,120,70,0.12); color: var(--col-primary); margin-bottom: 18px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; background: rgba(176,120,70,0.12); color: var(--col-primary); margin-bottom: 18px; }
     .project-card .tag { margin-bottom: 14px; }
     .project-card + .project-card { margin-top: 20px; }
     .project-title { font-family: var(--font-serif); font-size: 26px; line-height: 1.3; color: var(--col-primary); margin-bottom: 10px; }
@@ -58,10 +71,6 @@
     .project-card:hover .project-cta { text-decoration: underline; text-underline-offset: 3px; }
     .project-card:focus-within { outline: 2px solid var(--col-accent); outline-offset: 3px; }
     .project-cta:focus-visible { outline: none; }
-
-    .coming-soon { margin-top: 20px; padding: 24px 28px; border: 1.5px dashed rgba(28,43,58,0.3); border-radius: 12px; color: rgba(20,20,20,0.82); }
-    .coming-title { font-size: 16px; font-weight: 700; color: var(--col-primary); margin-bottom: 6px; }
-    .coming-soon p { font-size: 15px; line-height: 1.6; }
 
     footer { background: var(--col-neutral); padding: 32px 40px; }
     .footer-note { font-size: 12px; color: rgba(255,255,255,0.7); }
@@ -75,19 +84,24 @@
       .hero-portrait img { width: 120px; height: 120px; }
       .nav-logo { font-size: 18px; white-space: nowrap; }
       .nav-links { gap: 14px; }
-      .nav-link { font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; }
-    }
-    @media (max-width: 480px) {
-      .nav-links a[href="#selected-work"] { display: none; }
+      .nav-link { font-size: 12px; letter-spacing: 0.04em; white-space: nowrap; }
         main { padding: 24px 20px 64px; }
       .project-card { padding: 22px 20px; }
       footer { padding: 24px 20px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links a[href="#selected-work"] { display: none; }
     }
     :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
     nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
     .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .project-card:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -151,11 +165,6 @@
     <p class="project-desc">The flagship launch at the company's 2025 product conference, with 15 agents on the platform. I defined 40+ terms and concepts, drafted HubSpot's first AI content guidelines and ran a small research programme on labels.</p>
     <a href="ai-agents-concepts-names-and-structure.html" class="project-cta">Read the AI agents case study →</a>
   </article>
-
-  <div class="coming-soon" role="note">
-    <h3 class="coming-title">More case studies are on the way</h3>
-    <p>I'm building out the rest of my portfolio, so more case studies will appear here soon.</p>
-  </div>
   <!-- cards:end -->
 </main>
 

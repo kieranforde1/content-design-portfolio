@@ -5,9 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Content strategy for an AI agent builder | Kieran Forde</title>
   <meta name="description" content="How I defined plain-language concepts, names and structure for HubSpot's AI agent builder, then tested them with users." />
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kieran Forde" />
+  <meta property="og:title" content="Content strategy for an AI agent builder | Kieran Forde" />
+  <meta property="og:description" content="How I defined plain-language concepts, names and structure for HubSpot's AI agent builder, then tested them with users." />
+  <meta property="og:url" content="https://kieran-forde.vercel.app/ai-agents-concepts-names-and-structure.html" />
+  <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait of Kieran Forde: a smiling man with a short beard, wearing a navy t-shirt, against an orange background." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --col-accent: #B07846;
@@ -21,7 +34,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--font-sans); font-weight: 300; background: var(--col-cream); color: var(--col-neutral); }
+    body { font-family: var(--font-sans); font-weight: 400; background: var(--col-cream); color: var(--col-neutral); }
 
     /* NAV */
     nav {
@@ -32,6 +45,7 @@
     .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
     .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-muted); text-decoration: none; }
     .nav-link:hover { color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
 
     /* HERO */
     .hero { background: var(--col-primary); padding: 72px 40px 100px; position: relative; overflow: hidden; }
@@ -40,7 +54,7 @@
       background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%);
     }
     .hero-inner { max-width: 860px; margin: 0 auto; }
-    .hero-breadcrumb { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
+    .hero-breadcrumb { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
     .hero-breadcrumb a { color: var(--col-accent-light); text-decoration: none; }
     .hero-breadcrumb a:hover { text-decoration: underline; }
     .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 400; color: #fff; line-height: 1.2; margin-bottom: 24px; }
@@ -48,7 +62,7 @@
     .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
     .hero-meta-row .meta-item { max-width: 460px; }
     .meta-item { display: flex; flex-direction: column; gap: 4px; }
-    .meta-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
+    .meta-label { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
     .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
 
     /* BODY */
@@ -183,15 +197,25 @@
       .nm-table td, .nm-table td:first-child, .nm-table td:last-child { background: none; border-radius: 0; padding: 8px 16px; }
       .nm-table td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #4a5568; margin-bottom: 2px; }
       nav, .hero { padding-left: 20px; padding-right: 20px; }
+      .nav-logo { font-size: 18px; white-space: nowrap; }
+      .nav-links { gap: 14px; }
+      .nav-link { letter-spacing: 0.04em; white-space: nowrap; }
       .page-body { padding: 40px 20px 80px; }
       footer { padding: 24px 20px; }
       .glance { padding: 20px 18px 8px; }
+    }
+    @media (max-width: 400px) {
+      nav { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; row-gap: 8px; }
     }
     :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
     nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
     .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
 
   </style>
   <link rel="stylesheet" href="quotes.css" />
@@ -202,7 +226,11 @@
 
 <nav aria-label="Main">
   <a href="index.html" class="nav-logo">Kieran Forde</a>
-  <a href="index.html" class="nav-link">Selected work</a>
+  <div class="nav-links">
+    <a href="index.html#selected-work" class="nav-link">Selected work</a>
+    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a href="mailto:kieranforde1@gmail.com" class="nav-link">Contact</a>
+  </div>
 </nav>
 
 <header class="hero">
@@ -364,7 +392,7 @@
   <section class="section" id="research-and-testing" aria-labelledby="h-research-and-testing">
     <h2 class="section-title" id="h-research-and-testing">Research and testing</h2>
     <div class="prose">
-      <p>After the first version of the agent studio was ready, I planned and ran a research programme to test whether the content and terminology were easy to find and understand. It included a prototype and unmoderated tests. I also designed a tree test for the navigation menu, which had been drafted without my involvement. I wanted to explore two hypotheses about ways people might struggle with the navigation:</p>
+      <p>After the first version of the agent builder was ready, I planned and ran a research programme to test whether the content and terminology were easy to find and understand. It included a prototype and unmoderated tests. I also designed a tree test for the navigation menu, which had been drafted without my involvement. I wanted to explore two hypotheses about ways people might struggle with the navigation:</p>
       <ol>
         <li>Connecting the navigation label, “Breeze”, with the new AI features it represented</li>
         <li>Making a connection between the feature name “Breeze Studio” and the new agent builder we had developed</li>
@@ -385,7 +413,7 @@
   <section class="section" id="information-matrix" aria-labelledby="h-information-matrix">
     <h2 class="section-title" id="h-information-matrix">Information matrix</h2>
     <div class="prose">
-      <p>Combining my research with existing discovery work, I built an information matrix that describes each step of the agent journey and the language used at each step, across product lines. It became a strategic reference for the team, and I updated it as product decisions change.</p>
+      <p>Combining my research with existing discovery work, I built an information matrix that describes each step of the agent journey and the language used at each step, across product lines. It became a strategic reference for the team, and I updated it as product decisions changed.</p>
     </div>
     <figure class="embed">
     <div class="ajm" id="ajm">
@@ -403,7 +431,7 @@
 
 const steps = [
  {name:"Identifying the problem", cells:[
-  `How Agents can to solve specific business challenges
+  `How agents can solve specific business challenges
 Whether AI can help with their problems
 If there's a faster way to work
 How to reduce manual work
@@ -416,13 +444,13 @@ Where to start exploring options`,
   `Identify automation opportunities
 Recognize AI as a viable solution
 Commit time to exploring and setting agents up
-Connect the agents on offer with the pain points they have experiences
+Connect the agents on offer with the pain points they have experienced
 Look for agents in HubSpot
 Think beyond initial use cases`,
   `Users don’t think to turn to Marketplace or Agents to solve their problems
 Users don’t see the link between their problem and a relevant agent
 Users try to solve the problem with Copilot when they need a more specialized agent.`,
-  `“I’d expect to give it a task and have it work on that task… and try to solve it without me having to give it a hundred percent of the direction that it needs.” Sean
+  `“I’d expect to give it a task and have it work on that task… and try to solve it without me having to give it a hundred percent of the direction that it needs.” Participant 1
 
 Users often don't start by looking for "agents" specifically. They look for solutions to business problems. Many aren't aware of what AI agents can do or how they differ from other automation options. Often, initial discovery comes from pain points, not technology interest.`,
   `Voice: Clear, Human, Helpful
@@ -432,7 +460,7 @@ Trust Pillars: Benevolence, Ability
 Frame in terms of business problems
 Use everyday language
 Show concrete examples of problems solved
-Connect to Growth Gabby's efficiency goals`,
+Connect to the user's efficiency goals`,
   `"Streamline your workflow"
 "Automate repetitive tasks"
 "Free up time to spend on what’s most important"
@@ -450,7 +478,7 @@ How they can find relevant agents using search and filters
 Compatibility with their current setup
 How agents might solve their pain points
 Whether they can trust agents`,
-  `Navigate marketplace with confidence what they are seeing
+  `Navigate the marketplace with confidence in what they are seeing
 Understand agent capabilities at a high level
 Identify relevant agents for their needs
 Begin visualizing agent implementation
@@ -458,7 +486,7 @@ Select an agent and take the next step to using it`,
   `Users don’t have permissions to add or edit an agent or data source to solve their problem
 User misunderstands whether an agent is relevant to their problem
 Reluctance to spend the time required to set up, test, and iterate the agent`,
-  `“I’d probably start looking through and seeing hey, which agents would actually be helpful for me.” Sean
+  `“I’d probably start looking through and seeing hey, which agents would actually be helpful for me.” Participant 1
 
 Users compare this to existing app marketplaces and expect similar discovery mechanisms. Some users showed confusion around what an agent is, initially thinking of chatbots. Users want clear categorization and filtering options.`,
   `Voice: Clear, Human, Helpful
@@ -495,7 +523,7 @@ Share selected agents with team members`,
   `Marketplace listings don’t demonstrate ROI or time savings clearly enough to justify deeper investigation.
 Lack of relevant testimonials, role-specific examples, or industry validation leads to uncertainty.
 Users struggle to evaluate agents without a trial or demo—especially when output quality is unknown.`,
-  `“It’s not trying to use buzzword[s]… I look at this and go, there’s something here for [the] company object… I’d expect to see if there’s a company research agent, there’s a contact research agent” Gregor
+  `“It’s not trying to use buzzword[s]… I look at this and go, there’s something here for [the] company object… I’d expect to see if there’s a company research agent, there’s a contact research agent” Participant 2
 
 In testing, some customers found agent descriptions vague, making it difficult to form a clear mental model of the output or required inputs. They wanted more context and clarity about what the agent actually does and its effect on their account.`,
   `Voice: Clear, Human, Helpful
@@ -532,7 +560,7 @@ Share activation with team if relevant`,
   `Unclear what permissions, dependencies, or data access the agent requires before installation.
 No upfront guidance on where the agent will appear or how it integrates into existing workflows.
 Admins are hesitant to enable agents broadly without role-based controls or visibility into user impact.`,
-  `“If I click activate, I would assume that it would do something to integrate it into… my current workflow.” Pete
+  `“If I click activate, I would assume that it would do something to integrate it into… my current workflow.” Participant 3
 
 Users expected to be taken directly to the agent's settings or configuration page immediately after installation, before the first run opportunity. This would allow personalization before receiving information or triggering actions.`,
   `Voice: Clear, Human, Kind
@@ -573,7 +601,7 @@ Balance customization with simplicity`,
   `Setup feels abstract; users don’t know what inputs are required or what a “successful” config looks like.
 Terminology (e.g., “skills,” “triggers,” “data sources”) is unfamiliar or overloaded.
 There’s no safe, sandboxed way to test the agent without risk of real data leakage or business disruption.`,
-  `“I would now expect that I can change instructions… run the next test and compare the different data sets or test results.” Thorsten
+  `“I would now expect that I can change instructions… run the next test and compare the different data sets or test results.” Participant 4
 
 Users wanted to know the intended output or inputs for the agent. They expressed concerns about agents taking actions without proper testing and validation first. The concept of "skills" as modular building blocks was understood but potentially overwhelming.`,
   `Voice: Clear, Helpful, Human
@@ -611,7 +639,7 @@ Monitor and optimize usage`,
   `It’s unclear when the agent acts—manual vs. automatic, real-time vs. scheduled.
 Triggers don’t match user workflows or mental models.
 Fear of unexpected behavior (e.g., automated sends or edits) blocks adoption.`,
-  `“If I’ve got… a thousand calls a week, this list is gonna be pretty exhaustive… I’d want a button right here that says run the agent as opposed to me having to go… into the agent hub.” Pete
+  `“If I’ve got… a thousand calls a week, this list is gonna be pretty exhaustive… I’d want a button right here that says run the agent as opposed to me having to go… into the agent hub.” Participant 3
 
 A significant theme was the strong desire for contextual triggering directly from HubSpot records rather than having to navigate to the Agent Library. Event-based triggers were highly desired for automating research tasks.`,
   `Voice: Clear, Helpful
@@ -649,7 +677,7 @@ Recruit other team members to use agents`,
   `Outputs aren’t contextualized—users don’t know what’s AI-generated or why.
 No easy way to edit, approve, or refine the output before action is taken.
 Low trust in quality leads users to ignore or redo the agent’s work.`,
-  `“It allows you to do a customer call recap, and saves you a lot of time when you go into your customer contact data.” Pete
+  `“It allows you to do a customer call recap, and saves you a lot of time when you go into your customer contact data.” Participant 3
 
 Users want outputs to be easily accessible and appear in relevant contexts, with suggestions for dedicated tabs or prominent icons on records. The nature of the output needs to be valuable and not just "noise."`,
   `Voice: Clear, Helpful, Human
@@ -687,7 +715,7 @@ Share wins and learnings with team`,
   `There’s no clear dashboard to track usage, value, or success over time.
 Users don’t know how to improve results—no feedback loop or training mechanism.
 Performance data feels too high-level or too buried to be actionable.`,
-  `“If we have multiple people in there… having visibility into how your team is using it is really the crux of it... If they’re paying for it… then it becomes also about like, are they getting their money’s worth? So who’s using all the credits?” Tessa
+  `“If we have multiple people in there… having visibility into how your team is using it is really the crux of it... If they’re paying for it… then it becomes also about like, are they getting their money’s worth? So who’s using all the credits?” Participant 5
 
 Research showed ongoing monitoring and optimization were critical for long-term adoption. Users wanted clear metrics to demonstrate value and identify opportunities for improvement.`,
   `Voice: Clear, Helpful
@@ -729,14 +757,14 @@ function body(kind,text){
   return '<div class="meta">'+meta+'</div>'+ul((blocks[1]||'').split('\n'));
 }
 function render(){
-  titleEl.textContent='Step '+cur+': '+steps[cur].name;
+  titleEl.textContent='Step '+(cur+1)+': '+steps[cur].name;
   [...stepsEl.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cur)));
   rowsEl.innerHTML=rows.map((r,i)=>'<details'+(i===0?' open':'')+'><summary>'+esc(r.label)+(r.sub?' <small>'+esc(r.sub)+'</small>':'')+'</summary><div class="body">'+body(r.kind,steps[cur].cells[i])+'</div></details>').join('');
 }
 steps.forEach((s,i)=>{
   const b=document.createElement('button');
   b.type='button'; 
-  b.innerHTML='<span class="n">Step '+i+'</span>'+esc(s.name);
+  b.innerHTML='<span class="n">Step '+(i+1)+'</span>'+esc(s.name);
   b.onclick=()=>{cur=i;render();};
   stepsEl.appendChild(b);
 });
@@ -773,7 +801,7 @@ render();
     <h2 class="section-title" id="h-content-workflow">Content workflow and ways of working</h2>
     <div class="prose">
       <ul>
-        <li><strong>Shipping copy faster.</strong> I set up a workflow in GitHub, so I could edit content strings directly, without waiting for my copy improvements to be incorporated into broader design version updates, which were slow to get signoff. This cut engineering overhead and let the team fix content quickly while wider design work was slower.</li>
+        <li><strong>Shipping copy faster.</strong> I set up a workflow in GitHub, so I could edit content strings directly, without waiting for my copy improvements to be incorporated into broader design version updates, which were slow to get sign-off. This cut engineering overhead and let the team fix content quickly while wider design work was slower.</li>
       </ul>
       <figure class="tq tq--aside">
         <blockquote><p>“When design delays blocked improvements, you shipped fixes directly in GitHub.”</p></blockquote>
@@ -817,11 +845,9 @@ render();
   <section class="section" id="related-work" aria-labelledby="h-related-work">
     <h2 class="section-title" id="h-related-work">Related work</h2>
     <div class="prose">
-      <!-- Design systems is not published yet, so it is plain text. Link it when it goes live. -->
       <ul>
         <li><a href="terminology-governance-and-ai-tooling.html"><strong>Building terminology governance and AI tooling for 200+ product teams</strong></a>: the checker that keeps these terms consistent across the product.</li>
         <li><a href="growth-onboarding-and-self-serve-help.html"><strong>Getting new users to value: guided tours, empty states and in-product help</strong></a>: guided tours, a redesigned help tool and microapp journeys, measured through experiments.</li>
-        <li><strong>Design systems:</strong> component guidelines written for engineers and AI agents.</li>
       </ul>
     </div>
   </section>

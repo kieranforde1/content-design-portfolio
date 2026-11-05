@@ -5,9 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Onboarding and in-product help | Kieran Forde</title>
   <meta name="description" content="Content design on HubSpot's Growth team: guided tours and empty states that raised first-time feature use by 14%, a help tool redesign and microapp journeys." />
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kieran Forde" />
+  <meta property="og:title" content="Onboarding and in-product help | Kieran Forde" />
+  <meta property="og:description" content="Content design on HubSpot's Growth team: guided tours and empty states that raised first-time feature use by 14%, a help tool redesign and microapp journeys." />
+  <meta property="og:url" content="https://kieran-forde.vercel.app/growth-onboarding-and-self-serve-help.html" />
+  <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait of Kieran Forde: a smiling man with a short beard, wearing a navy t-shirt, against an orange background." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --col-accent: #B07846;
@@ -21,7 +34,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--font-sans); font-weight: 300; background: var(--col-cream); color: var(--col-neutral); }
+    body { font-family: var(--font-sans); font-weight: 400; background: var(--col-cream); color: var(--col-neutral); }
 
     /* NAV */
     nav {
@@ -32,6 +45,7 @@
     .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
     .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-muted); text-decoration: none; }
     .nav-link:hover { color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
 
     /* HERO */
     .hero { background: var(--col-primary); padding: 72px 40px 100px; position: relative; overflow: hidden; }
@@ -40,7 +54,7 @@
       background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%);
     }
     .hero-inner { max-width: 860px; margin: 0 auto; }
-    .hero-breadcrumb { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
+    .hero-breadcrumb { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
     .hero-breadcrumb a { color: var(--col-accent-light); text-decoration: none; }
     .hero-breadcrumb a:hover { text-decoration: underline; }
     .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 400; color: #fff; line-height: 1.2; margin-bottom: 24px; }
@@ -48,7 +62,7 @@
     .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
     .hero-meta-row .meta-item { max-width: 460px; }
     .meta-item { display: flex; flex-direction: column; gap: 4px; }
-    .meta-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
+    .meta-label { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
     .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
 
     /* BODY */
@@ -106,15 +120,25 @@
     @media (max-width: 720px) {
       .flow-grid { grid-template-columns: 1fr; }
       nav, .hero { padding-left: 20px; padding-right: 20px; }
+      .nav-logo { font-size: 18px; white-space: nowrap; }
+      .nav-links { gap: 14px; }
+      .nav-link { letter-spacing: 0.04em; white-space: nowrap; }
       .page-body { padding: 40px 20px 80px; }
       footer { padding: 24px 20px; }
       .glance { padding: 20px 18px 8px; }
+    }
+    @media (max-width: 400px) {
+      nav { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; row-gap: 8px; }
     }
     :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
     nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
     .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
 
 
     /* Empty state before and after, rebuilt as HTML */
@@ -125,7 +149,7 @@
     .es-dot { width: 12px; height: 12px; border-radius: 50%; background: #FF7A59; flex: none; }
     .es-pill { height: 6px; width: 32px; border-radius: 3px; background: #516F90; }
     .es-page-title { font-size: 20px; font-weight: 400; color: #33475B; padding: 12px 14px; border-bottom: 1px solid rgba(28,43,58,0.12); }
-    .es-page-title small { font-size: 11px; color: #516F90; }
+    .es-page-title small { font-size: 12px; color: #516F90; }
     .es-empty { display: flex; gap: 12px; align-items: flex-start; padding: 18px 14px 22px; }
     .es-copy { flex: 1; min-width: 0; }
     .es-heading { font-size: 18px; line-height: 1.3; color: #33475B; margin-bottom: 12px; }
@@ -150,7 +174,11 @@
 
 <nav aria-label="Main">
   <a href="index.html" class="nav-logo">Kieran Forde</a>
-  <a href="index.html" class="nav-link">Selected work</a>
+  <div class="nav-links">
+    <a href="index.html#selected-work" class="nav-link">Selected work</a>
+    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a href="mailto:kieranforde1@gmail.com" class="nav-link">Contact</a>
+  </div>
 </nav>
 
 <header class="hero">
@@ -197,7 +225,7 @@
             </div>
           </div>
         </div>
-        <p class="es-note es-note--before">Focus on features, jargon, and effort.</p>
+        <p class="es-note es-note--before">Highlighted words focus on features, jargon and effort.</p>
       </div>
       <div class="es-col">
         <span class="flow-label after">After</span>
@@ -214,7 +242,7 @@
             </div>
           </div>
         </div>
-        <p class="es-note es-note--after">Names the goal, then shows how easy it is.</p>
+        <p class="es-note es-note--after">Highlighted words name the goal, then show how easy it is.</p>
       </div>
     </figure>
 <p>I also designed new guided onboarding tours, built around “<strong>aha moments</strong>”: the specific point where someone connected with how HubSpot could solve a problem for them.</p>
@@ -228,7 +256,7 @@
   </figcaption>
 </figure>
 <figure class="embed">
-      <iframe scrolling="no" src="images/OnboardingHelp02.html" title="Interactive demo of a HubSpot guided tour. Click through the steps to see how each one names the next action in plain words." style="display:block;width:100%;height:300px;border:0"></iframe>
+      <iframe src="images/OnboardingHelp02.html" title="Interactive demo of a HubSpot guided tour. Click through the steps to see how each one names the next action in plain words." style="display:block;width:100%;height:300px;border:0"></iframe>
     </figure>
     </div>
   </section>
@@ -236,7 +264,7 @@
   <section class="section" id="help-tool" aria-labelledby="h-help-tool">
     <h2 class="section-title" id="h-help-tool">Help tool: giving users answers in context</h2>
     <div class="prose">
-<p>Working in HubSpot’s Growth Onboarding team, we were successfully converting more users to try out HubSpot for the first time. One consequence was that support costs increased, as more people looked for help when they got stuck.</p>
+<p>In HubSpot’s Growth Onboarding team, we were successfully converting more users to try out HubSpot for the first time. One consequence was that support costs increased, as more people looked for help when they got stuck.</p>
 <p>To help people get unstuck (and reduce these costs), I helped redesign HubSpot's help tool so customers could solve problems themselves. I worked with a product manager to identify the most common reasons people turned to support.</p>
 <p>The old help tool was a chat in the bottom-right corner. Earlier testing showed the majority of people looked for help in the navigation first, so the new tool moved help to the top navigation and opened on a search screen. When users typed a query, the new design gave short, specific, step-by-step answers instead of a chatbot response.</p>
 <p>I wrote dozens of contextual, step-by-step snippets and designed the panel states and text variations around them. I wrote directly in the Figma designs alongside a principal product designer. Working with a large volume of content, I set up a process to review the copy, agree changes, and check the finished screens. I also started guidance on what makes a good step-by-step answer, and worked with a colleague on a database of the questions people ask, with the short answers, prompts and autocomplete suggestions behind the search. It was a manual process, so managing that content as the library grew became the next problem to solve.</p>
@@ -249,7 +277,7 @@
 <p>The third group let us separate the effect of moving Help from the effect of redesigning it. Variant 1 did best. Total self-service (people who found an answer without contacting support, or probably did) rose from 28.9% to 51.8%. Tickets raised per 100 searches or chats fell from 74 to 47, and customer revenue retention held steady.</p>
 <p>It was a team result: moving Help and redesigning it worked together, and it was rolled out to Starter customers.</p>
 <figure class="embed">
-      <iframe scrolling="no" src="images/OnboardingHelp03.html" title="Interactive demo of the help panel. Type a question to see short, step-by-step answers." style="display:block;width:100%;height:300px;border:0"></iframe>
+      <iframe src="images/OnboardingHelp03.html" title="Interactive demo of the help panel. Type a question to see short, step-by-step answers." style="display:block;width:100%;height:300px;border:0"></iframe>
     </figure>
     </div>
   </section>
@@ -279,7 +307,7 @@
   </figcaption>
 </figure>
 <figure class="embed">
-      <iframe scrolling="no" src="images/OnboardingHelp04.html" title="Interactive demo of sign-up prompts for microapps, showing what the prompt says, when it appears, where it sits and how it works." style="display:block;width:100%;height:300px;border:0"></iframe>
+      <iframe src="images/OnboardingHelp04.html" title="Interactive demo of sign-up prompts for microapps, showing what the prompt says, when it appears, where it sits and how it works." style="display:block;width:100%;height:300px;border:0"></iframe>
     </figure>
     </div>
   </section>
@@ -308,7 +336,7 @@
     <h2 class="section-title" id="h-related">Related work</h2>
     <div class="prose">
       <ul>
-        <li><a href="growth-sign-up-flow.html"><strong>Redesigning sign-up so it plays back what people tell us</strong></a>: a sign-up flow that plays back what people tell us.</li>
+        <li><a href="growth-sign-up-flow.html"><strong>Redesigning sign-up so it plays back what people tell us</strong></a>: the sign-up flow and the use case content framework behind it.</li>
       </ul>
     </div>
   </section>

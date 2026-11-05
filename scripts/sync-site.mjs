@@ -23,10 +23,6 @@ if (!rowsPath || rowsPath.startsWith('--')) { console.error('Usage: sync-site.mj
 const SITE = 'https://kieran-forde.vercel.app';
 const START = '<!-- cards:start (built by scripts/sync-site.mjs from Notion, do not edit by hand) -->';
 const END = '<!-- cards:end -->';
-const NOTE = `  <div class="coming-soon" role="note">
-    <h3 class="coming-title">More case studies are on the way</h3>
-    <p>I'm building out the rest of my portfolio, so more case studies will appear here soon.</p>
-  </div>`;
 
 const read = (f) => readFileSync(join(root, f), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -69,7 +65,7 @@ function card(r) {
     <a href="${r.slug}.html" class="project-cta">${cta}</a>
   </article>`;
 }
-const block = `${START}\n${sorted.map(card).join('\n\n')}${live.length < rows.length ? `\n\n${NOTE}` : ''}\n  ${END}`;
+const block = `${START}\n${sorted.map(card).join('\n\n')}\n  ${END}`;
 
 let newIndex;
 if (indexHtml.includes(START.slice(0, 12))) {
@@ -98,8 +94,6 @@ function verify(html, source) {
     diff(`${source}: ${r.slug} label differs from Notion Area`, r.area, c.area);
   }
   for (const c of cards) if (!liveBySlug.has(c.slug)) problems.push(`${source}: card for "${c.slug}" but its Notion Status is not Live`);
-  const hasNote = html.includes('class="coming-soon"');
-  if (hasNote !== live.length < rows.length) problems.push(`${source}: "More case studies" note should be ${live.length < rows.length ? 'shown' : 'removed'} (${live.length} of ${rows.length} Live)`);
 }
 
 if (flag('--check')) {
@@ -150,4 +144,4 @@ for (const [f, { html, next }] of pages) put(f, next, html);
 let oldMap = ''; try { oldMap = read('sitemap.xml'); } catch {}
 put('sitemap.xml', sitemap, oldMap);
 console.log(changed.length ? `Updated: ${changed.join(', ')}` : 'Nothing to change.');
-console.log(`${live.length} of ${rows.length} case studies Live; note ${live.length < rows.length ? 'kept' : 'removed'}.`);
+console.log(`${live.length} of ${rows.length} case studies Live.`);
