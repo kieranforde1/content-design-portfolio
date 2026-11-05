@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leading a content team at the UK's statistics office | Kieran Forde</title>
+  <meta name="description" content="How I led a 30-person content team at the UK's Office for National Statistics, raising on-time publishing by 40% and setting one house style for 100+ teams." />
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kieran Forde" />
+  <meta property="og:title" content="Leading a content team at the UK's statistics office | Kieran Forde" />
+  <meta property="og:description" content="How I led a 30-person content team at the UK's Office for National Statistics, raising on-time publishing by 40% and setting one house style for 100+ teams." />
+  <meta property="og:url" content="https://kieran-forde.vercel.app/ons-content-team-leadership.html" />
+  <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait of Kieran Forde: a smiling man with a short beard, wearing a navy t-shirt, against an orange background." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --col-accent: #B07846;
+      --col-accent-light: #D4A56A;
+      --col-primary: #1C2B3A;
+      --col-cream: #F7F4EF;
+      --col-neutral: #141414;
+      --col-muted: #8FA8B5;
+      --font-sans: 'Roboto', system-ui, sans-serif;
+      --font-serif: 'Cutive', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); font-weight: 400; background: var(--col-cream); color: var(--col-neutral); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100; background: var(--col-primary);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 60px;
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
+    .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-muted); text-decoration: none; }
+    .nav-link:hover { color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+
+    /* HERO */
+    .hero { background: var(--col-primary); padding: 72px 40px 100px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px;
+      background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .hero-breadcrumb { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
+    .hero-breadcrumb a { color: var(--col-accent-light); text-decoration: none; }
+    .hero-breadcrumb a:hover { text-decoration: underline; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 400; color: #fff; line-height: 1.2; margin-bottom: 24px; }
+    .hero-subtitle { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.85); max-width: 700px; line-height: 1.6; margin-bottom: 36px; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+    .hero-meta-row .meta-item { max-width: 460px; }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
+    .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+    /* BODY */
+    .page-body { max-width: 860px; margin: 0 auto; padding: 56px 40px 120px; }
+    .section { margin-bottom: 64px; scroll-margin-top: 80px; }
+    .section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--col-primary); line-height: 1.3; margin-bottom: 20px; }
+    .sub-title { font-size: 18px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 32px 0 10px; scroll-margin-top: 80px; }
+    .prose { font-size: 16px; line-height: 1.75; color: rgba(20,20,20,0.85); }
+    .prose p { margin-bottom: 16px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 700; color: var(--col-neutral); }
+    .prose ul { margin: 0 0 16px 22px; }
+    .prose li { margin-bottom: 8px; }
+    .prose a { color: var(--col-primary); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .prose a:hover { color: var(--col-accent); }
+    .glance { background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 28px 12px; }
+    .glance p { margin-bottom: 16px; }
+    .demo-link { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--col-primary); background: rgba(176,120,70,0.12); border-radius: 8px; padding: 10px 16px; text-decoration: none; }
+    .demo-link:hover { background: rgba(176,120,70,0.24); }
+    figure.visual { margin: 28px 0; }
+    figure.visual img { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid rgba(28,43,58,0.45); box-shadow: 0 8px 28px rgba(28,43,58,0.16); background: #fff; }
+    figure.embed { margin: 28px 0; border-radius: 10px; border: 1.5px solid rgba(28,43,58,0.1); overflow: hidden; background: #fff; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    .compare { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+    .compare th, .compare td { text-align: left; padding: 12px 14px; border: 1.5px solid rgba(28,43,58,0.1); vertical-align: top; }
+    .compare th { background: rgba(28,43,58,0.06); font-weight: 700; }
+
+    footer { background: var(--col-neutral); padding: 32px 40px; }
+    .footer-note { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .footer-note a { color: rgba(255,255,255,0.85); }
+
+    /* Growth visuals: cropped screens with real captions */
+    .flow { margin: 32px 0; }
+    .flow-group { margin-bottom: 32px; }
+    .flow-group:last-of-type { margin-bottom: 16px; }
+    .flow-label { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 8px; }
+    .flow-label.before { background: rgba(176,120,70,0.16); color: #6B3F14; }
+    .flow-label.after, .flow-label.path { background: rgba(14,122,134,0.14); color: #0A5560; }
+    .flow-heading { font-size: 17px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 0 0 4px; }
+    .flow-note { font-size: 14px; color: rgba(20,20,20,0.75); margin-bottom: 16px; }
+    .flow-grid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .flow-grid .flow-card.wide { grid-column: 1 / -1; }
+    .flow-card { background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .flow-shot { display: block; border-bottom: 1.5px solid rgba(28,43,58,0.12); background: #fff; }
+    .flow-shot img { display: block; width: 100%; height: auto; }
+    .flow-shot:hover img { opacity: 0.92; }
+    .flow-text { padding: 16px 18px 18px; background: rgba(28,43,58,0.04); flex: 1; }
+    .flow-card-title { font-size: 16px; font-weight: 700; color: var(--col-primary); line-height: 1.3; margin: 0 0 8px; }
+    .flow-quote { font-size: 14px; font-weight: 600; line-height: 1.5; color: #0A5560; margin-bottom: 8px; }
+    .flow-desc { font-size: 14px; line-height: 1.55; color: rgba(20,20,20,0.85); }
+    .flow-foot { font-size: 13px; color: rgba(20,20,20,0.7); margin-top: 8px; }
+    .flow-full { font-size: 14px; margin-top: 8px; }
+    .flow-full a { color: var(--col-primary); text-underline-offset: 3px; }
+
+    @media (max-width: 720px) {
+      .flow-grid { grid-template-columns: 1fr; }
+      nav, .hero { padding-left: 20px; padding-right: 20px; }
+      .nav-logo { font-size: 18px; white-space: nowrap; }
+      .nav-links { gap: 14px; }
+      .nav-link { letter-spacing: 0.04em; white-space: nowrap; }
+      .page-body { padding: 40px 20px 80px; }
+      footer { padding: 24px 20px; }
+      .glance { padding: 20px 18px 8px; }
+    }
+    @media (max-width: 400px) {
+      nav { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; row-gap: 8px; }
+    }
+    :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
+    nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
+    .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+
+    /* Empty state before and after, rebuilt as HTML */
+    .es-compare { margin: 28px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .es-col { min-width: 0; display: flex; flex-direction: column; }
+    .es-screen { background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 10px; overflow: hidden; flex: 1; }
+    .es-nav { display: flex; align-items: center; gap: 8px; background: #2D3E50; border-top: 2px solid #FF7A59; padding: 10px 12px; }
+    .es-dot { width: 12px; height: 12px; border-radius: 50%; background: #FF7A59; flex: none; }
+    .es-pill { height: 6px; width: 32px; border-radius: 3px; background: #516F90; }
+    .es-page-title { font-size: 20px; font-weight: 400; color: #33475B; padding: 12px 14px; border-bottom: 1px solid rgba(28,43,58,0.12); }
+    .es-page-title small { font-size: 12px; color: #516F90; }
+    .es-empty { display: flex; gap: 12px; align-items: flex-start; padding: 18px 14px 22px; }
+    .es-copy { flex: 1; min-width: 0; }
+    .es-heading { font-size: 18px; line-height: 1.3; color: #33475B; margin-bottom: 12px; }
+    .prose .es-list { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .prose .es-list li { display: flex; gap: 10px; font-size: 13px; line-height: 1.5; color: #33475B; }
+    .es-arrow { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #6A78D1; color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+    .es-art { flex: none; width: 56px; height: auto; margin-top: 4px; }
+    .es-col mark { color: inherit; border-radius: 3px; padding: 0 2px; }
+    .es-col:first-child mark { background: #FDD9CE; }
+    .es-col:last-child mark { background: #CDEFEA; }
+    .es-note { font-size: 15px; font-weight: 500; color: var(--col-primary); margin-top: 10px; padding-left: 14px; position: relative; }
+    .es-note::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 8px; height: 8px; border-radius: 2px; }
+    .es-note--before::before { background: #FDD9CE; }
+    .es-note--after::before { background: #CDEFEA; }
+    @media (max-width: 720px) { .es-compare { grid-template-columns: 1fr; } }
+    .nm-icon { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; }
+    .nm-icon.x { background: #C4471A; }
+    .nm-icon.ok { background: #0E7A86; }
+    .rules { list-style: none; display: grid; gap: 14px; margin: 28px 0; }
+    .rule { background: rgba(28,43,58,0.05); border: 1.5px solid rgba(28,43,58,0.12); border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: 0.8fr 1fr 1fr; gap: 16px; align-items: center; }
+    .rule-title { font-size: 18px; font-weight: 800; color: var(--col-primary); line-height: 1.3; }
+    .rule-tag { font-size: 14px; font-weight: 800; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+    .rule-col.not .rule-tag { color: #A53A12; }
+    .rule-col.say .rule-tag { color: #0A5560; }
+    .rule-col .nm-icon { width: 20px; height: 20px; font-size: 11px; }
+    .rule-box { background: #fff; border: 2px solid; border-radius: 8px; padding: 12px 14px; font-size: 15px; line-height: 1.4; min-height: 52px; display: flex; align-items: center; }
+    .rule-col.not .rule-box { border-color: #E0663A; }
+    .rule-col.say .rule-box { border-color: #0E7A86; }
+    @media (max-width: 720px) { .rule { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="stylesheet" href="quotes.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Kieran Forde</a>
+  <div class="nav-links">
+    <a href="index.html#selected-work" class="nav-link">Selected work</a>
+    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a href="mailto:kieranforde1@gmail.com" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-breadcrumb"><a href="index.html">Selected work</a> · ONS</p>
+    <h1 class="hero-title">Leading a 30-person content team at the UK’s statistics office</h1>
+    <p class="hero-subtitle">I led the content design and publishing team at the Office for National Statistics (ONS), the UK’s government statistics organisation. I grew the team from one content designer to six, then led a team of 30 as Head of Content Design and Publishing. I raised on-time publishing by 40% while publishing 80% more statistical content in 2020 than in 2019. I moved the team to working from home in March 2020 with no drop in capacity or quality. I also owned the house style guide that all 100+ statistical teams that publish to the website adopted.</p>
+    <dl class="hero-meta-row">
+      <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Senior Content Designer (Nov 2017 to Oct 2019), then Head of Content Design and Publishing (Oct 2019 to Feb 2022)</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="page-body" id="main-content" tabindex="-1">
+
+  <section class="section" id="at-a-glance" aria-labelledby="h-at-a-glance">
+    <h2 class="section-title" id="h-at-a-glance">At a glance</h2>
+    <div class="prose glance">
+<p><strong>The challenge.</strong> My team supported over 100 statistical teams that published to one website. Each had its own habits, and the content was written by statisticians, not writers. The sign-off deadline for releases was often missed, so my team regularly worked late and lost capacity. Then, in March 2020, we had to move to working from home while producing some of ONS’s highest-profile coronavirus outputs.</p>
+<p><strong>What I did.</strong> I redesigned the publishing and sign-off process, and took the plan to the ONS executive group and the UK statistics regulator, so the new process was seen as a whole-business decision. I set up governance for the house style guide, so any change needed evidence, and trained the statistical teams to write to it. I led my team through the move to home working, and set up a rota and fallbacks to keep releases reliable.</p>
+<p><strong>The result.</strong> On-time publishing rose by 40%, while the team published 80% more statistical content in 2020 than in 2019. All 100+ statistical teams that publish to the website adopted the house style guide. The move to home working caused no drop in capacity or quality, and by January 2021 every 7am release had gone out on time.</p>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="h-team">
+    <h2 class="section-title" id="h-team">Building the team and the practice</h2>
+    <div class="prose">
+<p>When I started, I was the only content designer at ONS. I grew the team to six by training proofreaders to become content designers, and later managed a content design and publishing team of 30.</p>
+<p>I set up and chaired the Content Design Community of Practice. It balanced practical support, such as critiques, with training, influence across the organisation and career pathways. I mentored content designers in other government departments, including a Welsh Government designer through a GDS pairing scheme, and supported my team members through to promotion. I also directed a user researcher’s workload to understand user needs for the website I was in charge of.</p>
+    </div>
+  </section>
+
+  <section class="section" id="on-time" aria-labelledby="h-on-time">
+    <h2 class="section-title" id="h-on-time">Publishing more, and on time</h2>
+    <div class="prose">
+<p>The sign-off deadline for releases was often missed as statistical teams failed to get content ready on time. My team regularly worked late and lost capacity. Because of coronavirus, we needed to publish more content than ever before, and publishing late could undermine trust in the statistics and even affect the financial markets.</p>
+<p>I overhauled content submission and sign-off, and introduced new tools and ways of working across the end-to-end publishing process. I ran workshops with my team and the teams we worked with, then redesigned the sign-off agreement. It now had check-ins before the deadline, a fallback if the deadline was missed, and a clear process for working late on high-priority releases.</p>
+<p>The change affected other teams, so I took the plan to the executive group and the statistics regulator, and briefed directors. That way, teams heard it as a business decision, not a preference of the content team.</p>
+<p>I raised on-time publishing by 40%. The team published 80% more statistical content in 2020 than in 2019, and its work-life balance improved.</p>
+    </div>
+  </section>
+
+  <section class="section" id="pandemic" aria-labelledby="h-pandemic">
+    <h2 class="section-title" id="h-pandemic">Keeping statistics flowing through the pandemic</h2>
+    <div class="prose">
+<p>In March 2020, publishing and content design had to move to home working overnight, while we produced some of ONS’s highest-profile coronavirus outputs. I moved the teams to home working, identifying and reducing operational risks as we went. There was no drop in capacity or quality. I also improved guidance to authors, directed discovery of emerging user needs (as people looked to find out how the pandemic was affecting our lives) and shaped new products to meet them.</p>
+<h3 class="sub-title" id="h-7am">Making 7am releases reliable</h3>
+<p>Before lockdown, ONS used to brief the media at in-person press conferences before releasing market-sensitive statistics. When social distancing measures were in place, there was no way to brief the media, which risked unsettling financial markets. Key releases had to go out at 7am, before markets opened, to give the media time to publish commentary and analysis. The ONS publishing system needed final checks to happen live, meaning my team had to provide cover starting around 6am.</p>
+<p>I set up a process, with fallbacks, to publish reliably:</p>
+<ul>
+<li>I introduced a rota and asked the team to volunteer for early starts, rather than insisting, so responsibility was shared.</li>
+<li>Two people plus a backup were always on call. The service owner made the call to go to the backup, with developers on standby and analysts ready to approve and brief the media.</li>
+<li>A remote meeting from 6am gave all stakeholders progress updates and “go” or “no-go” checkpoints.</li>
+<li>I documented the process from noon the day before publishing, through to the hours after publishing, with fallbacks and a decision path. I ran a meeting with everyone involved the first time each release went out.</li>
+</ul>
+<p>By January 2021, every 7am release had gone out on time, despite some major technical issues. Roles and responsibilities were clear and teams gave positive feedback.</p>
+    </div>
+  </section>
+
+  <section class="section" id="house-style" aria-labelledby="h-house-style">
+    <h2 class="section-title" id="h-house-style">One house style for 100+ teams</h2>
+    <div class="prose">
+<p>More than 100 statistical teams published to the website, each with its own habits. Much of the content was written by statisticians who didn’t always know who they were writing for. They needed one house style.</p>
+<p>I overhauled the house style guide (Style.ONS) and the guidance around it. I set up governance so any change to house style needed clear evidence and user testing. I helped introduce policies such as descriptive chart titles and ending PDF-only publishing. My team and I built training for writers on writing for user needs, house style and accessible content. I ran an internal communications campaign with posters, intranet pages, a newsletter for authors and workshops.</p>
+<p>The guide was adopted by all 100+ statistical teams that publish to the website, and by statistical teams across government.</p>
+    </div>
+  </section>
+
+  <section class="section" id="accessibility" aria-labelledby="h-accessibility">
+    <h2 class="section-title" id="h-accessibility">Accessibility against a deadline</h2>
+    <div class="prose">
+<p>Updated accessibility standards for government websites came into force in September 2020, with a tight compliance deadline. I directed an accessibility audit of the website, then improved guidance and quality assurance, backed by policies aimed at WCAG AA. I chaired the accessibility working group in the digital team. We met the deadline.</p>
+    </div>
+  </section>
+
+  <section class="section" id="learned" aria-labelledby="h-learned">
+    <h2 class="section-title" id="h-learned">What I learned</h2>
+    <div class="prose">
+<ul>
+<li><strong>Get senior backing before changing a process that affects other teams.</strong> It lands best when it’s framed as managing risk, not as the content team’s preference.</li>
+<li><strong>Standards stick when changes need evidence.</strong> Promoting a guide needs planning as carefully as writing it.</li>
+<li><strong>Fix the cause, not just the workaround.</strong> The 7am releases relied on a manual fix to the time series, so I pushed for technical resource to fix it at source.</li>
+</ul>
+    </div>
+  </section>
+
+  <section class="section" id="related-work" aria-labelledby="h-related-work">
+    <h2 class="section-title" id="h-related-work">Related work</h2>
+    <div class="prose">
+<ul>
+        <li><a href="terminology-governance-and-ai-tooling.html"><strong>Building terminology governance and AI tooling for 200+ product teams</strong></a>: standards built into the tools people already use, across a product organisation of 200+ teams.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-note">Kieran Forde · Senior Content Designer · <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+</footer>
+
+<script src="toc.js" defer></script>
+<script src="quotes.js" defer></script>
+</body>
+</html>
