@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --col-accent: #B07846;
@@ -32,7 +32,7 @@
       --col-brown: #8A5A2B;
       --col-tan: #EBD6B8;
       --col-rule: #E1D9CB;
-      --font-sans: 'Roboto', system-ui, sans-serif;
+      --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
       --font-serif: 'Cutive', Georgia, serif;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,58 +67,37 @@
 
     main { flex: 1; padding: 56px 0 72px; scroll-margin-top: 80px; }
     .section-label { font-family: var(--font-serif); font-weight: 400; font-size: 36px; line-height: 1.2; color: var(--col-primary); margin-bottom: 28px; }
-    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .cards { display: block; }
 
-    .project-card { position: relative; display: flex; flex-direction: column; padding: 32px; border-radius: 4px; }
-    .project-card.wide { grid-column: 1 / -1; }
-    .card-meta { font-size: 13px; color: var(--col-muted); margin-bottom: 12px; }
-    .thesis { font-family: var(--font-serif); font-weight: 400; font-size: 28px; line-height: 1.25; margin-bottom: 20px; }
-    .rows div { margin-bottom: 12px; }
-    .rows dt, .rows dd { display: inline; font-size: 15px; line-height: 1.6; }
-    .rows dt { font-weight: 700; color: var(--col-brown); margin-right: 4px; }
-    .project-cta { align-self: flex-start; margin-top: auto; display: inline-block; font-size: 14px; font-weight: 400; line-height: 1.2; padding: 12px 20px; border-radius: 6px; background: var(--col-primary); color: #fff; text-decoration: none; transition: background 0.15s ease; }
-    .rows + .project-cta, .story + .project-cta, .stat-row + .project-cta { margin-top: 12px; }
-    .project-card:hover .project-cta, .project-cta:hover { background: #2E4357; }
-    .project-cta::after { content: ''; position: absolute; inset: 0; border-radius: 4px; }
-    .project-card:focus-within { outline: 2px solid var(--col-accent); outline-offset: 3px; }
-    .project-cta:focus-visible { outline: none; }
+    .card-meta { font-size: 14px; line-height: 1.4; color: var(--col-muted); margin-bottom: 12px; }
+    .thesis { font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.25; color: var(--col-primary); margin-bottom: 16px; }
+    p.body { font-size: 18px; line-height: 1.6; color: var(--col-neutral); max-width: 62ch; margin-bottom: 16px; }
+    .project-cta { display: inline-block; font-size: 18px; line-height: 1.4; font-weight: 500; color: var(--col-brown); text-decoration: none; }
+    .project-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .project-cta:focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; border-radius: 2px; }
 
-    /* 1: navy feature card */
-    .card-dark { background: var(--col-primary); color: #fff; }
-    .card-dark .card-meta { color: rgba(255,255,255,0.8); }
-    .card-dark .thesis { font-size: 40px; color: #fff; }
+    /* Terminology: navy block */
+    .card-dark { background: var(--col-primary); border-radius: 2px; padding: 48px; margin-bottom: 40px; }
+    .card-dark .card-meta { color: #C5D2DA; }
+    .card-dark .thesis { font-size: 40px; color: var(--col-cream); }
     .card-dark .hl { background: var(--col-accent-light); color: var(--col-primary); }
-    .card-dark .rows dt { color: var(--col-accent-light); }
-    .card-dark .rows dd { color: #fff; }
-    .card-dark .project-cta { background: var(--col-accent-light); color: var(--col-primary); }
-    .card-dark:hover .project-cta, .card-dark .project-cta:hover { background: #E0B682; }
-    .card-dark:focus-within { outline-color: var(--col-accent-light); }
+    .card-dark p.body { color: var(--col-cream); }
+    .card-dark .project-cta { color: var(--col-accent-light); }
+    .card-dark .project-cta:focus-visible { outline-color: var(--col-accent-light); }
 
-    /* 2: open card with a top rule */
-    .card-open { padding: 20px 0 0; border-top: 1.5px solid var(--col-primary); border-radius: 0; }
-    .story { font-family: var(--font-serif); font-size: 21px; line-height: 1.55; color: var(--col-primary); margin-bottom: 20px; }
-    .story .hl { padding: 0 4px; }
-
-    /* 3: tan card with a big stat */
-    .card-tan { background: var(--col-tan); }
-    .card-tan .card-meta { color: #3F4F5E; }
-    .card-tan .hl { background: var(--col-primary); color: #fff; }
-    .card-tan .rows dt, .card-tan .stat-label { color: #6B4217; }
-    .stat-label { font-size: 13px; font-weight: 700; margin: 8px 0 8px; }
-    .stat-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-    .stat-big { font-family: var(--font-serif); font-size: 56px; line-height: 1.1; background: var(--col-primary); color: #fff; padding: 4px 16px; }
-    .stat-note { font-size: 14px; color: var(--col-primary); }
-
-    /* 4: white card with before and after */
-    .card-white { background: #fff; box-shadow: 0 10px 30px rgba(28,43,58,0.10); display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: center; }
-    .card-white .copy { display: flex; flex-direction: column; align-self: stretch; }
-    .card-white .card-meta, .card-white .thesis { }
-    .ba .stat-label { margin-top: 0; }
-    .ba-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
-    .ba-before { font-family: var(--font-serif); font-size: 52px; line-height: 1.1; color: #5C4A36; text-decoration: line-through; text-decoration-thickness: 2px; }
-    .ba-arrow { font-size: 28px; color: var(--col-brown); }
-    .ba-after { font-family: var(--font-serif); font-size: 68px; line-height: 1.05; background: var(--col-tan); color: var(--col-primary); padding: 0 12px; }
-    .ba .stat-note { max-width: 340px; line-height: 1.5; }
+    /* Other cards: one row layout */
+    .card-row { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start; border-top: 1px solid var(--col-primary); padding: 32px 0; }
+    .card-row .card-text { flex: 1.5 1 440px; }
+    .card-row .card-stat { flex: 1 1 280px; }
+    .stat { display: inline-block; font-family: var(--font-serif); font-size: 80px; line-height: 1; background: var(--col-tan); color: var(--col-primary); padding: 2px 14px; }
+    .stat-caption { font-size: 16px; line-height: 1.5; color: var(--col-neutral); margin-top: 12px; max-width: 360px; }
+    .redline { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .redline .was { font-family: var(--font-serif); font-size: 56px; line-height: 1; color: #6B6460; text-decoration: line-through; text-decoration-color: var(--col-brown); text-decoration-thickness: 2px; }
+    .redline .arrow { font-size: 32px; color: var(--col-brown); }
+    .stat-stack { display: grid; gap: 16px; }
+    .stat-line { display: flex; align-items: center; gap: 16px; }
+    .stat-line .stat { font-size: 44px; padding: 2px 10px; flex: none; }
+    .stat-line .stat-caption { margin-top: 0; }
 
     footer { padding: 0 0 40px; }
     footer .wrap { border-top: 1px solid var(--col-rule); padding-top: 24px; }
@@ -129,21 +108,17 @@
       .hero-inner { grid-template-columns: 1fr; gap: 28px; }
       .hero-portrait { order: -1; justify-self: start; }
       .hero-portrait img { width: 120px; height: 120px; }
-      .card-white { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       .wrap { padding: 0 20px; }
       .hero { padding: 32px 0 96px; }
       .hero-body { font-size: 18px; }
       .arc-steps { grid-template-columns: 1fr; gap: 24px; }
-      .cards { grid-template-columns: 1fr; }
-      .project-card { padding: 24px 20px; }
-      .card-open { padding: 20px 0 0; }
-      .card-dark .thesis { font-size: 30px; }
-      .thesis { font-size: 27px; }
-      .stat-big { font-size: 44px; }
-      .ba-before { font-size: 40px; }
-      .ba-after { font-size: 52px; }
+      .card-dark { padding: 32px 24px; }
+      .card-dark .thesis { font-size: 32px; }
+      .stat { font-size: 56px; }
+      .stat-line .stat { font-size: 40px; }
+      .redline .was { font-size: 44px; }
       .section-label { font-size: 30px; }
       .nav-links { gap: 14px; }
       .nav-link { font-size: 14px; white-space: nowrap; }
@@ -214,57 +189,66 @@
     <h2 class="section-label" id="selected-work">Selected work</h2>
 
     <div class="cards">
-      <article class="project-card card-dark wide">
+      <article class="card-dark">
         <p class="card-meta">Terminology and AI tooling</p>
         <h3 class="thesis">I made good terminology <span class="hl">unavoidable</span>.</h3>
-        <dl class="rows">
-          <div><dt>The problem.</dt><dd>A database of approved terms that very few people working on the product referenced.</dd></div>
-          <div><dt>What I did.</dt><dd>Built a terminology checker into HubSpot's production systems with engineering, then an AI agent on top of it.</dd></div>
-        </dl>
+        <p class="body">A database of approved terms that very few people working on the product referenced. I built a terminology checker into HubSpot's production systems with engineering, then an AI agent on top of it.</p>
         <a href="terminology-governance-and-ai-tooling.html" class="project-cta">Read the terminology case study →</a>
       </article>
 
-      <article class="project-card card-open">
-        <p class="card-meta">Growth · Sign-up</p>
-        <h3 class="thesis">I redesigned sign-up to <span class="hl">play back</span> what people tell us.</h3>
-        <p class="story">Only <span class="hl">23.8%</span> of visitors completed sign-up. I designed a flow that felt like a conversation that carried through to onboarding, leading to a <span class="hl">25% increase in activation</span>.</p>
-        <a href="growth-sign-up-flow.html" class="project-cta">Read the sign-up flow case study →</a>
+      <article class="card-row">
+        <div class="card-text">
+          <p class="card-meta">Growth · Sign-up</p>
+          <h3 class="thesis">I redesigned sign-up to play back what people tell us.</h3>
+          <p class="body">Only 23.8% of visitors completed sign-up. I designed a flow that felt like a conversation that carried through to onboarding.</p>
+          <a href="growth-sign-up-flow.html" class="project-cta">Read the sign-up flow case study →</a>
+        </div>
+        <div class="card-stat">
+          <span class="stat">+25%</span>
+          <p class="stat-caption">increase in activation</p>
+        </div>
       </article>
 
-      <article class="project-card card-tan">
-        <p class="card-meta">Growth · Onboarding and help</p>
-        <h3 class="thesis">I got new users to <span class="hl">value</span> faster.</h3>
-        <dl class="rows">
-          <div><dt>The problem.</dt><dd>70% of people who signed up did not go on to activate.</dd></div>
-          <div><dt>What I did.</dt><dd>Designed guided tours and empty states around “aha moments”.</dd></div>
-        </dl>
-        <p class="stat-label">The result</p>
-        <div class="stat-row"><span class="stat-big">+14%</span><span class="stat-note">first-time feature use</span></div>
-        <a href="growth-onboarding-and-self-serve-help.html" class="project-cta">Read the onboarding and help case study →</a>
+      <article class="card-row">
+        <div class="card-text">
+          <p class="card-meta">Growth · Onboarding and help</p>
+          <h3 class="thesis">I got new users to value faster.</h3>
+          <p class="body">70% of people who signed up did not go on to activate. I designed guided tours and empty states around “aha moments”.</p>
+          <a href="growth-onboarding-and-self-serve-help.html" class="project-cta">Read the onboarding and help case study →</a>
+        </div>
+        <div class="card-stat">
+          <span class="stat">+14%</span>
+          <p class="stat-caption">first-time feature use</p>
+        </div>
       </article>
 
-      <article class="project-card card-white wide">
-        <div class="copy">
+      <article class="card-row">
+        <div class="card-text">
           <p class="card-meta">AI agents</p>
-          <h3 class="thesis">I gave HubSpot's AI agent builder its <span class="hl">language</span>.</h3>
-          <dl class="rows">
-            <div><dt>The problem.</dt><dd>A flagship launch with new concepts to name. Only about 25% of people found the AI area under its original label.</dd></div>
-            <div><dt>What I did.</dt><dd>Defined new terms and concepts, drafted HubSpot's first AI content guidelines and improved navigation.</dd></div>
-          </dl>
+          <h3 class="thesis">I gave HubSpot's AI agent builder its language.</h3>
+          <p class="body">A flagship launch with new concepts to name. I defined new terms and concepts, drafted HubSpot's first AI content guidelines and improved navigation.</p>
           <a href="ai-agents-concepts-names-and-structure.html" class="project-cta">Read the AI agents case study →</a>
         </div>
-        <div class="ba">
-          <p class="stat-label">The result</p>
-          <div class="ba-row"><span class="ba-before"><span class="sr-only">About </span>25%<span class="sr-only"> before the rename,</span></span><span class="ba-arrow" aria-hidden="true">→</span><span class="ba-after">85%</span></div>
-          <p class="stat-note">About this share of people found the AI area in testing, before and after the rename. 15 agents were on the platform at launch.</p>
+        <div class="card-stat">
+          <div class="redline"><span class="was">25%</span><span class="arrow" aria-hidden="true">→</span><span class="stat">85%</span></div>
+          <p class="stat-caption">About this share of people found the AI area in testing, before and after the rename. 15 agents were on the platform at launch.</p>
         </div>
       </article>
 
-      <article class="project-card card-open wide">
-        <p class="card-meta">ONS</p>
-        <h3 class="thesis">Leading a 30-person content team at the UK's statistics office</h3>
-        <p class="story">I led a 30-person content design and publishing team. I raised on-time publishing by 40% while publishing 80% more statistical content, kept releases on time through the move to home working in 2020, and owned the house style guide adopted by all 100+ statistical teams that publish to the website.</p>
-        <a href="ons-content-team-leadership.html" class="project-cta">Read the content team leadership case study →</a>
+      <article class="card-row">
+        <div class="card-text">
+          <p class="card-meta">Office for National Statistics</p>
+          <h3 class="thesis">Leading a 30-person content team at the UK's statistics office</h3>
+          <p class="body">I led a 30-person content design and publishing team. I raised on-time publishing by 40% while publishing 80% more statistical content, kept releases on time through the move to home working in 2020, and owned the house style guide adopted by all 100+ statistical teams that publish to the website.</p>
+          <a href="ons-content-team-leadership.html" class="project-cta">Read the content team leadership case study →</a>
+        </div>
+        <div class="card-stat">
+          <div class="stat-stack">
+            <div class="stat-line"><span class="stat">+40%</span><span class="stat-caption">on-time publishing</span></div>
+            <div class="stat-line"><span class="stat">+80%</span><span class="stat-caption">more statistical content in 2020 than 2019</span></div>
+            <div class="stat-line"><span class="stat">100+</span><span class="stat-caption">statistical teams adopted the house style guide</span></div>
+          </div>
+        </div>
       </article>
     </div>
   </div>
