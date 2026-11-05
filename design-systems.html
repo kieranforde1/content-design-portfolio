@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing design system guidance | Kieran Forde</title>
+  <meta name="description" content="Content design on HubSpot's design system: component usage guidelines for designers, engineers and AI agents, the MVP's navigation and first guidance, and a microapps design system." />
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kieran Forde" />
+  <meta property="og:title" content="Writing design system guidance | Kieran Forde" />
+  <meta property="og:description" content="Content design on HubSpot's design system: component usage guidelines for designers, engineers and AI agents, the MVP's navigation and first guidance, and a microapps design system." />
+  <meta property="og:url" content="https://kieran-forde.vercel.app/design-systems.html" />
+  <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait of Kieran Forde: a smiling man with a short beard, wearing a navy t-shirt, against an orange background." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --col-accent: #B07846;
+      --col-accent-light: #D4A56A;
+      --col-primary: #1C2B3A;
+      --col-cream: #F7F4EF;
+      --col-neutral: #141414;
+      --col-muted: #8FA8B5;
+      --font-sans: 'Roboto', system-ui, sans-serif;
+      --font-serif: 'Cutive', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); font-weight: 400; background: var(--col-cream); color: var(--col-neutral); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100; background: var(--col-primary);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 60px;
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
+    .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-muted); text-decoration: none; }
+    .nav-link:hover { color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+
+    /* HERO */
+    .hero { background: var(--col-primary); padding: 72px 40px 100px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px;
+      background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .hero-breadcrumb { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
+    .hero-breadcrumb a { color: var(--col-accent-light); text-decoration: none; }
+    .hero-breadcrumb a:hover { text-decoration: underline; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 400; color: #fff; line-height: 1.2; margin-bottom: 24px; }
+    .hero-subtitle { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.85); max-width: 700px; line-height: 1.6; margin-bottom: 36px; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+    .hero-meta-row .meta-item { max-width: 460px; }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
+    .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+    /* BODY */
+    .page-body { max-width: 860px; margin: 0 auto; padding: 56px 40px 120px; }
+    .section { margin-bottom: 64px; scroll-margin-top: 80px; }
+    .section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--col-primary); line-height: 1.3; margin-bottom: 20px; }
+    .sub-title { font-size: 18px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 32px 0 10px; scroll-margin-top: 80px; }
+    .prose { font-size: 16px; line-height: 1.75; color: rgba(20,20,20,0.85); }
+    .prose p { margin-bottom: 16px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 700; color: var(--col-neutral); }
+    .prose ul { margin: 0 0 16px 22px; }
+    .prose li { margin-bottom: 8px; }
+    .prose a { color: var(--col-primary); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .prose a:hover { color: var(--col-accent); }
+    .glance { background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 28px 12px; }
+    .glance p { margin-bottom: 16px; }
+    .demo-link { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--col-primary); background: rgba(176,120,70,0.12); border-radius: 8px; padding: 10px 16px; text-decoration: none; }
+    .demo-link:hover { background: rgba(176,120,70,0.24); }
+    figure.visual { margin: 28px 0; }
+    figure.visual img { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid rgba(28,43,58,0.45); box-shadow: 0 8px 28px rgba(28,43,58,0.16); background: #fff; }
+    figure.embed { margin: 28px 0; border-radius: 10px; border: 1.5px solid rgba(28,43,58,0.1); overflow: hidden; background: #fff; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    .compare { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+    .compare th, .compare td { text-align: left; padding: 12px 14px; border: 1.5px solid rgba(28,43,58,0.1); vertical-align: top; }
+    .compare th { background: rgba(28,43,58,0.06); font-weight: 700; }
+
+    footer { background: var(--col-neutral); padding: 32px 40px; }
+    .footer-note { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .footer-note a { color: rgba(255,255,255,0.85); }
+
+    /* Growth visuals: cropped screens with real captions */
+    .flow { margin: 32px 0; }
+    .flow-group { margin-bottom: 32px; }
+    .flow-group:last-of-type { margin-bottom: 16px; }
+    .flow-label { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 8px; }
+    .flow-label.before { background: rgba(176,120,70,0.16); color: #6B3F14; }
+    .flow-label.after, .flow-label.path { background: rgba(14,122,134,0.14); color: #0A5560; }
+    .flow-heading { font-size: 17px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 0 0 4px; }
+    .flow-note { font-size: 14px; color: rgba(20,20,20,0.75); margin-bottom: 16px; }
+    .flow-grid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .flow-grid .flow-card.wide { grid-column: 1 / -1; }
+    .flow-card { background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .flow-shot { display: block; border-bottom: 1.5px solid rgba(28,43,58,0.12); background: #fff; }
+    .flow-shot img { display: block; width: 100%; height: auto; }
+    .flow-shot:hover img { opacity: 0.92; }
+    .flow-text { padding: 16px 18px 18px; background: rgba(28,43,58,0.04); flex: 1; }
+    .flow-card-title { font-size: 16px; font-weight: 700; color: var(--col-primary); line-height: 1.3; margin: 0 0 8px; }
+    .flow-quote { font-size: 14px; font-weight: 600; line-height: 1.5; color: #0A5560; margin-bottom: 8px; }
+    .flow-desc { font-size: 14px; line-height: 1.55; color: rgba(20,20,20,0.85); }
+    .flow-foot { font-size: 13px; color: rgba(20,20,20,0.7); margin-top: 8px; }
+    .flow-full { font-size: 14px; margin-top: 8px; }
+    .flow-full a { color: var(--col-primary); text-underline-offset: 3px; }
+
+    @media (max-width: 720px) {
+      .flow-grid { grid-template-columns: 1fr; }
+      nav, .hero { padding-left: 20px; padding-right: 20px; }
+      .nav-logo { font-size: 18px; white-space: nowrap; }
+      .nav-links { gap: 14px; }
+      .nav-link { letter-spacing: 0.04em; white-space: nowrap; }
+      .page-body { padding: 40px 20px 80px; }
+      footer { padding: 24px 20px; }
+      .glance { padding: 20px 18px 8px; }
+    }
+    @media (max-width: 400px) {
+      nav { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; row-gap: 8px; }
+    }
+    :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
+    nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
+    .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+
+    /* Empty state before and after, rebuilt as HTML */
+    .es-compare { margin: 28px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .es-col { min-width: 0; display: flex; flex-direction: column; }
+    .es-screen { background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 10px; overflow: hidden; flex: 1; }
+    .es-nav { display: flex; align-items: center; gap: 8px; background: #2D3E50; border-top: 2px solid #FF7A59; padding: 10px 12px; }
+    .es-dot { width: 12px; height: 12px; border-radius: 50%; background: #FF7A59; flex: none; }
+    .es-pill { height: 6px; width: 32px; border-radius: 3px; background: #516F90; }
+    .es-page-title { font-size: 20px; font-weight: 400; color: #33475B; padding: 12px 14px; border-bottom: 1px solid rgba(28,43,58,0.12); }
+    .es-page-title small { font-size: 12px; color: #516F90; }
+    .es-empty { display: flex; gap: 12px; align-items: flex-start; padding: 18px 14px 22px; }
+    .es-copy { flex: 1; min-width: 0; }
+    .es-heading { font-size: 18px; line-height: 1.3; color: #33475B; margin-bottom: 12px; }
+    .prose .es-list { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .prose .es-list li { display: flex; gap: 10px; font-size: 13px; line-height: 1.5; color: #33475B; }
+    .es-arrow { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #6A78D1; color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+    .es-art { flex: none; width: 56px; height: auto; margin-top: 4px; }
+    .es-col mark { color: inherit; border-radius: 3px; padding: 0 2px; }
+    .es-col:first-child mark { background: #FDD9CE; }
+    .es-col:last-child mark { background: #CDEFEA; }
+    .es-note { font-size: 15px; font-weight: 500; color: var(--col-primary); margin-top: 10px; padding-left: 14px; position: relative; }
+    .es-note::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 8px; height: 8px; border-radius: 2px; }
+    .es-note--before::before { background: #FDD9CE; }
+    .es-note--after::before { background: #CDEFEA; }
+    @media (max-width: 720px) { .es-compare { grid-template-columns: 1fr; } }
+    .nm-icon { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; }
+    .nm-icon.x { background: #C4471A; }
+    .nm-icon.ok { background: #0E7A86; }
+    .rules { list-style: none; display: grid; gap: 14px; margin: 28px 0; }
+    .rule { background: rgba(28,43,58,0.05); border: 1.5px solid rgba(28,43,58,0.12); border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: 0.8fr 1fr 1fr; gap: 16px; align-items: center; }
+    .rule-title { font-size: 18px; font-weight: 800; color: var(--col-primary); line-height: 1.3; }
+    .rule-tag { font-size: 14px; font-weight: 800; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+    .rule-col.not .rule-tag { color: #A53A12; }
+    .rule-col.say .rule-tag { color: #0A5560; }
+    .rule-col .nm-icon { width: 20px; height: 20px; font-size: 11px; }
+    .rule-box { background: #fff; border: 2px solid; border-radius: 8px; padding: 12px 14px; font-size: 15px; line-height: 1.4; min-height: 52px; display: flex; align-items: center; }
+    .rule-col.not .rule-box { border-color: #E0663A; }
+    .rule-col.say .rule-box { border-color: #0E7A86; }
+    @media (max-width: 720px) { .rule { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="stylesheet" href="quotes.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Kieran Forde</a>
+  <div class="nav-links">
+    <a href="index.html#selected-work" class="nav-link">Selected work</a>
+    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a href="mailto:kieranforde1@gmail.com" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-breadcrumb"><a href="index.html">Selected work</a> · Design systems</p>
+    <h1 class="hero-title">Writing design system guidance for designers, engineers and AI agents</h1>
+    <p class="hero-subtitle">I shaped and documented components for HubSpot’s new design system that shipped in November 2026. This built on my work launching the design system’s foundations two years earlier, where I designed the navigation and wrote HubSpot’s content and accessibility guidelines. I also wrote HubSpot’s AI content guidance and built a design system for HubSpot’s microapp content.</p>
+    <dl class="hero-meta-row">
+      <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Content design lead for component documentation (2026). Content designer on the MVP (2024)</dd></div>
+      <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Claude Code, GitHub, Figma</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="page-body" id="main-content" tabindex="-1">
+
+  <section class="section" id="at-a-glance" aria-labelledby="h-glance">
+    <h2 class="section-title" id="h-glance">At a glance</h2>
+    <div class="prose glance">
+<p><strong>The problem.</strong> HubSpot's new design system needed guidance to help designers, engineers, and AI agents use the system correctly. It had to be consistent across a large library of components, and I had limited time before a fixed launch date.</p>
+<p><strong>What I did.</strong> I built a Claude skill to create the first-draft component guidance in one consistent structure, adapted for AI agents. I then wrote, checked and shipped the guidelines myself through GitHub. For the 2024 MVP, I designed the navigation and wrote the first guidance from scratch. Separately, I researched and wrote HubSpot's first AI content guidelines, and created a small design system for microapp teams.</p>
+<p><strong>The result.</strong> The guidelines went live with the first full version of the design system in November 2026. The 2024 MVP won a company quality award for me and the team. My AI content guidelines were adopted across 200+ product teams. The sign-up rate for microapp users rose from 7.3% to 21.5% as teams applied my content patterns and components.</p>
+    </div>
+  </section>
+
+  <section class="section" id="component-guidelines" aria-labelledby="h-component-guidelines">
+    <h2 class="section-title" id="h-component-guidelines">Component guidelines people and agents can use</h2>
+    <div class="prose">
+<p>I led a documentation drive ahead of the launch of HubSpot’s new design system in November 2026. I helped shape new components and documented how to use them, including content and accessibility guidance for each component. I wrote usage guidelines across the library, from form fields and checkboxes to badges, tags and toasts. I shipped them myself, using Claude Code to raise pull requests directly in the design system's code. I also uncovered a number of inconsistencies between the live code and Figma examples, which I standardised and fixed as part of my process.</p>
+<p>I defined a consistent structure for all component guidance pages with the team, then built a Claude skill to speed up the process. The skill created content based on a set structure, reviewing the component code and Figma files to generate a detailed first draft for content designers to build on. I also reviewed and approved colleagues' pull requests. In total, our team of three shipped over 60 component guidance pages in less than 2 months.</p>
+<figure class="tq tq--aside">
+  <blockquote><p>“You didn't hesitate and increased your workload and productivity. You were very strong on the details.”</p></blockquote>
+  <figcaption>
+    <strong>My manager at HubSpot</strong>
+    <span class="tq-ctx">Q3 2026 check-in</span>
+  </figcaption>
+</figure>
+<p>Each page also has a Markdown version and a “For LLMs” link, so agents can read the guidance directly.</p>
+<figure class="embed">
+      <iframe src="images/DesignSystems01.html" title="Abstract view of a finished component page, with text replaced by grey bars. Section headings run from overview to related components, and notes explain how the structure helps people and AI agents: same headings, text that covers everything important, names that match the code, sections that stand alone, explicit rules and written examples." style="display:block;width:100%;height:300px;border:0"></iframe>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section" id="ai-content-guidelines" aria-labelledby="h-ai-content-guidelines">
+    <h2 class="section-title" id="h-ai-content-guidelines">HubSpot’s first AI content guidelines</h2>
+    <div class="prose">
+<p>As teams added AI features across the product, each was describing them differently. I wrote HubSpot's first AI content guidelines to give them a single, user-centred standard, covering how to name and describe AI features, and how to write clearly and accurately about them.</p>
+<p>They include guidance on prompts, loading states, tooltips, feedback, errors, disclaimers and labelling AI outputs, with examples of what to do and avoid. The guidelines were adopted across 200+ product teams.</p>
+<ul class="rules" aria-label="Three principles from HubSpot's first AI content guidelines, each with a 'not this' and 'say this' example of interface copy.">
+      <li class="rule">
+        <h3 class="rule-title">Make the user the hero</h3>
+        <div class="rule-col not"><p class="rule-tag"><span class="nm-icon x" aria-hidden="true">✕</span>Not this</p><p class="rule-box">AI will write your posts</p></div>
+        <div class="rule-col say"><p class="rule-tag"><span class="nm-icon ok" aria-hidden="true">✓</span>Say this</p><p class="rule-box">Write posts faster with AI</p></div>
+      </li>
+      <li class="rule">
+        <h3 class="rule-title">Use plain, simple language</h3>
+        <div class="rule-col not"><p class="rule-tag"><span class="nm-icon x" aria-hidden="true">✕</span>Not this</p><p class="rule-box">Use generative AI to create a blog</p></div>
+        <div class="rule-col say"><p class="rule-tag"><span class="nm-icon ok" aria-hidden="true">✓</span>Say this</p><p class="rule-box">Generate a blog post</p></div>
+      </li>
+      <li class="rule">
+        <h3 class="rule-title">Be honest about reliability</h3>
+        <div class="rule-col not"><p class="rule-tag"><span class="nm-icon x" aria-hidden="true">✕</span>Not this</p><p class="rule-box">This agent never misses</p></div>
+        <div class="rule-col say"><p class="rule-tag"><span class="nm-icon ok" aria-hidden="true">✓</span>Say this</p><p class="rule-box">AI-generated content may be inaccurate</p></div>
+      </li>
+    </ul>
+    </div>
+  </section>
+
+  <section class="section" id="mvp" aria-labelledby="h-mvp">
+    <h2 class="section-title" id="h-mvp">Where it started: the 2024 MVP</h2>
+    <div class="prose">
+<p>I joined the design systems team as it was forming in 2024. HubSpot was building a new design system, and guidance for designers was scattered across older sources. It was difficult to find the latest guidance, and what you could find was not well structured or written. The team needed an MVP docs site ready in about three months, so that teams could start using the new system in beta.</p>
+<p>It was greenfield work. There was technical documentation for components, typography, colour and motion, but no navigation and no guidance to make it intuitive for designers and engineers. I designed the navigation based on competitor research, and wrote all designer-facing content on the site, including the introduction, accessibility, content guidelines and support pages.</p>
+<p>The site launched in November 2024, and had over 17,000 views in the first 3 months. The team and I won the company's Craft with Care award in Q1 2025.</p>
+<figure class="tq tq--aside">
+  <blockquote><p>“Before [the new docs], finding design system guidance was frustrating due to scattered, inconsistent resources. The new site was built to be simple, intuitive, and easy to use.”</p></blockquote>
+  <figcaption>
+    <strong>Craft with Care award citation</strong>
+    <span class="tq-ctx">Q1 2025</span>
+  </figcaption>
+</figure>
+<figure class="embed">
+      <iframe src="images/DesignSystems03.html" title="Before and after. Before: guidance scattered across Figma, Storybook and an old design system library. After: one docs site with a single navigation, with expandable sub-menus for Content and Design elements. The Introduction, Accessibility, Content and Support sections are marked as guidance I wrote." style="display:block;width:100%;height:300px;border:0"></iframe>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section" id="microapps" aria-labelledby="h-microapps">
+    <h2 class="section-title" id="h-microapps">A design system for microapp teams</h2>
+    <div class="prose">
+<p>I also built a smaller design system to standardise the flow where someone using a free HubSpot microapp is invited to sign up.</p>
+<p>Microapps were built by lots of different teams, and each one targeted a common need or search that an early-stage business might make (like creating an email signature, or creating a product tour). Generally, they were good at attracting users, but not enough people went on to sign up for a full HubSpot account. Each microapp handled the upgrade moment differently. Working with the Microapps and Marketing teams, I created:</p>
+<ul>
+<li><strong>Principles</strong> for when to invite someone to sign up.</li>
+<li><strong>Guidance</strong> on which components to use and how to use them, with reusable banners and modals in Figma.</li>
+<li><strong>A content framework</strong> for writing consistent sign-up prompts.</li>
+<li><strong>Guidance on onboarding</strong> people after they sign up.</li>
+</ul>
+<p>Teams audited their microapps against this guidance and applied the components themselves. HubSpot’s microapp sign-up rate rose from 7.3% to 21.5% between July and December 2024 as teams applied it.</p>
+<figure class="tq tq--aside">
+  <blockquote><p>“This is fantastic, especially the Action-Benefit-Feature framework for bridge content, complete with several examples of real-world scenarios. And I loved seeing you build this directly into Figma so that it’s easy for designers to make use of it.”</p></blockquote>
+  <figcaption>
+    <strong>My manager at HubSpot</strong>
+    <span class="tq-ctx">2024 mid-year review</span>
+  </figcaption>
+</figure>
+<figure class="embed">
+      <iframe src="images/OnboardingHelp04.html" title="Interactive demo of sign-up prompts for microapps, showing what the prompt says, when it appears, where it sits and how it works." style="display:block;width:100%;height:300px;border:0"></iframe>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section" id="learned" aria-labelledby="h-learned">
+    <h2 class="section-title" id="h-learned">What I learned</h2>
+    <div class="prose">
+<ul>
+<li><strong>Writing well for agents is a lot like writing well for people.</strong> Clear language, consistent structure, and anticipating different use cases went a long way.</li>
+<li><strong>Documenting a system tests it.</strong> Writing precise guidance exposed gaps between design and code.</li>
+<li><strong>Ship the version the moment needs.</strong> The 2024 MVP didn't need to be perfect. It needed to give people a clear place to start, and it did.</li>
+</ul>
+    </div>
+  </section>
+
+  <section class="section" id="related-work" aria-labelledby="h-related-work">
+    <h2 class="section-title" id="h-related-work">Related work</h2>
+    <div class="prose">
+      <ul>
+        <li><a href="ai-agents-concepts-names-and-structure.html"><strong>Content strategy for HubSpot's AI agent builder: concepts, names and structure</strong></a>: the product work behind the AI content guidelines.</li>
+        <li><a href="terminology-governance-and-ai-tooling.html"><strong>Building terminology governance and AI tooling for 200+ product teams</strong></a>: automated checks that make content standards hard to miss.</li>
+        <li><a href="growth-onboarding-and-self-serve-help.html"><strong>Getting new users to value: guided tours, empty states and in-product help</strong></a>: the wider growth work behind the microapp sign-up prompts.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-note">Kieran Forde · Senior Content Designer · <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+</footer>
+
+<script src="toc.js" defer></script>
+<script src="quotes.js" defer></script>
+<script>
+  // Size each demo to its content so it never crops or scrolls inside the page.
+  (function () {
+    var frames = document.querySelectorAll('figure.embed iframe');
+    function fit(f) {
+      try { f.style.height = Math.ceil(f.contentDocument.documentElement.getBoundingClientRect().height) + 'px'; } catch (e) {}
+    }
+    function init(f) {
+      fit(f);
+      try {
+        var d = f.contentDocument;
+        if (window.ResizeObserver) { f._ro = new ResizeObserver(function () { fit(f); }); f._ro.observe(d.body); }
+        // Also refit when something inside the demo opens or closes, in case the observer is not running.
+        ['toggle', 'click', 'keyup', 'transitionend'].forEach(function (ev) {
+          d.addEventListener(ev, function () { setTimeout(function () { fit(f); }, 0); }, true);
+        });
+        if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { fit(f); });
+      } catch (e) {}
+    }
+    frames.forEach(function (f) {
+      var started = false;
+      function start() { if (started) return; started = true; init(f); }
+      f.addEventListener('load', start);
+      // The frame may already have loaded before this script ran.
+      try {
+        var d = f.contentDocument;
+        if (d && d.readyState === 'complete' && d.location.href !== 'about:blank') start();
+      } catch (e) {}
+    });
+    window.addEventListener('resize', function () { frames.forEach(fit); });
+  })();
+</script>
+
+</body>
+</html>
