@@ -1,0 +1,40 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crime bulletin content strips</title>
+<style>:root{--bg:#fff;--fg:#1a1a1a;--mut:#5c5c5c;--line:#d9d9d9;--card:#f7f7f5;
+--h:#0b6e4f;--a:#3b5b92;--d:#b5541c;--q:#7a3e8e;--o:#8a8a8a;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15171a;--fg:#ececec;--mut:#a6a6a6;--line:#33373d;--card:#1d2024;
+--h:#2f9c78;--a:#5f84c4;--d:#d9763a;--q:#a766bd;--o:#6f7378;--on:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px}
+h2{font-size:1.1rem;margin:28px 0 8px}
+.lede{color:var(--mut);margin:0 0 20px;max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 8px;padding:0;list-style:none;font-size:.875rem}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.c-h{background:var(--h)}.c-a{background:var(--a)}.c-d{background:var(--d)}.c-q{background:var(--q)}.c-o{background:var(--o)}
+.note{color:var(--mut);font-size:.8125rem;margin-top:24px;max-width:75ch}
+
+.strips{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:12px}
+.strip h2{font-size:.9rem;margin:0 0 2px}
+.strip p{margin:0 0 8px;color:var(--mut);font-size:.8125rem}
+.col{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
+.seg{display:flex;align-items:center;padding:0 10px;color:var(--on);font-size:.75rem;overflow:hidden;white-space:nowrap}
+.seg span{text-shadow:0 0 2px rgba(0,0,0,.35)}
+.facts{margin:24px 0 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.facts ul{margin:0;padding-left:20px}.facts li{margin:4px 0}
+table{border-collapse:collapse;font-size:.875rem;margin-top:8px}
+th,td{padding:6px 14px 6px 0;text-align:left;border-bottom:1px solid var(--line)}
+td{text-align:right;font-variant-numeric:tabular-nums}
+th i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+@media (max-width:760px){.strips{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>How I made the Crime bulletin shorter and simpler</h1>
+<p class="lede">Before, the bulletin was long and content types were mixed. I separated the content types and added clearer navigation, so it was easier to find the right content quickly.</p>
+<ul class="legend" aria-label="Key"><li><i class="c-h"></i>Headlines</li><li><i class="c-a"></i>Analysis</li><li><i class="c-d"></i>Data</li><li><i class="c-q"></i>Data quality</li><li><i class="c-o"></i>Other</li></ul>
+<div class="strips">
+<div class="strip"><h2>Before: year ending September 2017</h2><p>17,817 words. Data quality notes in 8 separate places.</p><div class="col"><div class="seg c-h" style="height:15.5px" title="Headlines: 484 words"><span></span></div><div class="seg c-o" style="height:3.4px" title="Other: 105 words"><span></span></div><div class="seg c-a" style="height:49.7px" title="Analysis: 1,553 words"><span>Analysis · 1,553 words</span></div><div class="seg c-d" style="height:69.1px" title="Data: 2,159 words"><span>Data · 2,159 words</span></div><div class="seg c-q" style="height:9.2px" title="Data quality: 286 words"><span></span></div><div class="seg c-a" style="height:25.1px" title="Analysis: 783 words"><span>Analysis · 783 words</span></div><div class="seg c-d" style="height:7.2px" title="Data: 225 words"><span></span></div><div class="seg c-a" style="height:41.4px" title="Analysis: 1,294 words"><span>Analysis · 1,294 words</span></div><div class="seg c-q" style="height:28.9px" title="Data quality: 904 words"><span>Data quality · 904 words</span></div><div class="seg c-a" style="height:64.8px" title="Analysis: 2,026 words"><span>Analysis · 2,026 words</span></div><div class="seg c-q" style="height:21.0px" title="Data quality: 656 words"><span></span></div><div class="seg c-a" style="height:12.1px" title="Analysis: 378 words"><span></span></div><div class="seg c-d" style="height:12.9px" title="Data: 403 words"><span></span></div><div class="seg c-a" style="height:23.6px" title="Analysis: 736 words"><span>Analysis · 736 words</span></div><div class="seg c-q" style="height:18.1px" title="Data quality: 566 words"><span></span></div><div class="seg c-a" style="height:27.0px" title="Analysis: 844 words"><span>Analysis · 844 words</span></div><div class="seg c-q" style="height:7.0px" title="Data quality: 220 words"><span></span></div><div class="seg c-a" style="height:38.3px" title="Analysis: 1,198 words"><span>Analysis · 1,198 words</span></div><div class="seg c-q" style="height:6.3px" title="Data quality: 196 words"><span></span></div><div class="seg c-o" style="height:20.0px" title="Other: 625 words"><span></span></div><div class="seg c-q" style="height:18.8px" title="Data quality: 588 words"><span></span></div><div class="seg c-o" style="height:24.5px" title="Other: 765 words"><span>Other · 765 words</span></div><div class="seg c-q" style="height:26.3px" title="Data quality: 823 words"><span>Data quality · 823 words</span></div></div></div>
+<div class="strip"><h2>After: year ending March 2020</h2><p>9,843 words. Data quality notes in 1 place.</p><div class="col"><div class="seg c-h" style="height:30.7px" title="Headlines: 960 words"><span>Headlines · 960 words</span></div><div class="seg c-a" style="height:212.9px" title="Analysis: 6,654 words"><span>Analysis · 6,654 words</span></div><div class="seg c-d" style="height:9.8px" title="Data: 307 words"><span></span></div><div class="seg c-o" style="height:14.6px" title="Other: 457 words"><span></span></div><div class="seg c-q" style="height:33.2px" title="Data quality: 1,037 words"><span>Data quality · 1,037 words</span></div><div class="seg c-o" style="height:13.7px" title="Other: 428 words"><span></span></div></div></div>
+</div>
+</main></body></html>
