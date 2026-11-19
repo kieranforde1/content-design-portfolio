@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Taking Trim, a content analytics product, from concept to market | Kieran Forde</title>
+  <meta name="description" content="How I took Trim, a content audit and analytics product, from concept to market as Product Director, shaped by 100+ interviews over 18 months." />
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kieran Forde" />
+  <meta property="og:title" content="Taking Trim, a content analytics product, from concept to market | Kieran Forde" />
+  <meta property="og:description" content="How I took Trim, a content audit and analytics product, from concept to market as Product Director, shaped by 100+ interviews over 18 months." />
+  <meta property="og:url" content="https://kieran-forde.vercel.app/trim.html" />
+  <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait of Kieran Forde: a smiling man with a short beard, wearing a navy t-shirt, against an orange background." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --col-accent: #B07846;
+      --col-accent-light: #D4A56A;
+      --col-primary: #1C2B3A;
+      --col-cream: #F7F4EF;
+      --col-neutral: #141414;
+      --col-muted: #8FA8B5;
+      --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif: 'Cutive', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); font-weight: 400; background: var(--col-cream); color: var(--col-neutral); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100; background: var(--col-primary);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 60px;
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
+    .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-muted); text-decoration: none; }
+    .nav-link:hover { color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+
+    /* HERO */
+    .hero { background: var(--col-primary); padding: 72px 40px 100px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px;
+      background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .hero-breadcrumb { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
+    .hero-breadcrumb a { color: var(--col-accent-light); text-decoration: none; }
+    .hero-breadcrumb a:hover { text-decoration: underline; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 400; color: #fff; line-height: 1.2; margin-bottom: 24px; }
+    .hero-subtitle { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.85); max-width: 700px; line-height: 1.6; margin-bottom: 36px; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+    .hero-meta-row .meta-item { max-width: 460px; }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
+    .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+    /* BODY */
+    .page-body { max-width: 860px; margin: 0 auto; padding: 56px 40px 120px; }
+    .section { margin-bottom: 64px; scroll-margin-top: 80px; }
+    .section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--col-primary); line-height: 1.3; margin-bottom: 20px; }
+    .prose { font-size: 16px; line-height: 1.75; color: rgba(20,20,20,0.85); }
+    .prose p { margin-bottom: 16px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 700; color: var(--col-neutral); }
+    .prose ul { margin: 0 0 16px 22px; }
+    .prose li { margin-bottom: 8px; }
+    .prose a { color: var(--col-primary); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .prose a:hover { color: var(--col-accent); }
+    .glance { background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 28px 12px; }
+    .glance p { margin-bottom: 16px; }
+    figure.visual { margin: 28px 0; }
+    figure.visual a { display: block; }
+    figure.visual img { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid rgba(28,43,58,0.45); box-shadow: 0 8px 28px rgba(28,43,58,0.16); background: #fff; }
+    figure.visual--narrow img { max-width: 420px; margin: 0 auto; }
+
+    footer { background: var(--col-neutral); padding: 32px 40px; }
+    .footer-note { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .footer-note a { color: rgba(255,255,255,0.85); }
+
+    @media (max-width: 720px) {
+      nav, .hero { padding-left: 20px; padding-right: 20px; }
+      .nav-logo { font-size: 18px; white-space: nowrap; }
+      .nav-links { gap: 14px; }
+      .nav-link { letter-spacing: 0.04em; white-space: nowrap; }
+      .page-body { padding: 40px 20px 80px; }
+      footer { padding: 24px 20px; }
+      .glance { padding: 20px 18px 8px; }
+    }
+    @media (max-width: 400px) {
+      nav { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; row-gap: 8px; }
+    }
+    :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
+    nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
+    .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Kieran Forde</a>
+  <div class="nav-links">
+    <a href="index.html#selected-work" class="nav-link">Selected work</a>
+    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a href="mailto:kieranforde1@gmail.com" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-breadcrumb"><a href="index.html">Selected work</a> · Trim</p>
+    <h1 class="hero-title">Taking Trim, a content analytics product, from concept to market</h1>
+    <p class="hero-subtitle">As Product Director at Edo, a digital agency, I took Trim, a content audit and analytics product, from concept to market. I made the case for investing in it, led the research, owned the roadmap and budget, and reported to the board. Trim grew to 100+ subscribers, including the New Zealand Government, English Heritage and British Heart Foundation.</p>
+    <dl class="hero-meta-row">
+      <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Product Director, Edo (Mar 2016 to Nov 2017)</dd></div>
+      <div class="meta-item"><dt class="meta-label">Worked with</dt><dd class="meta-value">A technical strategist, a lead developer, a front-end freelancer, Edo's UX and design team, and the managing director and board</dd></div>
+      <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Typeform, Google Analytics, Sketch, InVision, JIRA, Trello, Squarespace</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="page-body" id="main-content" tabindex="-1">
+
+  <figure class="visual">
+    <a href="images/trim01-laptop-mockup.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim01-laptop-mockup.jpg" width="1600" height="1067" alt="A laptop on a wooden table showing an early Trim design: a four-step sign-up with the message &quot;Your inventory is under way! While you're waiting let's get your account set up&quot;." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+  </figure>
+
+  <section class="section" id="at-a-glance" aria-labelledby="h-glance">
+    <h2 class="section-title" id="h-glance">At a glance</h2>
+    <div class="prose glance">
+<p><strong>The challenge.</strong> Agency work came in peaks and troughs, and Edo's directors wanted a more predictable income and the company's first in-house product. Content audits were a natural place to start. Edo already ran them for clients, and every audit lived in a spreadsheet that went out of date almost as soon as it was finished.</p>
+<p><strong>What I did.</strong> I won the directors' backing with a business plan, then ran Trim as Product Director, accountable at board level to the managing director. I led the research, defined the minimum viable product, owned the roadmap, budget and forecasts, and hired and managed the developers. I also designed the experience, wrote the marketing content and sold the product.</p>
+<p><strong>The result.</strong> Trim grew to 100+ subscribers, including the New Zealand Government, English Heritage and British Heart Foundation. 100+ user interviews over 18 months shaped the product, the experience and the roadmap.</p>
+    </div>
+  </section>
+
+  <section class="section" id="the-case" aria-labelledby="h-case">
+    <h2 class="section-title" id="h-case">Making the case for a product</h2>
+    <div class="prose">
+<p>Trim started in an internal ideas round, where we hit on the idea of getting content audits out of spreadsheets. I picked the idea up, researched the market and tested the concept with potential users. Then I wrote the business plan that won the directors' backing.</p>
+<p>The plan was clear about who Trim was for: small in-house content teams, plus the agencies and freelance strategists who audit websites for them. It was also clear who it wasn't for yet: large enterprise customers would cost more to sell to, and the product wasn't mature enough for them.</p>
+<figure class="visual visual--narrow">
+      <a href="images/trim02-first-sketch.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim02-first-sketch.jpg" width="740" height="780" loading="lazy" alt="An early paper sketch of Trim's first screen, drawn in blue pen: &quot;Audit your site&quot;, &quot;Enter a URL&quot;, a text box and a &quot;Let's go!&quot; button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section" id="discovery" aria-labelledby="h-discovery">
+    <h2 class="section-title" id="h-discovery">Discovery: the survey showed disappointing results, but the interviews led to a pivot</h2>
+    <div class="prose">
+<p>I surveyed content professionals and interviewed content teams about how they looked after their websites. The survey wasn't encouraging. People ranked “editing content” and “connecting analytics” as top priorities. Ranking or sorting existing content came last.</p>
+<p>My user interviews explained why: almost nobody used an audit tool or a structured audit process. Teams audited by hand, in spreadsheets emailed between colleagues in several versions. "Everyone forgets to update the content audit spreadsheet," one digital manager told me. Another said their sitemap got "out of date incredibly quickly". Cost mattered too: "if there's a workaround then we'll do the workaround."</p>
+<p>That changed the brief. Trim's first job was to replace the audit spreadsheet: an automated content audit "with a focus on outcomes, not process". I turned the research into personas, from a charity marketing manager who wanted to roll out governance beyond her team to a freelance strategist who found it "hard to influence without having solid, objective evidence". What they had in common was a need for evidence to persuade stakeholders, very little time, and no wish to become analytics experts.</p>
+<figure class="visual">
+      <a href="images/trim03-experience-map.png" target="_blank" rel="noopener noreferrer"><img src="images/trim03-experience-map.png" width="1684" height="902" loading="lazy" alt="An experience map of a UX consultant's journey with Trim across three phases: enquiry, comparison and conversion. A curve shows their feelings rising and falling, from realising the need and seeing the opportunity, through sign-up, connecting Google Analytics and comparing data, to trusting Trim's data. Pain points and moments of delight are listed under each phase." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section" id="minimum" aria-labelledby="h-minimum">
+    <h2 class="section-title" id="h-minimum">Deciding what minimum meant</h2>
+    <div class="prose">
+<p>I mapped the product as user stories to agree on the smallest thing that would replace the spreadsheet, then I prototyped it, first as a spreadsheet and then in Sketch and InVision. The minimum viable product did a small number of things well:</p>
+<ul>
+<li>A scanner that automatically crawled every link on a site, so teams had nothing to export and no content management system to connect.</li>
+<li>A page list, following the site's structure, with Google Analytics data connected, and readability, word count and reading time calculated for the content on every page.</li>
+<li>Keep, Edit, Delete and Move actions, page owners and comments, so audit decisions sit next to the data.</li>
+</ul>
+<figure class="visual">
+      <a href="images/trim05-page-list.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim05-page-list.jpg" width="1600" height="949" loading="lazy" alt="An early Trim design of the site inventory page. A table lists each page with its level, a Keep, Edit or Delete action, an owner and a comment count. A side panel links to notifications, collaborators, objectives, personas and account settings." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+<p>We quickly built a “wishlist” of features we wanted to build: surfacing screenshots and page HTML, setting page objectives or target personas, and managing multiple sites. But we stayed tightly focused on launching the MVP first. Ideas like SEO scoring, competitor comparison and a Slack bot stayed on the story map.</p>
+<figure class="visual">
+      <a href="images/trim04-story-map.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim04-story-map.jpg" width="1600" height="966" loading="lazy" alt="A product story map of sticky notes on brown paper. Blue notes name the main activities, such as &quot;See all content on site&quot; and &quot;Sort all content on site&quot;. Green notes below list the steps, such as crawl site, sort by performance and sort by keep, edit or delete. Lower notes hold later ideas, including SEO and mobile quality." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap" aria-labelledby="h-roadmap">
+    <h2 class="section-title" id="h-roadmap">Letting users influence the roadmap</h2>
+    <div class="prose">
+<p>Trim went into a closed beta with content teams at charities, public bodies and agencies. I ran walkthroughs and collected weekly feedback, and the research kept changing the product.</p>
+<ul>
+<li><strong>From our score to theirs.</strong> The early prototype gave each page a single "Trim score", but testers didn't trust it. What they wanted was a way to prioritise work. Trim moved towards grading pages against each team's own criteria, such as their tone of voice or accessibility guidelines.</li>
+<li><strong>Readability.</strong> Early feedback called for more insights into the readability of page content. Once it arrived, beta users reported them "a real value added aspect of Trim".</li>
+<li><strong>Tracking page progress over time.</strong> We found a clear user need to move beyond a content audit of a single point in time, and to show how page performance changed over time. This was a big shift in the focus and positioning of Trim.</li>
+<li><strong>Room for differing audit processes.</strong> Testers found the fixed actions "a bit limiting", and some worried that the “Delete” label would remove pages from their live site. We designed custom columns and tags, and the interface made clear these were audit decisions, not changes to the website.</li>
+</ul>
+    </div>
+  </section>
+
+  <section class="section" id="many-hats" aria-labelledby="h-hats">
+    <h2 class="section-title" id="h-hats">Wearing many hats: running the product inside an agency</h2>
+    <div class="prose">
+<p>As Product Director I was accountable to the board and managing director. I gave the regular updates on sprints, pricing and marketing, and owned the roadmap, budget and forecasts.</p>
+<p>The hardest constraint was time. Trim was built inside a busy agency, so product work competed with client work. During sprints we’d frequently lose developer time to new business and client projects.</p>
+<p>I did everything that wasn’t coding: as well as design and product management, I prospected and looked after customers, I set up trial accounts, ran demos and handled customer success while the product was young.</p>
+    </div>
+  </section>
+
+  <section class="section" id="onboarding" aria-labelledby="h-onboarding">
+    <h2 class="section-title" id="h-onboarding">An elegant solution to a tricky onboarding problem</h2>
+    <div class="prose">
+<p>In the early versions of the app, new users had to wait for their whole site to be scanned before they saw anything. On a big site that could take hours. We cut the first scan down to a small sample of pages that would run in the background as they completed signup. By the time signup was done, their sample content was scanned and ready to test out. Meanwhile, the full scan continued in the background.</p>
+<figure class="visual">
+      <a href="images/trim06-scan-and-sign-up.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim06-scan-and-sign-up.jpg" width="1600" height="848" loading="lazy" alt="An early Trim design: while the site is being scanned, the message &quot;Your inventory is under way!&quot; asks the user to set up their account with an email address and password." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section" id="market" aria-labelledby="h-market">
+    <h2 class="section-title" id="h-market">Taking Trim to market</h2>
+    <div class="prose">
+<p>I wrote Trim's tone of voice and its marketing content. The voice was written for editors who "get paid to be picky". Trim "should not set itself up as The Great Solution". Its job was to "do something really useful and then get out of the way".</p>
+<p>I launched a marketing website that we tested and changed as we learned. I published a content audit blog series, including a guest series on the GatherContent blog and a lead-generating e-book guide to running a successful content audit.</p>
+<figure class="visual">
+      <a href="images/trim08-brand.png" target="_blank" rel="noopener noreferrer"><img src="images/trim08-brand.png" width="1600" height="1810" loading="lazy" alt="The Trim brand: the wordmark on white and on navy, the logo on navy, coral and teal tiles, and the five-colour palette." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+<figure class="visual">
+      <a href="images/trim07-holding-page.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim07-holding-page.jpg" width="1600" height="834" loading="lazy" alt="Trim's holding page before launch, with the headline &quot;It's hard to keep your website in shape; Trim's about to change that.&quot; and a box to sign up for news by email." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section" id="results" aria-labelledby="h-results">
+    <h2 class="section-title" id="h-results">Results</h2>
+    <div class="prose">
+<p>Trim grew to 100+ subscribers, including New Zealand Government, English Heritage and British Heart Foundation. My 100+ interviews over 18 months shaped the product, the experience and the roadmap. Users valued the site scanner and the structured view of their site, and asked for the reporting and dashboards that would come next. As one beta tester put it: "Trim helped us find pages we didn't even know were there."</p>
+    </div>
+  </section>
+
+  <section class="section" id="learned" aria-labelledby="h-learned">
+    <h2 class="section-title" id="h-learned">What I learned</h2>
+    <div class="prose">
+<ul>
+<li><strong>An audit is a project, not a habit.</strong> Trim took the pain out of the hardest part, "pulling it all together before you can even start the audit". But taking pain away isn't the same as creating a reason to return. Rescanning, reporting and dashboards were what made Trim part of a team's routine.</li>
+<li><strong>Build for the timeframe you have.</strong> In the early days, we invested too much into long-term technical tooling, when we should have moved faster.</li>
+<li><strong>Content was the product.</strong> Trim is what opened my eyes to content design, and why I moved to the Office for National Statistics a few years later.</li>
+</ul>
+    </div>
+  </section>
+
+  <section class="section" id="related-work" aria-labelledby="h-related">
+    <h2 class="section-title" id="h-related">Related work</h2>
+    <div class="prose">
+      <ul>
+        <li><a href="ons-statistical-bulletins.html"><strong>Redesigning statistical bulletins at the UK's statistics office</strong></a>: what I did next, leading a redesign around user needs at ONS.</li>
+        <li><a href="growth-sign-up-flow.html"><strong>Redesigning sign-up so it plays back what people tell us</strong></a>: product and growth content design at HubSpot.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-note">Kieran Forde · Senior Content Designer · <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+</footer>
+
+<script src="toc.js" defer></script>
+
+</body>
+</html>
