@@ -9,8 +9,8 @@
     '.toc{display:none}' +
     '@media (min-width:1340px){' +
     '.toc{display:block;position:fixed;top:120px;width:200px;left:calc(50% - 622px);' +
-    'max-height:calc(100vh - 160px);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .2s}' +
-    '.toc.is-visible{opacity:1;visibility:visible}' +
+    'max-height:calc(100vh - 160px);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .2s}' +
+    '.toc.is-visible,.toc:focus-within{opacity:1;pointer-events:auto}' +
     '.toc-heading{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;' +
     'color:var(--col-primary,#1C2B3A);margin:0 0 12px}' +
     '.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid rgba(28,43,58,.15)}' +

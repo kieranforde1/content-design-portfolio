@@ -40,11 +40,11 @@
     nav {
       position: sticky; top: 0; z-index: 100; background: var(--col-primary);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 40px; height: 60px;
+      padding: 0 40px; height: 64px;
     }
     .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
-    .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-muted); text-decoration: none; }
-    .nav-link:hover { color: #fff; }
+    .nav-link { font-size: 15px; color: #fff; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+    .nav-link:hover { border-bottom-color: var(--col-accent-light); }
     .nav-links { display: flex; align-items: center; gap: 28px; }
 
     /* HERO */
@@ -122,10 +122,13 @@
       nav, .hero { padding-left: 20px; padding-right: 20px; }
       .nav-logo { font-size: 18px; white-space: nowrap; }
       .nav-links { gap: 14px; }
-      .nav-link { letter-spacing: 0.04em; white-space: nowrap; }
+      .nav-link { font-size: 14px; white-space: nowrap; }
       .page-body { padding: 40px 20px 80px; }
       footer { padding: 24px 20px; }
       .glance { padding: 20px 18px 8px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links a[href="index.html#selected-work"] { display: none; }
     }
     @media (max-width: 400px) {
       nav { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; row-gap: 8px; }
@@ -190,7 +193,7 @@
   <a href="index.html" class="nav-logo">Kieran Forde</a>
   <div class="nav-links">
     <a href="index.html#selected-work" class="nav-link">Selected work</a>
-    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a href="mailto:kieranforde1@gmail.com" class="nav-link">Contact</a>
   </div>
 </nav>
