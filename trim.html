@@ -40,11 +40,11 @@
     nav {
       position: sticky; top: 0; z-index: 100; background: var(--col-primary);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 40px; height: 60px;
+      padding: 0 40px; height: 64px;
     }
     .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
-    .nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-muted); text-decoration: none; }
-    .nav-link:hover { color: #fff; }
+    .nav-link { font-size: 15px; color: #fff; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+    .nav-link:hover { border-bottom-color: var(--col-accent-light); }
     .nav-links { display: flex; align-items: center; gap: 28px; }
 
     /* HERO */
@@ -92,10 +92,13 @@
       nav, .hero { padding-left: 20px; padding-right: 20px; }
       .nav-logo { font-size: 18px; white-space: nowrap; }
       .nav-links { gap: 14px; }
-      .nav-link { letter-spacing: 0.04em; white-space: nowrap; }
+      .nav-link { font-size: 14px; white-space: nowrap; }
       .page-body { padding: 40px 20px 80px; }
       footer { padding: 24px 20px; }
       .glance { padding: 20px 18px 8px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links a[href="index.html#selected-work"] { display: none; }
     }
     @media (max-width: 400px) {
       nav { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; row-gap: 8px; }
@@ -119,7 +122,7 @@
   <a href="index.html" class="nav-logo">Kieran Forde</a>
   <div class="nav-links">
     <a href="index.html#selected-work" class="nav-link">Selected work</a>
-    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a href="mailto:kieranforde1@gmail.com" class="nav-link">Contact</a>
   </div>
 </nav>
@@ -140,7 +143,7 @@
 <main class="page-body" id="main-content" tabindex="-1">
 
   <figure class="visual">
-    <a href="images/trim01-laptop-mockup.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim01-laptop-mockup.jpg" width="1600" height="1067" alt="A laptop on a wooden table showing an early Trim design: a four-step sign-up with the message &quot;Your inventory is under way! While you're waiting let's get your account set up&quot;." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    <a href="images/trim01-laptop-mockup.webp" target="_blank" rel="noopener noreferrer"><img src="images/trim01-laptop-mockup.webp" width="1600" height="1067" alt="A laptop on a wooden table showing an early Trim design: a four-step sign-up with the message &quot;Your inventory is under way! While you're waiting let's get your account set up&quot;." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
   </figure>
 
   <section class="section" id="at-a-glance" aria-labelledby="h-glance">
@@ -158,7 +161,7 @@
 <p>Trim started in an internal ideas round, where we hit on the idea of getting content audits out of spreadsheets. I picked the idea up, researched the market and tested the concept with potential users. Then I wrote the business plan that won the directors' backing.</p>
 <p>The plan was clear about who Trim was for: small in-house content teams, plus the agencies and freelance strategists who audit websites for them. It was also clear who it wasn't for yet: large enterprise customers would cost more to sell to, and the product wasn't mature enough for them.</p>
 <figure class="visual visual--narrow">
-      <a href="images/trim02-first-sketch.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim02-first-sketch.jpg" width="740" height="780" loading="lazy" alt="An early paper sketch of Trim's first screen, drawn in blue pen: &quot;Audit your site&quot;, &quot;Enter a URL&quot;, a text box and a &quot;Let's go!&quot; button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <a href="images/trim02-first-sketch.webp" target="_blank" rel="noopener noreferrer"><img src="images/trim02-first-sketch.webp" width="740" height="780" loading="lazy" alt="An early paper sketch of Trim's first screen, drawn in blue pen: &quot;Audit your site&quot;, &quot;Enter a URL&quot;, a text box and a &quot;Let's go!&quot; button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
     </div>
   </section>
@@ -170,7 +173,7 @@
 <p>My user interviews explained why: almost nobody used an audit tool or a structured audit process. Teams audited by hand, in spreadsheets emailed between colleagues in several versions. "Everyone forgets to update the content audit spreadsheet," one digital manager told me. Another said their sitemap got "out of date incredibly quickly". Cost mattered too: "if there's a workaround then we'll do the workaround."</p>
 <p>That changed the brief. Trim's first job was to replace the audit spreadsheet: an automated content audit "with a focus on outcomes, not process". I turned the research into personas, from a charity marketing manager who wanted to roll out governance beyond her team to a freelance strategist who found it "hard to influence without having solid, objective evidence". What they had in common was a need for evidence to persuade stakeholders, very little time, and no wish to become analytics experts.</p>
 <figure class="visual">
-      <a href="images/trim03-experience-map.png" target="_blank" rel="noopener noreferrer"><img src="images/trim03-experience-map.png" width="1684" height="902" loading="lazy" alt="An experience map of a UX consultant's journey with Trim across three phases: enquiry, comparison and conversion. A curve shows their feelings rising and falling, from realising the need and seeing the opportunity, through sign-up, connecting Google Analytics and comparing data, to trusting Trim's data. Pain points and moments of delight are listed under each phase." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <a href="images/trim03-experience-map.webp" target="_blank" rel="noopener noreferrer"><img src="images/trim03-experience-map.webp" width="1684" height="902" loading="lazy" alt="An experience map of a UX consultant's journey with Trim across three phases: enquiry, comparison and conversion. A curve shows their feelings rising and falling, from realising the need and seeing the opportunity, through sign-up, connecting Google Analytics and comparing data, to trusting Trim's data. Pain points and moments of delight are listed under each phase." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
     </div>
   </section>
@@ -185,11 +188,11 @@
 <li>Keep, Edit, Delete and Move actions, page owners and comments, so audit decisions sit next to the data.</li>
 </ul>
 <figure class="visual">
-      <a href="images/trim05-page-list.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim05-page-list.jpg" width="1600" height="949" loading="lazy" alt="An early Trim design of the site inventory page. A table lists each page with its level, a Keep, Edit or Delete action, an owner and a comment count. A side panel links to notifications, collaborators, objectives, personas and account settings." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <a href="images/trim05-page-list.webp" target="_blank" rel="noopener noreferrer"><img src="images/trim05-page-list.webp" width="1600" height="949" loading="lazy" alt="An early Trim design of the site inventory page. A table lists each page with its level, a Keep, Edit or Delete action, an owner and a comment count. A side panel links to notifications, collaborators, objectives, personas and account settings." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
 <p>We quickly built a “wishlist” of features we wanted to build: surfacing screenshots and page HTML, setting page objectives or target personas, and managing multiple sites. But we stayed tightly focused on launching the MVP first. Ideas like SEO scoring, competitor comparison and a Slack bot stayed on the story map.</p>
 <figure class="visual">
-      <a href="images/trim04-story-map.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim04-story-map.jpg" width="1600" height="966" loading="lazy" alt="A product story map of sticky notes on brown paper. Blue notes name the main activities, such as &quot;See all content on site&quot; and &quot;Sort all content on site&quot;. Green notes below list the steps, such as crawl site, sort by performance and sort by keep, edit or delete. Lower notes hold later ideas, including SEO and mobile quality." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <a href="images/trim04-story-map.webp" target="_blank" rel="noopener noreferrer"><img src="images/trim04-story-map.webp" width="1600" height="966" loading="lazy" alt="A product story map of sticky notes on brown paper. Blue notes name the main activities, such as &quot;See all content on site&quot; and &quot;Sort all content on site&quot;. Green notes below list the steps, such as crawl site, sort by performance and sort by keep, edit or delete. Lower notes hold later ideas, including SEO and mobile quality." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
     </div>
   </section>
@@ -221,7 +224,7 @@
     <div class="prose">
 <p>In the early versions of the app, new users had to wait for their whole site to be scanned before they saw anything. On a big site that could take hours. We cut the first scan down to a small sample of pages that would run in the background as they completed signup. By the time signup was done, their sample content was scanned and ready to test out. Meanwhile, the full scan continued in the background.</p>
 <figure class="visual">
-      <a href="images/trim06-scan-and-sign-up.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim06-scan-and-sign-up.jpg" width="1600" height="848" loading="lazy" alt="An early Trim design: while the site is being scanned, the message &quot;Your inventory is under way!&quot; asks the user to set up their account with an email address and password." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <a href="images/trim06-scan-and-sign-up.webp" target="_blank" rel="noopener noreferrer"><img src="images/trim06-scan-and-sign-up.webp" width="1600" height="848" loading="lazy" alt="An early Trim design: while the site is being scanned, the message &quot;Your inventory is under way!&quot; asks the user to set up their account with an email address and password." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
     </div>
   </section>
@@ -232,10 +235,10 @@
 <p>I wrote Trim's tone of voice and its marketing content. The voice was written for editors who "get paid to be picky". Trim "should not set itself up as The Great Solution". Its job was to "do something really useful and then get out of the way".</p>
 <p>I launched a marketing website that we tested and changed as we learned. I published a content audit blog series, including a guest series on the GatherContent blog and a lead-generating e-book guide to running a successful content audit.</p>
 <figure class="visual">
-      <a href="images/trim08-brand.png" target="_blank" rel="noopener noreferrer"><img src="images/trim08-brand.png" width="1600" height="1810" loading="lazy" alt="The Trim brand: the wordmark on white and on navy, the logo on navy, coral and teal tiles, and the five-colour palette." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <a href="images/trim08-brand.webp" target="_blank" rel="noopener noreferrer"><img src="images/trim08-brand.webp" width="1600" height="1810" loading="lazy" alt="The Trim brand: the wordmark on white and on navy, the logo on navy, coral and teal tiles, and the five-colour palette." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
 <figure class="visual">
-      <a href="images/trim07-holding-page.jpg" target="_blank" rel="noopener noreferrer"><img src="images/trim07-holding-page.jpg" width="1600" height="834" loading="lazy" alt="Trim's holding page before launch, with the headline &quot;It's hard to keep your website in shape; Trim's about to change that.&quot; and a box to sign up for news by email." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <a href="images/trim07-holding-page.webp" target="_blank" rel="noopener noreferrer"><img src="images/trim07-holding-page.webp" width="1600" height="834" loading="lazy" alt="Trim's holding page before launch, with the headline &quot;It's hard to keep your website in shape; Trim's about to change that.&quot; and a box to sign up for news by email." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
     </div>
   </section>
