@@ -122,7 +122,7 @@
   var strip = document.createElement('section');
   strip.className = 'fb fb-strip';
   strip.setAttribute('aria-labelledby', 'fb-h');
-  strip.innerHTML = '<h2 id="fb-h">Was this case study useful?</h2><p>One click is plenty. It helps me make these pages better.</p>';
+  strip.innerHTML = '<h2 id="fb-h">Was this case study helpful?</h2><p>One click is plenty. It helps me make these pages better.</p>';
   strip.appendChild(build('end-of-page'));
   main.appendChild(strip);
 
@@ -130,7 +130,7 @@
   var fab = document.createElement('button');
   fab.type = 'button';
   fab.className = 'fb fb-fab';
-  fab.textContent = 'Feedback';
+  fab.textContent = 'Is this page helpful?';
   fab.setAttribute('aria-haspopup', 'dialog');
   fab.setAttribute('aria-expanded', 'false');
 
@@ -139,8 +139,8 @@
   panel.hidden = true;
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-labelledby', 'fb-ph');
-  panel.innerHTML = '<button type="button" class="fb-close" aria-label="Close feedback">×</button>' +
-    '<h2 id="fb-ph">Is this page useful?</h2><p>One click is plenty.</p>';
+  panel.innerHTML = '<button type="button" class="fb-close" aria-label="Close">×</button>' +
+    '<h2 id="fb-ph">Is this page helpful?</h2><p>One click is plenty.</p>';
   panel.appendChild(build('floating'));
   document.body.appendChild(fab);
   document.body.appendChild(panel);
