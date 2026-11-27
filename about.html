@@ -62,6 +62,12 @@
     .prose p { font-size: 18px; line-height: 1.65; color: var(--col-neutral); max-width: 62ch; margin-bottom: 20px; }
     .prose a, .btn-link { color: var(--col-brown); font-weight: 500; text-underline-offset: 3px; }
 
+    .currently { margin-top: 40px; }
+    .currently h2 { font-family: var(--font-serif); font-weight: 400; font-size: 28px; margin-bottom: 8px; }
+    .currently ul { list-style: none; }
+    .currently li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; border-top: 1px solid var(--col-primary); padding: 14px 0; font-size: 18px; line-height: 1.5; }
+    .currently li:last-child { border-bottom: 1px solid var(--col-primary); }
+    .currently .k { font-size: 14px; color: var(--col-muted); padding-top: 3px; }
     .outside { background: var(--col-primary); color: var(--col-cream); border-radius: 2px; padding: 40px 44px; margin-top: 48px; }
     .outside h2 { font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.2; margin-bottom: 16px; }
     .outside p { font-size: 18px; line-height: 1.65; max-width: 60ch; }
@@ -141,15 +147,25 @@
         <p>These days I'm most interested in making content standards easy to follow, for people and for AI tools.</p>
       </div>
 
+      <section class="currently" aria-labelledby="currently">
+        <h2 id="currently">Currently</h2>
+        <ul>
+          <li><span class="k">Building</span><span>A game for iOS, called Livewire</span></li>
+          <li><span class="k">Reading</span><span><em>The Old Man and the Sea</em> by Ernest Hemingway</span></li>
+          <li><span class="k">Listening to</span><span><em>Woodcut</em> by Big Big Train</span></li>
+        </ul>
+      </section>
+
       <section class="outside" aria-labelledby="outside-work">
         <h2 id="outside-work">Outside work</h2>
         <p>I live in South Wales with my wife and two children. I live right between the hills and the Gwent Levels, which is great cycling country. I play drums in a Welsh rock band, <a href="https://open.spotify.com/artist/58M5NFamrtVqNTGLqXMFNz" target="_blank" rel="noopener noreferrer">Stwidio3<span class="sr-only"> (opens in a new tab)</span></a>. Someday I'll write that novel. Right after I learn the piano. Just after I make a snack.</p>
       </section>
 
       <div class="cta">
-        <p>Want to see the work?</p>
-        <a class="btn-link" href="index.html#selected-work">Read the case studies →</a>
-        <a class="btn-link" href="cv/kieran-forde-cv.pdf" target="_blank" rel="noopener noreferrer">Download my CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+        <p>Say hello</p>
+        <a class="btn-link" href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a>
+        <a class="btn-link" href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn-link" href="cv/kieran-forde-cv.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </article>
   </div>
