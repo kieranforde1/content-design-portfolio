@@ -65,8 +65,10 @@
     .currently { margin-top: 40px; }
     .currently h2 { font-family: var(--font-serif); font-weight: 400; font-size: 28px; margin-bottom: 8px; }
     .currently ul { list-style: none; }
-    .currently li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; border-top: 1px solid var(--col-primary); padding: 14px 0; font-size: 18px; line-height: 1.5; }
+    .currently li { display: grid; grid-template-columns: 88px 110px 1fr; gap: 16px; align-items: center; border-top: 1px solid var(--col-primary); padding: 14px 0; font-size: 18px; line-height: 1.5; }
     .currently li:last-child { border-bottom: 1px solid var(--col-primary); }
+    .currently .thumb { display: flex; justify-content: center; }
+    .currently .thumb img { display: block; height: 88px; width: auto; max-width: 88px; object-fit: cover; border-radius: 2px; border: 1px solid var(--col-rule); }
     .currently .k { font-size: 14px; color: var(--col-muted); padding-top: 3px; }
     .currently a { color: var(--col-brown); font-weight: 500; text-underline-offset: 3px; }
     .outside { background: var(--col-primary); color: var(--col-cream); border-radius: 2px; padding: 40px 44px; margin-top: 48px; }
@@ -94,6 +96,9 @@
       main { padding: 40px 0 64px; }
       .lede { font-size: 21px; }
       .outside { padding: 28px 24px; }
+      .currently li { grid-template-columns: 72px 1fr; gap: 4px 16px; }
+      .currently .thumb { grid-row: span 2; }
+      .currently .thumb img { height: 72px; max-width: 72px; }
       .nav-links { gap: 14px; }
       .nav-link { font-size: 14px; white-space: nowrap; }
     }
@@ -151,9 +156,9 @@
       <section class="currently" aria-labelledby="currently">
         <h2 id="currently">Currently</h2>
         <ul>
-          <li><span class="k">Building</span><span>A game for iOS, called <a href="https://kieranforde1.github.io/livewire/" target="_blank" rel="noopener noreferrer">Livewire<span class="sr-only"> (opens in a new tab)</span></a></span></li>
-          <li><span class="k">Reading</span><span><em><a href="https://www.goodreads.com/book/show/2165.The_Old_Man_and_the_Sea" target="_blank" rel="noopener noreferrer">The Old Man and the Sea<span class="sr-only"> (opens in a new tab)</span></a></em> by Ernest Hemingway</span></li>
-          <li><span class="k">Listening to</span><span><em><a href="https://open.spotify.com/album/5eq5JyiAM04EogZGDqBxr1" target="_blank" rel="noopener noreferrer">Woodcut<span class="sr-only"> (opens in a new tab)</span></a></em> by Big Big Train</span></li>
+          <li><span class="thumb"><img src="images/currently-livewire.webp" alt="Screenshot of Livewire: a night-time map with glowing buildings joined by blue power cables." width="176" height="176" loading="lazy" /></span><span class="k">Building</span><span>A game for iOS, called <a href="https://kieranforde1.github.io/livewire/" target="_blank" rel="noopener noreferrer">Livewire<span class="sr-only"> (opens in a new tab)</span></a></span></li>
+          <li><span class="thumb"><img src="images/currently-old-man-and-the-sea.webp" alt="Cover of The Old Man and the Sea: a marlin leaping from a turquoise sea." width="115" height="176" loading="lazy" /></span><span class="k">Reading</span><span><em><a href="https://www.goodreads.com/book/show/2165.The_Old_Man_and_the_Sea" target="_blank" rel="noopener noreferrer">The Old Man and the Sea<span class="sr-only"> (opens in a new tab)</span></a></em> by Ernest Hemingway</span></li>
+          <li><span class="thumb"><img src="images/currently-woodcut.webp" alt="Cover of Woodcut by Big Big Train: a black and white woodcut of a tree-lined path seen through a tree trunk." width="176" height="176" loading="lazy" /></span><span class="k">Listening to</span><span><em><a href="https://open.spotify.com/album/5eq5JyiAM04EogZGDqBxr1" target="_blank" rel="noopener noreferrer">Woodcut<span class="sr-only"> (opens in a new tab)</span></a></em> by Big Big Train</span></li>
         </ul>
       </section>
 
