@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Redesigning a sign-up flow | Kieran Forde</title>
-  <meta name="description" content="Content design on HubSpot's Growth team: a sign-up flow that plays back what people tell us, and a use case content framework." />
+  <meta name="description" content="Content design on HubSpot's Growth team: a sign-up flow that builds trust based on what people tell us, and a use case content framework." />
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kieran Forde" />
   <meta property="og:title" content="Redesigning a sign-up flow | Kieran Forde" />
-  <meta property="og:description" content="Content design on HubSpot's Growth team: a sign-up flow that plays back what people tell us, and a use case content framework." />
+  <meta property="og:description" content="Content design on HubSpot's Growth team: a sign-up flow that builds trust based on what people tell us, and a use case content framework." />
   <meta property="og:url" content="https://kieran-forde.vercel.app/growth-sign-up-flow.html" />
   <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -74,7 +74,7 @@
     .prose p { margin-bottom: 16px; }
     .prose p:last-child { margin-bottom: 0; }
     .prose strong { font-weight: 700; color: var(--col-neutral); }
-    .prose ul { margin: 0 0 16px 22px; }
+    .prose ul, .prose ol { margin: 0 0 16px 22px; }
     .prose li { margin-bottom: 8px; }
     .prose a { color: var(--col-primary); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
     .prose a:hover { color: var(--col-accent); }
@@ -117,7 +117,24 @@
     .flow-full { font-size: 14px; margin-top: 8px; }
     .flow-full a { color: var(--col-primary); text-underline-offset: 3px; }
 
+    .order { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 12px; padding: 24px; }
+    .order-title { font-size: 17px; font-weight: 700; color: var(--col-primary); line-height: 1.3; margin: 0 0 2px; }
+    .order-sub { font-size: 14px; color: rgba(20,20,20,0.75); margin-bottom: 14px; }
+    .order-list { list-style: none; display: grid; gap: 6px; }
+    .order-step { font-size: 14px; font-weight: 700; line-height: 1.35; padding: 10px 12px; border-radius: 8px; border: 1.5px solid transparent; }
+    .order-step.about { background: #E8EEF2; color: var(--col-primary); }
+    .order-step.company { background: #C9D6DE; color: var(--col-primary); }
+    .order-step.goal { background: var(--col-accent-light); color: var(--col-primary); }
+    .order-step.template { background: #8A5A2B; color: #fff; }
+    .order-step.account { background: var(--col-primary); color: #fff; }
+    .order-step.onboarding { background: #fff; color: var(--col-primary); border-color: rgba(28,43,58,0.25); }
+    .order-iterations { list-style: none; }
+    .order-iterations li { margin-bottom: 14px; }
+    .order-iterations strong { display: block; font-size: 14px; line-height: 1.35; color: var(--col-primary); }
+    .order-iterations span { display: block; font-size: 14px; line-height: 1.45; color: rgba(20,20,20,0.85); }
+
     @media (max-width: 720px) {
+      .order { grid-template-columns: 1fr; padding: 18px; }
       .flow-grid { grid-template-columns: 1fr; }
       nav, .hero { padding-left: 20px; padding-right: 20px; }
       .nav-logo { font-size: 18px; white-space: nowrap; }
@@ -162,10 +179,11 @@
 <header class="hero">
   <div class="hero-inner">
     <p class="hero-breadcrumb"><a href="index.html">Selected work</a> · Growth</p>
-    <h1 class="hero-title">Redesigning sign-up so it plays back what people tell us</h1>
-    <p class="hero-subtitle">I led the redesign of HubSpot's main sign-up flow. It plays back what people tell us, as a sales rep would, and a use case content framework I built kept the language consistent through to onboarding. Early experiments showed a statistically significant 25% increase in activation.</p>
+    <h1 class="hero-title">Redesigning sign-up so it feels like a conversation</h1>
+    <p class="hero-subtitle">I led a redesign of HubSpot's main sign-up flow, from the vision and principles through to the content and journey. The goal for the new flow was to work like a good sales conversation: it asks what they want to achieve, plays back details they share, then shows specific ways HubSpot can help. Experiments on the redesign showed a 25% increase in activation and a 52% increase in monetisation.</p>
     <dl class="hero-meta-row">
       <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Content designer, Growth team</dd></div>
+      <div class="meta-item"><dt class="meta-label">Worked with</dt><dd class="meta-value">A product designer, a product manager, engineers and a user researcher, plus marketing and onboarding teams</dd></div>
       <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Figma</dd></div>
     </dl>
   </div>
@@ -176,36 +194,31 @@
   <section class="section" id="at-a-glance" aria-labelledby="h-glance">
     <h2 class="section-title" id="h-glance">At a glance</h2>
     <div class="prose glance">
-      <p><strong>The problem.</strong> Only 23.8% of visitors completed sign-up, and 70% of people who did went on to do nothing in the product. Sign-up asked a lot of people and never showed them how HubSpot could help.</p>
-      <p><strong>What I did.</strong> I set the vision and principles for a sign-up flow that works like a sales conversation, and led its content design. I built the use-case content framework that tailored messaging from sign-up through to onboarding.</p>
-      <p><strong>The result.</strong> Early experiments on the redesigned flow showed a statistically significant 25% increase in activation. Monetisation rose 52% in the same experiments.</p>
+      <p><strong>The problem.</strong> Only 23.8% of website visitors completed sign-up, and 70% of the people who did went on to do nothing in the product. People didn't understand why we asked so many questions, or how the answers would help them.</p>
+      <p><strong>What I did.</strong> I interviewed 25 customers, set the vision and principles for a sign-up flow that feels more like a conversation, then designed its architecture, step order and content. I built a use case content framework that carried the same language from the website, through to sign-up and onboarding.</p>
+      <p><strong>The result.</strong> In the end-to-end experiment, sign-up completions fell by about 9%, but the people signing up were more valuable: activation rose by 25%, and monetisation rose 52%.</p>
     </div>
   </section>
 
-  <section class="section" id="sign-up-flow" aria-labelledby="h-flow">
-    <h2 class="section-title" id="h-flow">Sign-up flow: helping people feel understood</h2>
+  <section class="section" id="two-introductions" aria-labelledby="h-intro">
+    <h2 class="section-title" id="h-intro">Two very different introductions to HubSpot</h2>
     <div class="prose">
-      <p>Larger HubSpot customers speak to a sales rep when they sign up. Someone listens to their goals, then shows how HubSpot can help. Smaller customers sign up through the website, without a person to help them see the value of the product. In user testing, I saw they were frustrated at having to sign up before they could see what the software could do.</p>
-      <p>The old flow asked a lot of questions without explaining why. Only 23.8% of website visitors completed it, and 80% of the people who dropped out left on the first page. Of those who did sign up, 70% went on to do nothing in the product. I interviewed customers one-to-one across the different use case groups we were designing for. This helped me understand their pain points and the beats I had to hit in my new sign-up journey.</p>
-      <figure class="tq tq--aside">
-        <blockquote><p>“Thank you for the amazing work you did mapping the user journey in sign-up. This is such a great piece of work. You are so structured and methodical in everything you do, with such high impact output!”</p></blockquote>
-        <figcaption>
-          <strong>Senior Manager, Product Management at HubSpot</strong>
-          <span class="tq-ctx">January 2023</span>
-        </figcaption>
-      </figure>
+      <p>To start the project, I worked with a product analyst to look at market segments with better sign-up and activation rates. Larger HubSpot customers tend to be more successful because they speak to a sales rep when they sign up. Someone has a conversation with them, listens to their goals, then shows how HubSpot can help.</p>
+      <p>Smaller customers sign themselves up on the website, with nobody to help them make those connections. Our research backed this up: visitors who already knew what they needed were five times more likely to buy.</p>
     </div>
+  </section>
+
+  <section class="section" id="what-people-told-us" aria-labelledby="h-told">
+    <h2 class="section-title" id="h-told">What people told us</h2>
     <div class="prose">
-      <p>I set the vision and principles for a flow that works more like a good sales conversation:</p>
-      <ul>
-        <li><strong>Create momentum.</strong> Start with low-effort questions about you, then move to higher-effort questions about your company.</li>
-        <li><strong>Show value.</strong> Earn commitment by showing how HubSpot will help you grow.</li>
-        <li><strong>Feel understood.</strong> Play back what you’ve told us and adapt to it.</li>
-        <li><strong>Reassure.</strong> Show how businesses like yours have succeeded.</li>
-      </ul>
-      <p>I led the redesign, from the vision and principles through to the content and journey. I designed the architecture, step order, and narrative of the flow. I tackled pain points and user concerns through content and visual design, collaborating with a product designer at key points in the process.</p>
+      <p>To understand the problem better, I interviewed 25 customers one-to-one. They ranged from businesses of under five people to around 200, at different levels of decision-making seniority, in sales, marketing and support roles that reflect HubSpot's core products.</p>
+      <p>There were two big findings that shaped my work:</p>
+      <ol>
+        <li>Sign-up felt long, and people didn't know why we were asking so many questions.</li>
+        <li>After sign-up, the product didn't reflect the goals they'd signed up to achieve.</li>
+      </ol>
     </div>
-    <figure class="flow" aria-label="Sign-up flow before and after">
+    <figure class="flow" aria-label="The old sign-up flow">
       <div class="flow-group">
         <span class="flow-label before">Before</span>
         <h3 class="flow-heading">Asking for a lot but explaining very little</h3>
@@ -241,6 +254,222 @@
         </li>
         </ul>
       </div>
+    </figure>
+    <figure class="tq tq--aside">
+      <blockquote><p>“Thank you for the amazing work you did redesigning the user journey in sign-up. This is such a great piece of work. You are so structured and methodical in everything you do, with such high impact output!”</p></blockquote>
+      <figcaption>
+        <strong>Senior Manager, Product Management at HubSpot</strong>
+        <span class="tq-ctx">January 2023</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="four-principles" aria-labelledby="h-principles">
+    <h2 class="section-title" id="h-principles">Four principles</h2>
+    <div class="prose">
+      <p>Our hypothesis was that making sign-up feel more like a two-way conversation would lead to better sign-up and activation rates. I set the vision and four principles for the new flow:</p>
+      <ul>
+        <li><strong>Create momentum.</strong> Start with easy questions about you, then move to harder ones about your company.</li>
+        <li><strong>Feel understood.</strong> Play back what you've told us, and adapt to it, as a person would.</li>
+        <li><strong>Show value.</strong> Earn your attention by showing how HubSpot will help you grow.</li>
+        <li><strong>Reassure.</strong> Show how businesses like yours have succeeded with HubSpot.</li>
+      </ul>
+      <p>There were some significant constraints. Every question in the existing signup flow mapped to account data that HubSpot needed. Most of the questions people struggled with were there for technical or compliance reasons, such as where to store your data. So removing steps wasn't really in scope. An earlier experiment had also shown that cutting steps actually lowered conversion: some friction in signup is useful. The job was to make every step easier to understand and worth answering.</p>
+    </div>
+  </section>
+
+  <section class="section" id="finding-the-right-order" aria-labelledby="h-order">
+    <h2 class="section-title" id="h-order">Finding the right order</h2>
+    <div class="prose">
+      <p>The order of the steps was an information architecture problem as much as anything. As I worked on structuring and framing the questions, I sought feedback from other designers in weekly critique, ran smaller experiments that my product manager helped plan and run, and ran usability testing, with support from a user researcher.</p>
+      <p>The old flow asked for your account details first, then your company, and only asked about your goal at the very end. Across 17 iterations, we tried different orders, each testing our four principles:</p>
+      <ul>
+        <li><strong>Quick questions first.</strong> Multiple choice questions first, typing last. A big improvement, but the end still felt like a slog.</li>
+        <li><strong>Goal first.</strong> More buy-in at the start, but the journey lost momentum later.</li>
+        <li><strong>Goal in the middle.</strong> Closer.</li>
+        <li><strong>Goal plus template.</strong> The big unlock! Pairing the goal with a template that shows how HubSpot will help you reach it became the "aha" moment.</li>
+      </ul>
+    </div>
+    <figure class="visual order" role="group" aria-label="How the order of sign-up steps changed, from the old flow through 17 iterations to the redesign">
+      <div>
+        <h3 class="order-title">The old sign-up flow</h3>
+        <p class="order-sub">Account first, goal last</p>
+        <ol class="order-list">
+          <li class="order-step account">Steps 1–3 · Account</li>
+          <li class="order-step company">Steps 4–8 · Company</li>
+          <li class="order-step goal">Step 9 · Goal</li>
+          <li class="order-step onboarding">Step 10 · Onboarding</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="order-title">The messy middle</h3>
+        <p class="order-sub">17 iterations</p>
+        <ol class="order-iterations">
+          <li><strong>Iterations 2–4 · Quick questions first</strong><span>About you → Goal → Company → Account</span></li>
+          <li><strong>Iterations 8–11 · Goal first</strong><span>Goal → About you → Company → Account</span></li>
+          <li><strong>Iterations 12–14 · Goal moved back</strong><span>About you → Company → Goal → Account</span></li>
+          <li><strong>Iterations 15–17 · Goal + template</strong><span>About you → Goal → Template → Account → Company</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="order-title">The redesign</h3>
+        <p class="order-sub">Goal and template before the account</p>
+        <ol class="order-list">
+          <li class="order-step about">Steps 1–4 · About you</li>
+          <li class="order-step goal">Step 5 · Goal</li>
+          <li class="order-step template">Step 6 · Template</li>
+          <li class="order-step account">Steps 7–8 · Account</li>
+          <li class="order-step company">Step 9 · Company</li>
+          <li class="order-step onboarding">Step 10 · Onboarding</li>
+        </ol>
+      </div>
+    </figure>
+  </section>
+
+  <section class="section" id="pattern-for-every-question" aria-labelledby="h-pattern">
+    <h2 class="section-title" id="h-pattern">A pattern for every question</h2>
+    <div class="prose">
+      <p>I set a consistent format for every step, so people could build familiarity and nothing added friction:</p>
+      <ul>
+        <li><strong>The top line</strong> sets the conversational context: a hello, social proof, or a playback of something you've already told us.</li>
+        <li><strong>The question</strong> is always the most prominent text on the screen, and always a question.</li>
+        <li><strong>The subhead</strong> explains why we're asking, such as "We'll use this to show you useful templates to help you get started faster."</li>
+      </ul>
+      <p>Not every step needed all three, but the layout stayed the same. We started with industry because it's a low-effort question (no typing, broad categories) and it let us introduce social proof on the next steps.</p>
+    </div>
+    <figure class="visual">
+      <a href="images/growth06-question-pattern.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth06-question-pattern.webp" width="1600" height="613" loading="lazy" alt="An annotated sign-up step. Labels point to the context line, 'Hello! Tell us about you', the question, 'First, which industry is your company in?', and the reason beneath it." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+    <div class="prose">
+      <p>I built a bank of social proof for each industry, so the context line changes with your answers. The aim was to show we were listening, as a sales rep would, and reassure people they were on the right track.</p>
+    </div>
+    <figure class="flow" aria-label="Social proof and callbacks to past answers">
+      <ul class="flow-grid">
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth03-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth03-1.webp" width="1081" height="721" loading="lazy" alt="Sign-up screen asking How many people work for your company?, with a line above it saying a marketing and advertising company increased its marketing-qualified leads 200% using HubSpot, and company size options from Just me to 10,001 or more." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h3 class="flow-card-title">Result from a similar company</h3>
+          <p class="flow-quote">“Marketing and advertising company ... increased their marketing-qualified leads 200% using HubSpot.”</p>
+          <p class="flow-desc">Shown after they pick an industry, just as the effort starts to build.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth03-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth03-2.webp" width="944" height="629" loading="lazy" alt="Sign-up screen asking Great. Which best describes your role at this marketing and advertising company?, with options Owner, Executive team, Manager, Employee, Student / Intern and Freelancer." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h3 class="flow-card-title">Play back what they told us</h3>
+          <p class="flow-quote">“Great. Which best describes your role at this marketing and advertising company?”</p>
+          <p class="flow-desc">The role question repeats their industry, so it’s clear we listened.</p>
+          </div>
+        </li>
+      </ul>
+      <p class="flow-foot">Illustrative mock-ups.</p>
+      <p class="flow-full"><a href="images/Growth03.webp" target="_blank" rel="noopener noreferrer">View the full image<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </figure>
+  </section>
+
+  <section class="section" id="show-value" aria-labelledby="h-value">
+    <h2 class="section-title" id="h-value">Show value: the goal and the template</h2>
+    <div class="prose">
+      <p>Before the redesign, the goal question came at the very end of sign-up, and its options were about HubSpot features rather than the business goals people told us about.</p>
+    </div>
+    <figure class="visual">
+      <a href="images/growth08-goal-before.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth08-goal-before.webp" width="1600" height="638" loading="lazy" alt="The old goal question, 'What would you like to do with HubSpot first?', with three feature-led options and a target illustration." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+    <div class="prose">
+      <p>The new goal step builds on earlier answers. The question plays back your role, "In your role as owner, what do you mostly work on?". The subhead answers a worry from user testing, that choosing would limit your options, by saying you'll still have access to every part of HubSpot. Then you choose a goal that matches your work: sales goals like "Close more deals", or marketing goals like "Attract and convert customers". The wording comes from the use case content framework below, so it matches the marketing, search, social, or AI content that could have brought people to sign up and the onboarding that follows.</p>
+      <p>After the user has selected a goal, we sealed the "aha" moment. Based on your goal, you see a specific recommended template, with a simplified preview of what your account will look like. People told us this helped them to visualise how HubSpot would get them where they wanted to be, and gave them the motivation to finish. I worked with the onboarding team to build templated account set-ups like this for all our major use cases.</p>
+    </div>
+    <figure class="flow" aria-label="How one answer shapes the next">
+      <div class="flow-group">
+        <h3 class="flow-label path">If they choose Sales</h3>
+                <ul class="flow-grid">
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth02-sales-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-sales-1.webp" width="806" height="537" loading="lazy" alt="Sign-up screen asking In your role as owner, what do you mostly work on?, with Sales selected from six options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">They pick Sales</h4>
+          <p class="flow-desc">Everything after this is framed around selling.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth02-sales-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-sales-2.webp" width="910" height="607" loading="lazy" alt="Sign-up screen asking What’s your top sales goal right now?, with Close more deals selected from three options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Goals are about selling</h4>
+          <p class="flow-desc">The options use plain-language names from the use cases framework, such as “Close more deals”.</p>
+          </div>
+        </li>
+        <li class="flow-card wide">
+          <a class="flow-shot" href="images/Growth02-sales-3.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-sales-3.webp" width="1232" height="587" loading="lazy" alt="Screen reading Try the Track and close more deals template, beside a preview of a deals table." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">A sales template to start</h4>
+          <p class="flow-desc">They begin with deal stages already set up, not a blank account.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+      <div class="flow-group">
+        <h3 class="flow-label path">If they choose Marketing</h3>
+        <ul class="flow-grid">
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth02-marketing-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-marketing-1.webp" width="806" height="537" loading="lazy" alt="Sign-up screen asking In your role as owner, what do you mostly work on?, with Marketing selected from six options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">They pick Marketing</h4>
+          <p class="flow-desc">Everything after this is framed around attracting customers.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth02-marketing-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-marketing-2.webp" width="919" height="613" loading="lazy" alt="Sign-up screen asking What’s your top marketing goal right now?, with Attract and convert customers selected from three options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Goals are about marketing</h4>
+          <p class="flow-desc">The options use the framework’s marketing use cases.</p>
+          </div>
+        </li>
+        <li class="flow-card wide">
+          <a class="flow-shot" href="images/Growth02-marketing-3.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-marketing-3.webp" width="1205" height="574" loading="lazy" alt="Screen reading Try the Attract and convert customers template, beside a preview of a marketing contact list." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">A marketing template to start</h4>
+          <p class="flow-desc">They begin with a contact list already set up.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+      <p class="flow-foot">Illustrative mock-ups. Marketing screens and template screens are adapted for this case study.</p>
+      <p class="flow-full"><a href="images/Growth02.webp" target="_blank" rel="noopener noreferrer">View the full image<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </figure>
+  </section>
+
+  <section class="section" id="fewer-steps" aria-labelledby="h-steps">
+    <h2 class="section-title" id="h-steps">Fewer steps to create an account</h2>
+    <div class="prose">
+      <p>After the "aha" moment, people had enough momentum to get through the less motivating steps. We couldn't remove them, but we made them smoother where drop-off was worst.</p>
+      <ul>
+        <li><strong>Before:</strong> people entered an email address, verified it, and answered a separate question about where their data should be hosted.</li>
+        <li><strong>After:</strong> the step keeps the conversational style and plays back the previous answer.</li>
+      </ul>
+      <p>Signing up with Google or Microsoft is more prominent, because those options skip three signup steps. An earlier experiment showed 64% of people who signed up with Google completed sign-up, compared with 51.6% for email, mostly because they skipped email verification.</p>
+      <p>I also managed to remove the data hosting location question as a separate step and incorporated it into the signup page. I worked with a data analyst and found less than 15% of people chose a different location from the one we recommended, so we made an informed default people can change, instead of a whole extra step. That was a business trade-off: moving an account's hosting location later costs HubSpot money, but every extra step in sign-up loses signups and income.</p>
+    </div>
+    <figure class="visual">
+      <a href="images/growth13-account-before-after.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth13-account-before-after.webp" width="1600" height="685" loading="lazy" alt="Before and after. Before: separate screens to create your account with email and to choose where your data is hosted. After: one screen, 'Thanks! Your template is ready to use. How would you like to sign in to HubSpot?', with Google and Microsoft options first and the data location shown with an option to change it." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+  </section>
+
+  <section class="section" id="ideas-i-considered" aria-labelledby="h-ideas">
+    <h2 class="section-title" id="h-ideas">Ideas I considered</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>A single signup page containing multiple fields.</strong> It tested badly, and it would have stopped us adapting the content as people answered.</li>
+        <li><strong>Chat-style sign-up.</strong> Questions appearing as if in discussion with an assistant. In practice, it felt forced and distracting. People expected a sign-up flow.</li>
+        <li><strong>Removing any questions that didn’t directly connect to user goals.</strong> The data hosting location and GDPR questions were mandatory, even though they caused drop-offs and lowered user satisfaction. Instead, I focused on trying to build motivation earlier in the flow, and making some questions opt-out, where reasonable.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="flow-start-to-finish" aria-labelledby="h-flow">
+    <h2 class="section-title" id="h-flow">The flow, start to finish</h2>
+    <div class="prose">
+      <p>Put together, every step now explains why we ask, shows proof or plays back an earlier answer, and ends on a template that matches the person's goal.</p>
+    </div>
+    <figure class="flow" aria-label="The new sign-up flow">
       <div class="flow-group">
         <span class="flow-label after">After</span>
         <h3 class="flow-heading">Helping people understand how we’re getting them closer to their goal</h3>
@@ -289,100 +518,12 @@
       </div>
       <p class="flow-full"><a href="images/Growth01.webp" target="_blank" rel="noopener noreferrer">View the full before and after image<span class="sr-only"> (opens in a new tab)</span></a></p>
     </figure>
+  </section>
 
-    <h3 class="sub-title" id="feel-understood">Feel understood: playing back what people tell us</h3>
+  <section class="section" id="results" aria-labelledby="h-results">
+    <h2 class="section-title" id="h-results">Results</h2>
     <div class="prose">
-      <p>Each question builds on the last answer. The industry someone picks appears above the company size question, and the role question starts "In your role as owner...". Where a question needs explaining, the subhead says why: "We'll use this to show you useful templates to help you get started faster."</p>
-    </div>
-    <figure class="flow" aria-label="How one answer shapes the next">
-      <div class="flow-group">
-        <h4 class="flow-label path">If they choose Sales</h4>
-                <ul class="flow-grid">
-        <li class="flow-card">
-          <a class="flow-shot" href="images/Growth02-sales-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-sales-1.webp" width="806" height="537" loading="lazy" alt="Sign-up screen asking In your role as owner, what do you mostly work on?, with Sales selected from six options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-          <div class="flow-text">
-          <h5 class="flow-card-title">They pick Sales</h5>
-          <p class="flow-desc">Everything after this is framed around selling.</p>
-          </div>
-        </li>
-        <li class="flow-card">
-          <a class="flow-shot" href="images/Growth02-sales-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-sales-2.webp" width="910" height="607" loading="lazy" alt="Sign-up screen asking What’s your top sales goal right now?, with Close more deals selected from three options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-          <div class="flow-text">
-          <h5 class="flow-card-title">Goals are about selling</h5>
-          <p class="flow-desc">The options use plain-language names from the use cases framework, such as “Close more deals”.</p>
-          </div>
-        </li>
-        <li class="flow-card wide">
-          <a class="flow-shot" href="images/Growth02-sales-3.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-sales-3.webp" width="1232" height="587" loading="lazy" alt="Screen reading Try the Track and close more deals template, beside a preview of a deals table." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-          <div class="flow-text">
-          <h5 class="flow-card-title">A sales template to start</h5>
-          <p class="flow-desc">They begin with deal stages already set up, not a blank account.</p>
-          </div>
-        </li>
-        </ul>
-      </div>
-      <div class="flow-group">
-        <h4 class="flow-label path">If they choose Marketing</h4>
-        <ul class="flow-grid">
-        <li class="flow-card">
-          <a class="flow-shot" href="images/Growth02-marketing-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-marketing-1.webp" width="806" height="537" loading="lazy" alt="Sign-up screen asking In your role as owner, what do you mostly work on?, with Marketing selected from six options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-          <div class="flow-text">
-          <h5 class="flow-card-title">They pick Marketing</h5>
-          <p class="flow-desc">Everything after this is framed around attracting customers.</p>
-          </div>
-        </li>
-        <li class="flow-card">
-          <a class="flow-shot" href="images/Growth02-marketing-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-marketing-2.webp" width="919" height="613" loading="lazy" alt="Sign-up screen asking What’s your top marketing goal right now?, with Attract and convert customers selected from three options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-          <div class="flow-text">
-          <h5 class="flow-card-title">Goals are about marketing</h5>
-          <p class="flow-desc">The options use the framework’s marketing use cases.</p>
-          </div>
-        </li>
-        <li class="flow-card wide">
-          <a class="flow-shot" href="images/Growth02-marketing-3.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-marketing-3.webp" width="1205" height="574" loading="lazy" alt="Screen reading Try the Attract and convert customers template, beside a preview of a marketing contact list." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-          <div class="flow-text">
-          <h5 class="flow-card-title">A marketing template to start</h5>
-          <p class="flow-desc">They begin with a contact list already set up.</p>
-          </div>
-        </li>
-        </ul>
-      </div>
-      <p class="flow-foot">Illustrative mock-ups. Marketing screens and template screens are adapted for this case study.</p>
-      <p class="flow-full"><a href="images/Growth02.webp" target="_blank" rel="noopener noreferrer">View the full image<span class="sr-only"> (opens in a new tab)</span></a></p>
-    </figure>
-
-    <h3 class="sub-title" id="reassure">Reassure: social proof where it helps</h3>
-    <div class="prose">
-      <p>I wrote a content pattern for every question. The heading is always a question, and the subhead gives clarifying information. When there is nothing to clarify, the subhead shows social proof, or plays back what people have already told us. So a marketing and advertising company sees a result from another company like theirs.</p>
-    </div>
-    <figure class="flow" aria-label="Social proof and callbacks to past answers">
-      <ul class="flow-grid">
-        <li class="flow-card">
-          <a class="flow-shot" href="images/Growth03-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth03-1.webp" width="1081" height="721" loading="lazy" alt="Sign-up screen asking How many people work for your company?, with a line above it saying a marketing and advertising company increased its marketing-qualified leads 200% using HubSpot, and company size options from Just me to 10,001 or more." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-          <div class="flow-text">
-          <h4 class="flow-card-title">Result from a similar company</h4>
-          <p class="flow-quote">“Marketing and advertising company ... increased their marketing-qualified leads 200% using HubSpot.”</p>
-          <p class="flow-desc">Shown after they pick an industry, just as the effort starts to build.</p>
-          </div>
-        </li>
-        <li class="flow-card">
-          <a class="flow-shot" href="images/Growth03-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth03-2.webp" width="944" height="629" loading="lazy" alt="Sign-up screen asking Great. Which best describes your role at this marketing and advertising company?, with options Owner, Executive team, Manager, Employee, Student / Intern and Freelancer." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-          <div class="flow-text">
-          <h4 class="flow-card-title">Play back what they told us</h4>
-          <p class="flow-quote">“Great. Which best describes your role at this marketing and advertising company?”</p>
-          <p class="flow-desc">The role question repeats their industry, so it’s clear we listened.</p>
-          </div>
-        </li>
-      </ul>
-      <p class="flow-foot">Illustrative mock-ups.</p>
-      <p class="flow-full"><a href="images/Growth03.webp" target="_blank" rel="noopener noreferrer">View the full image<span class="sr-only"> (opens in a new tab)</span></a></p>
-    </figure>
-
-    <h3 class="sub-title" id="show-value">Show value: your goal decides where you start</h3>
-    <div class="prose">
-      <p>User testing early prototypes of the sign-up flow showed us that the "aha moment" (where people really clicked with this approach) came when they got to choose a goal that resonated.</p>
-      <p>I prioritised getting to that moment as quickly as possible, “earning the right” to ask the less intuitive but technically necessary questions later on. After sign-up, I also routed users to new account templates that matched their selections, so that it was clear HubSpot had “listened” during sign-up and set the account up accordingly.</p>
-      <p>Early experiments showed a statistically significant 25% increase in activation. Monetisation rose 52% in the same experiments.</p>
+      <p>In the end-to-end experiment, sign-up completions fell by about 9%. But activation (people who went on to use the product) rose by a statistically significant 25%, and monetisation rose 52%. Fewer people signed up, but the people who did were better quality, and more of them went on to pay.</p>
       <figure class="tq tq--aside">
         <blockquote><p>“You drove principles and vision for the redesign, which is shaking up a stale approach to sign-up with innovative experiments to boost data insights and personalization for users. You played an important role in leading research projects to inform the work, and fostered collab with Growth Adoption colleagues to make sure the UX is seamless and that we don’t ship the org chart.”</p></blockquote>
         <figcaption>
@@ -397,7 +538,7 @@
     <h2 class="section-title" id="h-uc">Use cases content framework: one language from sign-up to onboarding</h2>
     <div class="prose">
       <p>While we redesigned sign-up, HubSpot's website and Growth teams were starting to sell use cases: the specific jobs HubSpot does for a business. I built a content framework so that we described them the same way everywhere. It covers 10 prioritised use cases, each with plain-language names for small business owners, value snippets, the design rationale and guidance on when to adapt them. It also sets out how to update the wording as we learn what people need.</p>
-      <p>The goals in sign-up use its wording, and I used it to tailor messaging through onboarding.</p>
+      <p>The goals in sign-up use its wording, and I used it to tailor messaging through onboarding. I shared it across marketing, onboarding and product growth teams, so sign-up, the website and onboarding felt like one experience.</p>
       <figure class="tq tq--aside">
         <blockquote><p>“This consistent framework of prioritized use cases in customer-facing language is SO important and foundational to all of the relaunch workstreams.”</p></blockquote>
         <figcaption>
@@ -647,9 +788,11 @@
     <h2 class="section-title" id="h-learned">What I learned</h2>
     <div class="prose">
       <ul>
-        <li><strong>People want human-feeling, goal-centred sign-up.</strong> Playing back what people told us, and explaining why we were asking, was how we built momentum.</li>
-        <li><strong>Give teams clear language to use and reuse across journeys.</strong> The use cases framework meant sign-up, the website, and onboarding described the same jobs in the same words.</li>
+        <li><strong>Find the most impactful part of the journey.</strong> Combining the goal and the template created a moment that unlocked the rest of the flow. It came from usability testing a mid-redesign version, which showed the value of testing before everything is perfect.</li>
+        <li><strong>People want a human-feeling, goal-centred sign-up.</strong> Playing back what people told us, and explaining why we were asking, was how we built momentum.</li>
+        <li><strong>Give teams clear language to use and reuse across journeys.</strong> The use cases framework meant sign-up, the website and onboarding described the same jobs in the same words.</li>
       </ul>
+      <p><strong>What I'd do differently.</strong> We went through 17 versions, which was too many. I took updates to critique too often and let the design change course before putting it in front of users. Next time I'd take bolder, more opinionated swings between rounds of critique.</p>
     </div>
   </section>
 
@@ -658,7 +801,7 @@
     <div class="prose">
       <ul>
         <li><a href="growth-onboarding-and-self-serve-help.html"><strong>Getting new users to value: guided tours, empty states and in-product help</strong></a>: guided tours, the help tool, microapp journeys and growth experiments.</li>
-        <li><a href="design-systems.html"><strong>Writing design system guidance for designers, engineers and AI agents</strong></a>: component guidelines written to be read by engineers and AI agents.</li>
+        <li><a href="ai-agents-concepts-names-and-structure.html"><strong>Designing HubSpot's first AI agent builder in words people trust</strong></a>: concepts, names and structure for HubSpot's first AI agent builder.</li>
         <li><a href="trim.html"><strong>Taking Trim, a content analytics product, from concept to market</strong></a>: an earlier product I took from concept to market, including its sign-up and onboarding.</li>
       </ul>
     </div>
