@@ -186,7 +186,23 @@
     .navab-list { list-style: none; display: grid; gap: 6px; font-size: 16px; line-height: 1.4; }
     .navab-sub::before { content: "\203A\00a0"; content: "\203A\00a0" / ""; }
     .navab-list mark { background: var(--col-accent-light); color: var(--col-primary); font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+    .tabs { margin: 28px 0; }
+    .tabs-list { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tabs.is-js .tabs-list { display: flex; }
+    .tabs-tab { font: inherit; font-size: 15px; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 1.5px solid rgba(28,43,58,0.35); background: #fff; color: var(--col-primary); cursor: pointer; }
+    .tabs-tab:hover { background: rgba(28,43,58,0.06); }
+    .tabs-tab[aria-selected="true"] { background: var(--col-primary); border-color: var(--col-primary); color: #fff; }
+    .tabs-panel { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; background: #fff; border: 1.5px solid rgba(28,43,58,0.12); border-radius: 12px; padding: 20px; }
+    .tabs-panel + .tabs-panel { margin-top: 16px; }
+    .tabs-panel[hidden] { display: none; }
+    .tabs-shot a { display: block; }
+    .tabs-shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1.5px solid rgba(28,43,58,0.25); }
+    .tabs-text .sub-title { margin-top: 0; }
+    .tabs-text p { font-size: 15px; line-height: 1.65; }
 
+    @media (max-width: 820px) {
+      .tabs-panel { grid-template-columns: 1fr; padding: 16px; }
+    }
     @media (max-width: 720px) {
       .names-grid { grid-template-columns: 1fr; }
       .names-link svg { transform: rotate(90deg); }
@@ -245,7 +261,7 @@
   <div class="hero-inner">
     <p class="hero-breadcrumb"><a href="index.html">Selected work</a> · AI agents</p>
     <h1 class="hero-title">Designing HubSpot's first AI agent builder in words people trust</h1>
-    <p class="hero-subtitle">I led content design for HubSpot's first AI agent builder, the flagship launch at the company's 2025 customer conference. Agents were new to most customers, and nothing had an agreed name. I defined the core concepts, wrote the words people see when they build and run an agent, and used a tree test to change the product navigation before launch. My naming guidance is now used for every agent at HubSpot.</p>
+    <p class="hero-subtitle">I led content design for HubSpot's first AI agent builder. I defined the core concepts, wrote the words people see when they build and run an agent, and created guidance and tools to help the rest of HubSpot create more consistent AI experiences.</p>
     <dl class="hero-meta-row">
       <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Content design lead, agent builder and runtime</dd></div>
       <div class="meta-item"><dt class="meta-label">Worked with</dt><dd class="meta-value">A principal product designer, a product manager, engineers and a principal user researcher</dd></div>
@@ -708,33 +724,72 @@ render();
       <p>Told in retrospect, this looks like a neat, tidy process. It wasn't! While I was doing the groundwork, the product designer I worked with had already started on the interface and its content.</p>
     </div>
 
-    <h3 class="sub-title" id="where-it-started">Where it started</h3>
-    <div class="prose">
-      <p>When I joined the builder design, the language was very technically led. The left-hand column talked about inputs, skills and triggers. The right-hand side showed the agent's workflow, based on HubSpot's existing workflows feature, which wouldn't feel familiar to anyone who hadn't used that part of the product.</p>
+    <div class="tabs" data-tabs>
+      <div class="tabs-list" role="tablist" aria-label="Three versions of the agent builder">
+        <button type="button" class="tabs-tab" role="tab" id="tab-started" aria-controls="panel-started" aria-selected="true">Where it started</button>
+        <button type="button" class="tabs-tab" role="tab" id="tab-middle" aria-controls="panel-middle" aria-selected="false" tabindex="-1">The messy middle</button>
+        <button type="button" class="tabs-tab" role="tab" id="tab-launched" aria-controls="panel-launched" aria-selected="false" tabindex="-1">What launched</button>
+      </div>
+      <div class="tabs-panel" role="tabpanel" id="panel-started" aria-labelledby="tab-started" tabindex="0">
+        <div class="tabs-shot">
+          <a href="images/ai08-builder-where-it-started.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai08-builder-where-it-started.webp" width="1600" height="662" loading="lazy" alt="First draft of the agent builder. The left column lists technical fields such as skill input method, user input and input type. The right side shows the agent as a workflow of skill steps." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+        </div>
+        <div class="prose tabs-text">
+          <h3 class="sub-title">Where it started</h3>
+          <p>When I joined the builder design, the language was very technically led. The left-hand column talked about inputs, skills and triggers. The right-hand side showed the agent's workflow, based on HubSpot's existing workflows feature, which wouldn't feel familiar to anyone who hadn't used that part of the product.</p>
+        </div>
+      </div>
+      <div class="tabs-panel" role="tabpanel" id="panel-middle" aria-labelledby="tab-middle" tabindex="0">
+        <div class="tabs-shot">
+          <a href="images/ai09-builder-messy-middle.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai09-builder-messy-middle.webp" width="1600" height="1067" loading="lazy" alt="A middle version of the agent builder with Instructions, Skills and Knowledge sections, each with short help text, and a test panel on the right that says the agent won't take any actions outside the test environment." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+        </div>
+        <div class="prose tabs-text">
+          <h3 class="sub-title">The messy middle</h3>
+          <p>My first changes simplified and structured the agent's inputs. Research told us people risked feeling overwhelmed and needed structure to get the inputs right, so I avoided technical words like "input" and "prompt", added help text for context, and used the newly aligned concepts of skills and knowledge.</p>
+          <p>I also suggested using the right-hand space to let people test their agent, with reassurance that it won't take any actions outside the test environment. That spoke directly to the fear of an agent doing something irreversible.</p>
+          <p>It still wasn't quite right. The headings were clean, but they were still technical, and still framed around what HubSpot needs for an agent to run, not the job the user is trying to do.</p>
+        </div>
+      </div>
+      <div class="tabs-panel" role="tabpanel" id="panel-launched" aria-labelledby="tab-launched" tabindex="0">
+        <div class="tabs-shot">
+          <a href="images/ai10-builder-what-launched.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai10-builder-what-launched.webp" width="1600" height="1034" loading="lazy" alt="The launched agent builder. Grouped sections are headed in plain language, such as Guide how your agent behaves and Automate when your agent runs, with Save and Publish in the header and a test panel on the right." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+        </div>
+        <div class="prose tabs-text">
+          <h3 class="sub-title">What launched</h3>
+          <p>In the final version I wrote conversational headings that describe the job: what your agent needs, how your agent behaves and when your agent runs. The button on each section still uses the technical term. I saw that as a kind of “progressive disclosure”: technical users can find what they're looking for, and new users start to make the connection without it feeling overwhelming.</p>
+          <p>Because the headings were longer, I moved the help text into popovers. That was a trade-off, because some people won't find that content, but it kept the screen simpler. I worked with the product designer to group related decisions visually, using boxes. The header actions changed from "Actions" and "Update" to "Save" and "Publish", to match builder screens elsewhere in HubSpot. And I made sure the same language carried through from the builder to the place where people watch an agent run.</p>
+        </div>
+      </div>
     </div>
-    <figure class="visual">
-      <a href="images/ai08-builder-where-it-started.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai08-builder-where-it-started.webp" width="1600" height="662" loading="lazy" alt="First draft of the agent builder. The left column lists technical fields such as skill input method, user input and input type. The right side shows the agent as a workflow of skill steps." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-    </figure>
-
-    <h3 class="sub-title" id="messy-middle">The messy middle</h3>
-    <div class="prose">
-      <p>My first changes simplified and structured the agent's inputs. Research told us people risked feeling overwhelmed and needed structure to get the inputs right, so I avoided technical words like "input" and "prompt", added help text for context, and used the newly aligned concepts of skills and knowledge.</p>
-      <p>I also suggested using the right-hand space to let people test their agent, with reassurance that it won't take any actions outside the test environment. That spoke directly to the fear of an agent doing something irreversible.</p>
-      <p>It still wasn't quite right. The headings were clean, but they were still technical, and still framed around what HubSpot needs for an agent to run, not the job the user is trying to do.</p>
-    </div>
-    <figure class="visual">
-      <a href="images/ai09-builder-messy-middle.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai09-builder-messy-middle.webp" width="1600" height="1067" loading="lazy" alt="A middle version of the agent builder with Instructions, Skills and Knowledge sections, each with short help text, and a test panel on the right that says the agent won't take any actions outside the test environment." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-    </figure>
-
-    <h3 class="sub-title" id="what-launched">What launched</h3>
-    <div class="prose">
-      <p>In the final version I wrote conversational headings that describe the job: what your agent needs, how your agent behaves and when your agent runs. The button on each section still uses the technical term. I saw that as a kind of “progressive disclosure”: technical users can find what they're looking for, and new users start to make the connection without it feeling overwhelming.</p>
-      <p>Because the headings were longer, I moved the help text into popovers. That was a trade-off, because some people won't find that content, but it kept the screen simpler. I worked with the product designer to group related decisions visually, using boxes. The header actions changed from "Actions" and "Update" to "Save" and "Publish", to match builder screens elsewhere in HubSpot. And I made sure the same language carried through from the builder to the place where people watch an agent run.</p>
-    </div>
-    <figure class="visual">
-      <a href="images/ai10-builder-what-launched.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai10-builder-what-launched.webp" width="1600" height="1034" loading="lazy" alt="The launched agent builder. Grouped sections are headed in plain language, such as Guide how your agent behaves and Automate when your agent runs, with Save and Publish in the header and a test panel on the right." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
-    </figure>
-
+    <script>
+    (function () {
+      var root = document.querySelector('[data-tabs]');
+      if (!root) return;
+      var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+      var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+      function select(i, focus) {
+        tabs.forEach(function (t, j) {
+          var on = i === j;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panels[j].hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+      }
+      root.classList.add('is-js');
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(i); });
+        t.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+          e.preventDefault();
+          var n = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          select(n, true);
+        });
+      });
+      select(0);
+    })();
+    </script>
     <h3 class="sub-title" id="words-i-chose">The words I chose, and why</h3>
     <div class="prose">
       <p>I started from existing conventions and competitor products, then kept only the words that made sense to someone new to AI. Three rules decided it: focus on what the person needs, not the agent; explain technical ideas in plain words; and reuse words people already know from HubSpot.</p>
