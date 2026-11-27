@@ -133,7 +133,34 @@
     .order-iterations strong { display: block; font-size: 14px; line-height: 1.35; color: var(--col-primary); }
     .order-iterations span { display: block; font-size: 14px; line-height: 1.45; color: rgba(20,20,20,0.85); }
 
+    figure.visual > .flow-heading { margin-bottom: 12px; }
+    .annot { padding: 0 104px; }
+    .annot-stage { position: relative; }
+    .annot-stage > a { display: block; }
+    .annot .c1 { --c: #8A5A2B; --cs: rgba(176,120,70,0.12); }
+    .annot .c2 { --c: #1C2B3A; --cs: rgba(28,43,58,0.07); }
+    .annot .c3 { --c: #0A5560; --cs: rgba(10,85,96,0.09); }
+    .annot-box { position: absolute; border: 2px solid var(--c); border-radius: 6px; background: var(--cs); pointer-events: none; }
+    .annot-line { position: absolute; height: 2px; margin-top: -1px; background: var(--c); pointer-events: none; }
+    .annot-chip { position: absolute; top: var(--y); transform: translateY(-50%); background: var(--c); color: #fff; font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 12px; border-radius: 8px; white-space: nowrap; pointer-events: none; }
+    .annot-chip.l { right: calc(100% + 10px); }
+    .annot-chip.r { left: calc(100% + 10px); }
+    .annot-key { display: none; list-style: none; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--col-primary); }
+    .annot-key li { display: flex; align-items: center; gap: 8px; }
+    .annot-key i { display: block; width: 14px; height: 14px; border-radius: 4px; background: var(--cs); border: 2px solid var(--c); }
+    .acct-grid { display: grid; grid-template-columns: 879fr 1441fr; gap: 16px; }
+    .acct-col { display: flex; flex-direction: column; }
+    .acct-stack { list-style: none; display: grid; gap: 16px; }
+    .acct-col--after .acct-stack { flex: 1; align-content: center; }
+    .acct .flow-shot { border-bottom: 0; }
+    @media (max-width: 820px) {
+      .annot { padding: 0; }
+      .annot-line, .annot-chip { display: none; }
+      .annot-key { display: flex; }
+    }
+
     @media (max-width: 720px) {
+      .acct-grid { grid-template-columns: 1fr; }
       .order { grid-template-columns: 1fr; padding: 18px; }
       .flow-grid { grid-template-columns: 1fr; }
       nav, .hero { padding-left: 20px; padding-right: 20px; }
@@ -337,8 +364,24 @@
       </ul>
       <p>Not every step needed all three, but the layout stayed the same. We started with industry because it's a low-effort question (no typing, broad categories) and it let us introduce social proof on the next steps.</p>
     </div>
-    <figure class="visual">
-      <a href="images/growth06-question-pattern.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth06-question-pattern.webp" width="1600" height="613" loading="lazy" alt="An annotated sign-up step. Labels point to the context line, 'Hello! Tell us about you', the question, 'First, which industry is your company in?', and the reason beneath it." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    <figure class="visual annot">
+      <div class="annot-stage">
+        <a href="images/growth06-question-pattern.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth06-question-pattern.webp" width="1230" height="713" loading="lazy" alt="An annotated sign-up step. Labels point to the context line, 'Hello! Tell us about you', the question, 'First, which industry is your company in?', and the reason beneath it." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+        <span class="annot-box c1" style="left:30.49%;top:7.29%;width:38.86%;height:8.27%" aria-hidden="true"></span>
+        <span class="annot-line c1" style="left:-10px;top:11.43%;width:calc(30.49% + 10px)" aria-hidden="true"></span>
+        <span class="annot-chip c1 l" style="--y:11.43%" aria-hidden="true">Context</span>
+        <span class="annot-box c2" style="left:4.23%;top:16.55%;width:91.55%;height:10.38%" aria-hidden="true"></span>
+        <span class="annot-line c2" style="left:95.78%;top:21.74%;width:calc(4.22% + 10px)" aria-hidden="true"></span>
+        <span class="annot-chip c2 r" style="--y:21.74%" aria-hidden="true">Question</span>
+        <span class="annot-box c3" style="left:14.63%;top:30.15%;width:70.33%;height:5.89%" aria-hidden="true"></span>
+        <span class="annot-line c3" style="left:-10px;top:33.1%;width:calc(14.63% + 10px)" aria-hidden="true"></span>
+        <span class="annot-chip c3 l" style="--y:33.1%" aria-hidden="true">Reason</span>
+      </div>
+      <ol class="annot-key" aria-hidden="true">
+        <li class="c1"><i></i>Context</li>
+        <li class="c2"><i></i>Question</li>
+        <li class="c3"><i></i>Reason</li>
+      </ol>
     </figure>
     <div class="prose">
       <p>I built a bank of social proof for each industry, so the context line changes with your answers. The aim was to show we were listening, as a sales rep would, and reassure people they were on the right track.</p>
@@ -362,7 +405,6 @@
           </div>
         </li>
       </ul>
-      <p class="flow-foot">Illustrative mock-ups.</p>
       <p class="flow-full"><a href="images/Growth03.webp" target="_blank" rel="noopener noreferrer">View the full image<span class="sr-only"> (opens in a new tab)</span></a></p>
     </figure>
   </section>
@@ -373,7 +415,9 @@
       <p>Before the redesign, the goal question came at the very end of sign-up, and its options were about HubSpot features rather than the business goals people told us about.</p>
     </div>
     <figure class="visual">
-      <a href="images/growth08-goal-before.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth08-goal-before.webp" width="1600" height="638" loading="lazy" alt="The old goal question, 'What would you like to do with HubSpot first?', with three feature-led options and a target illustration." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <span class="flow-label before">Before</span>
+      <h3 class="flow-heading">The old goal question</h3>
+      <a href="images/growth08-goal-before.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth08-goal-before.webp" width="1565" height="840" loading="lazy" alt="The old goal question, 'What would you like to do with HubSpot first?', with three feature-led options and a target illustration." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
     <div class="prose">
       <p>The new goal step builds on earlier answers. The question plays back your role, "In your role as owner, what do you mostly work on?". The subhead answers a worry from user testing, that choosing would limit your options, by saying you'll still have access to every part of HubSpot. Then you choose a goal that matches your work: sales goals like "Close more deals", or marketing goals like "Attract and convert customers". The wording comes from the use case content framework below, so it matches the marketing, search, social, or AI content that could have brought people to sign up and the onboarding that follows.</p>
@@ -432,7 +476,6 @@
         </li>
         </ul>
       </div>
-      <p class="flow-foot">Illustrative mock-ups. Marketing screens and template screens are adapted for this case study.</p>
       <p class="flow-full"><a href="images/Growth02.webp" target="_blank" rel="noopener noreferrer">View the full image<span class="sr-only"> (opens in a new tab)</span></a></p>
     </figure>
   </section>
@@ -448,8 +491,28 @@
       <p>Signing up with Google or Microsoft is more prominent, because those options skip three signup steps. An earlier experiment showed 64% of people who signed up with Google completed sign-up, compared with 51.6% for email, mostly because they skipped email verification.</p>
       <p>I also managed to remove the data hosting location question as a separate step and incorporated it into the signup page. I worked with a data analyst and found less than 15% of people chose a different location from the one we recommended, so we made an informed default people can change, instead of a whole extra step. That was a business trade-off: moving an account's hosting location later costs HubSpot money, but every extra step in sign-up loses signups and income.</p>
     </div>
-    <figure class="visual">
-      <a href="images/growth13-account-before-after.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth13-account-before-after.webp" width="1600" height="685" loading="lazy" alt="Before and after. Before: separate screens to create your account with email and to choose where your data is hosted. After: one screen, 'Thanks! Your template is ready to use. How would you like to sign in to HubSpot?', with Google and Microsoft options first and the data location shown with an option to change it." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    <figure class="flow acct" aria-label="Creating an account, before and after">
+      <div class="acct-grid">
+        <div class="acct-col">
+          <span class="flow-label before">Before</span>
+          <ul class="acct-stack">
+            <li class="flow-card">
+              <a class="flow-shot" href="images/growth13-account-before-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth13-account-before-1.webp" width="878" height="670" loading="lazy" alt="Sign-up screen headed Create your free account, with an email address field, a Verify email button and a privacy note." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+            </li>
+            <li class="flow-card">
+              <a class="flow-shot" href="images/growth13-account-before-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth13-account-before-2.webp" width="879" height="1071" loading="lazy" alt="Sign-up screen asking Where would you like your data to be hosted?, with EU selected, US as the other option and a Create Account button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+            </li>
+          </ul>
+        </div>
+        <div class="acct-col acct-col--after">
+          <span class="flow-label after">After</span>
+          <ul class="acct-stack">
+            <li class="flow-card">
+              <a class="flow-shot" href="images/growth13-account-after.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth13-account-after.webp" width="1441" height="1079" loading="lazy" alt="One screen reading Thanks! Your template is ready to use. How would you like to sign in to HubSpot? A line says We'll host your data in Europe, with a link to switch to the U.S. Sign up with Google and Sign up with Microsoft come first, then an email address field and a Continue button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </figure>
   </section>
 
