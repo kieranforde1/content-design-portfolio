@@ -172,7 +172,25 @@
     .ajm .meta span { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: .8125rem; }
     .ajm .eg li { }
 
+    .names-grid { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 10px; }
+    .names-card { background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 12px; padding: 18px 20px 22px; }
+    .names-where { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(20,20,20,0.7); margin-bottom: 6px; }
+    .names-term { font-family: var(--font-serif); font-size: 26px; line-height: 1.2; color: var(--col-primary); margin-bottom: 16px; }
+    .names-field { display: block; height: 34px; border: 1.5px solid rgba(28,43,58,0.2); border-radius: 6px; margin-bottom: 14px; }
+    .names-bar { display: block; height: 10px; width: 66%; border-radius: 5px; background: rgba(28,43,58,0.1); margin-bottom: 8px; }
+    .names-bar--long { width: 88%; margin-bottom: 0; }
+    .names-link { display: flex; justify-content: center; color: #8A5A2B; }
+    .navab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .navab-card { background: var(--col-primary); color: #fff; border-radius: 12px; padding: 22px 24px 26px; }
+    .navab-title { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 14px; }
+    .navab-list { list-style: none; display: grid; gap: 6px; font-size: 16px; line-height: 1.4; }
+    .navab-sub::before { content: "\203A\00a0"; content: "\203A\00a0" / ""; }
+    .navab-list mark { background: var(--col-accent-light); color: var(--col-primary); font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+
     @media (max-width: 720px) {
+      .names-grid { grid-template-columns: 1fr; }
+      .names-link svg { transform: rotate(90deg); }
+      .navab-grid { grid-template-columns: 1fr; }
       .cm-grid { display: flex; flex-direction: column; gap: 12px; }
       .cm-arrow { display: none; }
       .cm-rel { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: block; margin-bottom: 4px; }
@@ -260,8 +278,32 @@
     <div class="prose">
       <p>A lot of teams were adding AI to their features at the same time, and they were all naming things differently. In the agent builder team we talked about "knowledge". The Breeze Assistant team used "context" for the same thing, and the workflows team called it "memory". Even internally, we weren't sure whether these meant the same thing technically. If people can't tell what's the same and what's different, they lose the confidence we needed to build.</p>
     </div>
-    <figure class="visual">
-      <a href="images/ai06-different-names.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai06-different-names.webp" width="1600" height="566" loading="lazy" alt="Three panels from different parts of HubSpot: agent setup says Knowledge, HubSpot Assistant says Context and Workflows says Memory, with arrows showing they describe the same thing." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    <figure class="visual names" role="group" aria-label="Three parts of HubSpot that name the same thing differently">
+      <div class="names-grid">
+        <div class="names-card">
+          <p class="names-where">Agent setup</p>
+          <p class="names-term">Knowledge</p>
+          <span class="names-field" aria-hidden="true"></span>
+          <span class="names-bar" aria-hidden="true"></span>
+          <span class="names-bar names-bar--long" aria-hidden="true"></span>
+        </div>
+        <div class="names-link"><svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true" focusable="false"><path d="M3 12H45M11 4L3 12L11 20M37 4L45 12L37 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">means the same as</span></div>
+        <div class="names-card">
+          <p class="names-where">HubSpot Assistant</p>
+          <p class="names-term">Context</p>
+          <span class="names-field" aria-hidden="true"></span>
+          <span class="names-bar" aria-hidden="true"></span>
+          <span class="names-bar names-bar--long" aria-hidden="true"></span>
+        </div>
+        <div class="names-link"><svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true" focusable="false"><path d="M3 12H45M11 4L3 12L11 20M37 4L45 12L37 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">means the same as</span></div>
+        <div class="names-card">
+          <p class="names-where">Workflows</p>
+          <p class="names-term">Memory</p>
+          <span class="names-field" aria-hidden="true"></span>
+          <span class="names-bar" aria-hidden="true"></span>
+          <span class="names-bar names-bar--long" aria-hidden="true"></span>
+        </div>
+      </div>
     </figure>
   </section>
 
@@ -671,7 +713,7 @@ render();
       <p>When I joined the builder design, the language was very technically led. The left-hand column talked about inputs, skills and triggers. The right-hand side showed the agent's workflow, based on HubSpot's existing workflows feature, which wouldn't feel familiar to anyone who hadn't used that part of the product.</p>
     </div>
     <figure class="visual">
-      <a href="images/ai08-builder-where-it-started.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai08-builder-where-it-started.webp" width="1600" height="647" loading="lazy" alt="First draft of the agent builder. The left column lists technical fields such as skill input method, user input and input type. The right side shows the agent as a workflow of skill steps." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <a href="images/ai08-builder-where-it-started.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai08-builder-where-it-started.webp" width="1600" height="662" loading="lazy" alt="First draft of the agent builder. The left column lists technical fields such as skill input method, user input and input type. The right side shows the agent as a workflow of skill steps." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
 
     <h3 class="sub-title" id="messy-middle">The messy middle</h3>
@@ -681,7 +723,7 @@ render();
       <p>It still wasn't quite right. The headings were clean, but they were still technical, and still framed around what HubSpot needs for an agent to run, not the job the user is trying to do.</p>
     </div>
     <figure class="visual">
-      <a href="images/ai09-builder-messy-middle.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai09-builder-messy-middle.webp" width="1600" height="647" loading="lazy" alt="A middle version of the agent builder with Instructions, Skills and Knowledge sections, each with short help text, and a test panel on the right that says the agent won't take any actions outside the test environment." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <a href="images/ai09-builder-messy-middle.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai09-builder-messy-middle.webp" width="1600" height="1067" loading="lazy" alt="A middle version of the agent builder with Instructions, Skills and Knowledge sections, each with short help text, and a test panel on the right that says the agent won't take any actions outside the test environment." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
 
     <h3 class="sub-title" id="what-launched">What launched</h3>
@@ -690,7 +732,7 @@ render();
       <p>Because the headings were longer, I moved the help text into popovers. That was a trade-off, because some people won't find that content, but it kept the screen simpler. I worked with the product designer to group related decisions visually, using boxes. The header actions changed from "Actions" and "Update" to "Save" and "Publish", to match builder screens elsewhere in HubSpot. And I made sure the same language carried through from the builder to the place where people watch an agent run.</p>
     </div>
     <figure class="visual">
-      <a href="images/ai10-builder-what-launched.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai10-builder-what-launched.webp" width="1600" height="1054" loading="lazy" alt="The launched agent builder. Grouped sections are headed in plain language, such as Guide how your agent behaves and Automate when your agent runs, with Save and Publish in the header and a test panel on the right." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+      <a href="images/ai10-builder-what-launched.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai10-builder-what-launched.webp" width="1600" height="1034" loading="lazy" alt="The launched agent builder. Grouped sections are headed in plain language, such as Guide how your agent behaves and Automate when your agent runs, with Save and Publish in the header and a test panel on the right." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
     </figure>
 
     <h3 class="sub-title" id="words-i-chose">The words I chose, and why</h3>
@@ -715,8 +757,41 @@ render();
       <p>In the run-up to launch, I built a working HTML prototype to test with users. Around the same time, I learned that HubSpot marketing wanted to brand the agent builder for launch, changing the navigation labels I'd planned from "Breeze AI" to "Breeze", and from "Agent Builder" to "Breeze Studio".</p>
       <p>I was worried that people already unfamiliar with these concepts would struggle to connect the brand names with what they described. Rather than debate the two options, I designed a tree test to check findability directly with users.</p>
     </div>
-    <figure class="visual">
-      <a href="images/ai11-navigation-options.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai11-navigation-options.webp" width="1600" height="604" loading="lazy" alt="Two versions of the HubSpot navigation side by side. Navigation A, descriptive, ends with Breeze AI, Tools and Agent Builder. Navigation B, branded, ends with Breeze, Tools and Breeze Studio." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    <figure class="visual navab" role="group" aria-label="Two versions of the HubSpot main navigation">
+      <div class="navab-grid">
+        <div class="navab-card">
+          <p class="navab-title">Navigation A · Descriptive</p>
+          <ul class="navab-list">
+            <li>CRM</li>
+            <li>Marketing</li>
+            <li>Content</li>
+            <li>Sales</li>
+            <li>Commerce</li>
+            <li>Service</li>
+            <li>Data Management</li>
+            <li>Automation</li>
+            <li><mark>Breeze AI</mark></li>
+            <li class="navab-sub">Tools</li>
+            <li class="navab-sub"><mark>Agent Builder</mark></li>
+          </ul>
+        </div>
+        <div class="navab-card">
+          <p class="navab-title">Navigation B · Branded</p>
+          <ul class="navab-list">
+            <li>CRM</li>
+            <li>Marketing</li>
+            <li>Content</li>
+            <li>Sales</li>
+            <li>Commerce</li>
+            <li>Service</li>
+            <li>Data Management</li>
+            <li>Automation</li>
+            <li><mark>Breeze</mark></li>
+            <li class="navab-sub">Tools</li>
+            <li class="navab-sub"><mark>Breeze Studio</mark></li>
+          </ul>
+        </div>
+      </div>
     </figure>
     <div class="table-wrap">
       <table class="compare">
