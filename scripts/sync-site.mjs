@@ -72,7 +72,7 @@ const sorted = [...live].sort((a, b) => {
   const ia = order.indexOf(a.slug), ib = order.indexOf(b.slug);
   return (ia < 0 ? 1e6 : ia) - (ib < 0 ? 1e6 : ib);
 });
-const urls = [`${SITE}/`, ...sorted.map((r) => `${SITE}/${r.slug}.html`)];
+const urls = [`${SITE}/`, ...sorted.map((r) => `${SITE}/${r.slug}.html`), `${SITE}/about.html`]; // about.html is not a case study
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 
 // ---- write ----
