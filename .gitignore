@@ -1,0 +1,7 @@
+.DS_Store
+.vercel/
+_private/
+.agents/
+.claude/skills/
+.claude/settings.local.json
+skills-lock.json
