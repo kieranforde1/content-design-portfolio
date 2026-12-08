@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content design for HubSpot's first AI agent builder | Kieran Forde</title>
+  <meta name="description" content="How I defined plain-language concepts, names and structure for HubSpot's AI agent builder, then tested them with users." />
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kieran Forde" />
+  <meta property="og:title" content="Content design for HubSpot's first AI agent builder | Kieran Forde" />
+  <meta property="og:description" content="How I defined plain-language concepts, names and structure for HubSpot's AI agent builder, then tested them with users." />
+  <meta property="og:url" content="https://kieran-forde.vercel.app/ai-agents-concepts-names-and-structure.html" />
+  <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait of Kieran Forde: a smiling man with a short beard, wearing a navy t-shirt, against an orange background." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --col-accent: #B07846;
+      --col-accent-light: #D4A56A;
+      --col-primary: #1C2B3A;
+      --col-cream: #F7F4EF;
+      --col-neutral: #141414;
+      --col-muted: #8FA8B5;
+      --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif: 'Cutive', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); font-weight: 400; background: var(--col-cream); color: var(--col-neutral); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100; background: var(--col-primary);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 64px;
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
+    .nav-link { font-size: 15px; color: #fff; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+    .nav-link:hover { border-bottom-color: var(--col-accent-light); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+
+    /* HERO */
+    .hero { background: var(--col-primary); padding: 72px 40px 100px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px;
+      background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .hero-breadcrumb { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
+    .hero-breadcrumb a { color: var(--col-accent-light); text-decoration: none; }
+    .hero-breadcrumb a:hover { text-decoration: underline; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 400; color: #fff; line-height: 1.2; margin-bottom: 24px; }
+    .hero-subtitle { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.85); max-width: 700px; line-height: 1.6; margin-bottom: 36px; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+    .hero-meta-row .meta-item { max-width: 460px; }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
+    .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+    /* BODY */
+    .page-body { max-width: 860px; margin: 0 auto; padding: 56px 40px 120px; }
+    .section { margin-bottom: 64px; scroll-margin-top: 80px; }
+    .section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--col-primary); line-height: 1.3; margin-bottom: 20px; }
+    .sub-title { font-size: 18px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 32px 0 10px; scroll-margin-top: 80px; }
+    .prose { font-size: 16px; line-height: 1.75; color: rgba(20,20,20,0.85); }
+    .prose p { margin-bottom: 16px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 700; color: var(--col-neutral); }
+    .prose ul { margin: 0 0 16px 22px; }
+    .prose li { margin-bottom: 8px; }
+    .prose a { color: var(--col-primary); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .prose a:hover { color: var(--col-accent); }
+    .glance { background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 28px 12px; }
+    .glance p { margin-bottom: 16px; }
+    .demo-link { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--col-primary); background: rgba(176,120,70,0.12); border-radius: 8px; padding: 10px 16px; text-decoration: none; }
+    .demo-link:hover { background: rgba(176,120,70,0.24); }
+    figure.visual { margin: 28px 0; }
+    figure.visual img { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid rgba(28,43,58,0.45); box-shadow: 0 8px 28px rgba(28,43,58,0.16); background: #fff; }
+    figure.embed { margin: 28px 0; border-radius: 10px; border: 1.5px solid rgba(28,43,58,0.1); overflow: hidden; background: #fff; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    .compare { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+    .compare th, .compare td { text-align: left; padding: 12px 14px; border: 1.5px solid rgba(28,43,58,0.1); vertical-align: top; }
+    .compare th { background: rgba(28,43,58,0.06); font-weight: 700; }
+
+    footer { background: var(--col-neutral); padding: 32px 40px; }
+    .footer-note { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .footer-note a { color: rgba(255,255,255,0.85); }
+
+    /* Concept map */
+    .cm { margin: 28px 0; }
+    .cm-grid { display: grid; grid-template-columns: 1fr 78px 0.9fr 78px 1fr; grid-template-rows: auto repeat(3, auto); gap: 16px 8px; align-items: stretch; }
+    .cm-head { font-size: 15px; font-weight: 800; line-height: 1.3; margin: 0; align-self: end; }
+    .cm-head.l { color: #0A5560; }
+    .cm-head.r { color: #54368F; }
+    .cm-card { border: 2px solid; border-radius: 12px; padding: 14px 16px; }
+    .cm-card h4 { font-size: 17px; font-weight: 800; line-height: 1.25; margin: 0 0 4px; }
+    .cm-card p { font-size: 14px; line-height: 1.45; color: rgba(20,20,20,0.88); }
+    .cm-card.l { background: rgba(14,122,134,0.07); border-color: #0E7A86; }
+    .cm-card.l h4 { color: #0A5560; }
+    .cm-card.r { background: rgba(110,70,170,0.07); border-color: #6B46AE; }
+    .cm-card.r h4 { color: #54368F; }
+    .cm-agent { background: rgba(196,71,26,0.08); border: 2px solid #C4471A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .cm-agent h4 { font-size: 24px; font-weight: 800; color: #A53A12; margin: 0 0 6px; }
+    .cm-agent p { font-size: 14px; line-height: 1.45; color: rgba(20,20,20,0.88); }
+    .cm-arrow { font-size: 12px; line-height: 1.3; color: #4a5568; text-align: center; align-self: center; }
+    .cm-arrow b { display: block; font-size: 22px; font-weight: 400; color: #4a5568; }
+    .cm-rel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #4a5568; }
+    /* Naming guidance */
+    .nm-title { font-size: 18px; font-weight: 700; color: var(--col-primary); margin: 28px 0 12px; }
+    .nm-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+    .nm-table th { text-align: left; font-size: 13px; font-weight: 700; color: #4a5568; padding: 0 16px 2px; }
+    .nm-table td { background: rgba(28,43,58,0.05); padding: 14px 16px; vertical-align: middle; font-size: 16px; font-weight: 700; }
+    .nm-table td:first-child { border-radius: 12px 0 0 12px; color: #A53A12; }
+    .nm-table td:last-child { border-radius: 0 12px 12px 0; font-weight: 400; font-size: 14px; color: rgba(20,20,20,0.85); }
+    .nm-table td.new { color: #0A5560; }
+    .nm-weak { background: rgba(28,43,58,0.05); border: 1.5px solid rgba(28,43,58,0.12); border-radius: 12px; padding: 20px 22px; }
+    .nm-weak-label { font-size: 13px; font-weight: 700; color: #4a5568; }
+    .nm-weak-name { font-size: 26px; font-weight: 800; color: #A53A12; margin: 4px 0 14px; line-height: 1.2; }
+    .nm-fails { list-style: none; display: grid; gap: 10px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1.5px solid rgba(28,43,58,0.15); }
+    .nm-fails li, .nm-ok { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4; }
+    .nm-icon { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; }
+    .nm-icon.x { background: #C4471A; }
+    .nm-icon.ok { background: #0E7A86; }
+    .nm-ok strong { display: block; color: #0A5560; font-size: 17px; }
+    .nm-ok .sub { font-size: 14px; color: rgba(20,20,20,0.8); }
+    /* Content guideline principles */
+    .rules { list-style: none; display: grid; gap: 14px; margin: 28px 0; }
+    .rule { background: rgba(28,43,58,0.05); border: 1.5px solid rgba(28,43,58,0.12); border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: 0.8fr 1fr 1fr; gap: 16px; align-items: center; }
+    .rule-title { font-size: 18px; font-weight: 800; color: var(--col-primary); line-height: 1.3; }
+    .rule-tag { font-size: 14px; font-weight: 800; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+    .rule-col.not .rule-tag { color: #A53A12; }
+    .rule-col.say .rule-tag { color: #0A5560; }
+    .rule-col .nm-icon { width: 20px; height: 20px; font-size: 11px; }
+    .rule-box { background: #fff; border: 2px solid; border-radius: 8px; padding: 12px 14px; font-size: 15px; line-height: 1.4; min-height: 52px; display: flex; align-items: center; }
+    .rule-col.not .rule-box { border-color: #E0663A; }
+    .rule-col.say .rule-box { border-color: #0E7A86; }
+    /* Matrix embed (scoped) */
+    .ajm { --fg:#1f2933; --muted:#5b6770; --line:#d9dee3; --soft:#f4f6f8; --accent:#c2410c; --accent-soft:#fff3ec; --focus:#1d4ed8; font: 16px/1.5 "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI",sans-serif; color: var(--fg); padding: 24px 20px 28px; max-width: 920px; margin: 0 auto; }
+    .ajm *, .ajm *::before, .ajm *::after { box-sizing: border-box; }
+    .ajm .ajm-title { font-size: 1.5rem; line-height: 1.25; margin: 0 0 8px; font-weight: 800; }
+    .ajm .intro { color: var(--muted); margin: 0 0 20px; max-width: 68ch; font-size: 0.9375rem; }
+    .ajm .steps { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin: 0 0 16px; scroll-snap-type: x proximity; }
+    .ajm .steps button { flex: 0 0 auto; scroll-snap-align: start; text-align: left; border: 1px solid var(--line); background: var(--soft); color: var(--fg); padding: 8px 12px; border-radius: 8px; cursor: pointer; font: inherit; font-size: .875rem; min-width: 132px; max-width: 170px; }
+    .ajm .steps button .n { display: block; font-weight: 700; color: var(--muted); font-size: .75rem; }
+    .ajm .steps button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+    .ajm .steps button[aria-pressed="true"] .n { color: var(--accent); }
+    .ajm button:focus-visible, .ajm summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .ajm .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 8px; flex-wrap: wrap; }
+    .ajm .bar h4 { font-size: 1.125rem; margin: 0; font-weight: 700; }
+    .ajm .bar .ctl button { border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: .875rem; cursor: pointer; }
+    .ajm details { border-top: 1px solid var(--line); }
+    .ajm details:last-of-type { border-bottom: 1px solid var(--line); }
+    .ajm summary { cursor: pointer; padding: 12px 4px; font-weight: 600; list-style: none; display: flex; gap: 8px; align-items: baseline; }
+    .ajm summary::-webkit-details-marker { display: none; }
+    .ajm summary::before { content: "+"; display: inline-block; width: 1em; color: var(--accent); font-weight: 700; }
+    .ajm details[open] summary::before { content: "\2212"; }
+    .ajm summary small { font-weight: 400; color: var(--muted); }
+    .ajm .body { padding: 0 4px 16px 28px; }
+    .ajm .body ul { margin: 0; padding-left: 1.1em; }
+    .ajm .body li { margin: 0 0 4px; }
+    .ajm .body p { margin: 0 0 10px; }
+    .ajm .quote { border-left: 3px solid var(--accent); padding-left: 12px; margin: 0 0 10px; }
+    .ajm .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+    .ajm .meta span { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: .8125rem; }
+    .ajm .eg li { }
+
+    .names-grid { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 10px; }
+    .names-card { background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 12px; padding: 18px 20px 22px; }
+    .names-where { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(20,20,20,0.7); margin-bottom: 6px; }
+    .names-term { font-family: var(--font-serif); font-size: 26px; line-height: 1.2; color: var(--col-primary); margin-bottom: 16px; }
+    .names-field { display: block; height: 34px; border: 1.5px solid rgba(28,43,58,0.2); border-radius: 6px; margin-bottom: 14px; }
+    .names-bar { display: block; height: 10px; width: 66%; border-radius: 5px; background: rgba(28,43,58,0.1); margin-bottom: 8px; }
+    .names-bar--long { width: 88%; margin-bottom: 0; }
+    .names-link { display: flex; justify-content: center; color: #8A5A2B; }
+    .navab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .navab-card { background: var(--col-primary); color: #fff; border-radius: 12px; padding: 22px 24px 26px; }
+    .navab-title { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 14px; }
+    .navab-list { list-style: none; display: grid; gap: 6px; font-size: 16px; line-height: 1.4; }
+    .navab-sub::before { content: "\203A\00a0"; content: "\203A\00a0" / ""; }
+    .navab-list mark { background: var(--col-accent-light); color: var(--col-primary); font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+    .tabs { margin: 28px 0; }
+    .tabs-list { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tabs.is-js .tabs-list { display: flex; }
+    .tabs-tab { font: inherit; font-size: 15px; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 1.5px solid rgba(28,43,58,0.35); background: #fff; color: var(--col-primary); cursor: pointer; }
+    .tabs-tab:hover { background: rgba(28,43,58,0.06); }
+    .tabs-tab[aria-selected="true"] { background: var(--col-primary); border-color: var(--col-primary); color: #fff; }
+    .tabs-panel { display: grid; gap: 20px; background: #fff; border: 1.5px solid rgba(28,43,58,0.12); border-radius: 12px; padding: 20px; }
+    .tabs-panel + .tabs-panel { margin-top: 16px; }
+    .tabs-panel[hidden] { display: none; }
+    .tabs-shot a { display: block; }
+    .tabs-shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1.5px solid rgba(28,43,58,0.25); }
+    .tabs-text { max-width: 680px; }
+    .tabs-text .sub-title { margin-top: 0; }
+
+    @media (max-width: 720px) {
+      .tabs-panel { padding: 16px; }
+      .names-grid { grid-template-columns: 1fr; }
+      .names-link svg { transform: rotate(90deg); }
+      .navab-grid { grid-template-columns: 1fr; }
+      .cm-grid { display: flex; flex-direction: column; gap: 12px; }
+      .cm-arrow { display: none; }
+      .cm-rel { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: block; margin-bottom: 4px; }
+      .cm-head { margin-top: 12px; align-self: flex-start; }
+      .rule { grid-template-columns: 1fr; }
+      .nm-table, .nm-table tbody, .nm-table tr, .nm-table td { display: block; }
+      .nm-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+      .nm-table tr { margin-bottom: 12px; background: rgba(28,43,58,0.05); border-radius: 12px; padding: 4px 0; }
+      .nm-table td, .nm-table td:first-child, .nm-table td:last-child { background: none; border-radius: 0; padding: 8px 16px; }
+      .nm-table td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #4a5568; margin-bottom: 2px; }
+      nav, .hero { padding-left: 20px; padding-right: 20px; }
+      .nav-logo { font-size: 18px; white-space: nowrap; }
+      .nav-links { gap: 14px; }
+      .nav-link { font-size: 14px; white-space: nowrap; }
+      .page-body { padding: 40px 20px 80px; }
+      footer { padding: 24px 20px; }
+      .glance { padding: 20px 18px 8px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links a[href="index.html#selected-work"] { display: none; }
+    }
+    @media (max-width: 400px) {
+      nav { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; row-gap: 8px; }
+    }
+    :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
+    nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
+    .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+  </style>
+  <link rel="stylesheet" href="quotes.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Kieran Forde</a>
+  <div class="nav-links">
+    <a href="index.html#selected-work" class="nav-link">Selected work</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-breadcrumb"><a href="index.html">Selected work</a> · AI agents</p>
+    <h1 class="hero-title">Designing HubSpot's first AI agent builder in words people trust</h1>
+    <p class="hero-subtitle">I led content design for HubSpot's first AI agent builder. I defined the core concepts, wrote the words people see when they build and run an agent, and created guidance and tools to help the rest of HubSpot create more consistent AI experiences.</p>
+    <dl class="hero-meta-row">
+      <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Content design lead, agent builder and runtime</dd></div>
+      <div class="meta-item"><dt class="meta-label">Worked with</dt><dd class="meta-value">A principal product designer, a product manager, engineers and a principal user researcher</dd></div>
+      <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Figma, FigJam, Lovable, Claude, ChatGPT, GitHub</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="page-body" id="main-content" tabindex="-1">
+
+  <section class="section" id="at-a-glance" aria-labelledby="h-glance">
+    <h2 class="section-title" id="h-glance">At a glance</h2>
+    <div class="prose glance">
+      <p><strong>The problem.</strong> HubSpot planned to launch its first AI agent builder in seven months. Agents were new, the concepts were unclear, and people needed to trust an agent before it could do real work for them.</p>
+      <p><strong>What I did.</strong> I mapped and defined the core agent concepts, mapped the AI journey with a principal user researcher, and took the agent builder design from technical first drafts to plain, task-led language. I tested the navigation labels with users and wrote naming rules, backed by AI tools, for agents and the tools they use.</p>
+      <p><strong>The result.</strong> I defined 40+ terms and concepts and supported the launch of 15 agents. After launch, the number of unique tools used by agents grew 5x as a result of my naming approach. My naming and AI guidance is now used across all AI features at HubSpot.</p>
+    </div>
+  </section>
+
+  <section class="section" id="the-problem" aria-labelledby="h-the-problem">
+    <h2 class="section-title" id="h-the-problem">The problem</h2>
+    <div class="prose">
+      <p>HubSpot was launching its first AI agent builder as the flagship feature at its 2025 customer conference. We had seven months to build it from a blank canvas: there were no existing features or patterns to build on.</p>
+      <p>Agents, tools, skills and triggers were new ideas for most customers, and most had never set up an agent. The only way they'd get value was by trusting an agent to do real work. So my job was to understand how to build that trust, and to make sure the words in the product helped rather than got in the way.</p>
+    </div>
+  </section>
+
+  <section class="section" id="different-names" aria-labelledby="h-different-names">
+    <h2 class="section-title" id="h-different-names">Different names for the same thing</h2>
+    <div class="prose">
+      <p>A lot of teams were adding AI to their features at the same time, and they were all naming things differently. In the agent builder team we talked about "knowledge". The Breeze Assistant team used "context" for the same thing, and the workflows team called it "memory". Even internally, we weren't sure whether these meant the same thing technically. If people can't tell what's the same and what's different, they lose the confidence we needed to build.</p>
+    </div>
+    <figure class="visual names" role="group" aria-label="Three parts of HubSpot that name the same thing differently">
+      <div class="names-grid">
+        <div class="names-card">
+          <p class="names-where">Agent setup</p>
+          <p class="names-term">Knowledge</p>
+          <span class="names-field" aria-hidden="true"></span>
+          <span class="names-bar" aria-hidden="true"></span>
+          <span class="names-bar names-bar--long" aria-hidden="true"></span>
+        </div>
+        <div class="names-link"><svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true" focusable="false"><path d="M3 12H45M11 4L3 12L11 20M37 4L45 12L37 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">means the same as</span></div>
+        <div class="names-card">
+          <p class="names-where">HubSpot Assistant</p>
+          <p class="names-term">Context</p>
+          <span class="names-field" aria-hidden="true"></span>
+          <span class="names-bar" aria-hidden="true"></span>
+          <span class="names-bar names-bar--long" aria-hidden="true"></span>
+        </div>
+        <div class="names-link"><svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true" focusable="false"><path d="M3 12H45M11 4L3 12L11 20M37 4L45 12L37 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">means the same as</span></div>
+        <div class="names-card">
+          <p class="names-where">Workflows</p>
+          <p class="names-term">Memory</p>
+          <span class="names-field" aria-hidden="true"></span>
+          <span class="names-bar" aria-hidden="true"></span>
+          <span class="names-bar names-bar--long" aria-hidden="true"></span>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="section" id="agree-concepts" aria-labelledby="h-agree">
+    <h2 class="section-title" id="h-agree">Agree what things are, then name them</h2>
+    <div class="prose">
+      <p>I started with the groundwork. On a messy FigJam board I gathered every internal HubSpot concept and the emerging standards from competitor products. Then I applied a content design lens to simplify and standardise the definitions, and mapped how an agent connects to its tools, skills, triggers, permissions and run statuses. Product designers in different teams used the map to simplify and align their flows.</p>
+    </div>
+    <figure class="cm" aria-label="How an agent connects to what people see">
+      <div class="cm-grid">
+      <h3 class="cm-head l" style="grid-area:1/1">What the agent is built from</h3>
+      <div class="cm-card l" style="grid-area:2/1"><p class="cm-rel">What it can do</p><h4>Tools</h4><p>Skills, which users see as tools</p></div>
+      <div class="cm-card l" style="grid-area:3/1"><p class="cm-rel">Starts it</p><h4>Triggers</h4><p>Manual, event-based or time-based</p></div>
+      <div class="cm-card l" style="grid-area:4/1"><p class="cm-rel">Sets who can edit</p><h4>Permissions</h4><p>Built/owned, editable by your organization, or locked</p></div>
+      <div class="cm-agent" style="grid-area:2/3/5/4"><h4>Agent</h4><p>Runs tasks and makes decisions</p></div>
+      <h3 class="cm-head r" style="grid-area:1/5">What people see when it runs</h3>
+      <div class="cm-card r" style="grid-area:2/5"><p class="cm-rel">Shows</p><h4>Run status</h4><p>Active, running or used</p></div>
+      <div class="cm-card r" style="grid-area:3/5"><p class="cm-rel">Keeps</p><h4>Run details</h4><p>Times run, credits used, date activated</p></div>
+      <div class="cm-card r" style="grid-area:4/5"><p class="cm-rel">Lives in</p><h4>Where it appears</h4><p>In a product flow, standalone or in chat</p></div>
+      <div class="cm-arrow" aria-hidden="true" style="grid-area:2/2">what it can do<b>→</b></div>
+      <div class="cm-arrow" aria-hidden="true" style="grid-area:3/2">starts it<b>→</b></div>
+      <div class="cm-arrow" aria-hidden="true" style="grid-area:4/2">sets who can edit<b>→</b></div>
+      <div class="cm-arrow" aria-hidden="true" style="grid-area:2/4">shows<b>→</b></div>
+      <div class="cm-arrow" aria-hidden="true" style="grid-area:3/4">keeps<b>→</b></div>
+      <div class="cm-arrow" aria-hidden="true" style="grid-area:4/4">lives in<b>→</b></div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="section" id="journey-map" aria-labelledby="h-journey">
+    <h2 class="section-title" id="h-journey">Mapping the journey across every AI touchpoint</h2>
+    <div class="prose">
+      <p>At the same time, I worked closely with the principal user researcher for AI to map the user journey across AI touchpoints, end to end. We looked for the places where people got stuck, lost confidence, or where HubSpot broke their trust. The journey runs from identifying a problem to solve with AI, through finding, building, testing, running and monitoring an agent.</p>
+      <p>Early discovery showed what people needed to know before they'd trust an agent: what it does, its access and limits, the outcomes and value it creates, and what it costs. For the builder, the blockers to design around were set-up that felt too abstract or technical, overloading people, and the lack of a safe way to test an agent without it affecting their business or customers.</p>
+      <p>From the journey and the research behind it, I built a messaging matrix. It gives anyone working on AI features the user and business needs, the blockers to anticipate and content guidance for each stage. It became a strategic reference for the team, and I kept it updated as product decisions changed.</p>
+    </div>
+    <figure class="embed">
+    <div class="ajm" id="ajm">
+      <h3 class="ajm-title">Information matrix: what customers need at each step of the agent journey</h3>
+      <p class="intro">Built from user research, May 2026. Choose a step, then open a row to see what customers want to know, what they need to know, what blocks them, and how the content should respond.</p>
+      <div class="steps" id="ajm-steps" role="group" aria-label="Agent journey steps"></div>
+      <div class="bar">
+        <h4 id="ajm-step-title" aria-live="polite"></h4>
+        <div class="ctl"><button type="button" id="ajm-expand">Expand all</button> <button type="button" id="ajm-collapse">Collapse all</button></div>
+      </div>
+      <div id="ajm-rows"></div>
+    </div>
+    <script>
+(function(){
+
+const steps = [
+ {name:"Identifying the problem", cells:[
+  `How agents can solve specific business challenges
+Whether AI can help with their problems
+If there's a faster way to work
+How to reduce manual work
+What others are doing to solve similar issues`,
+  `That AI agents exist as a solution category
+That HubSpot offers agent capabilities
+How agents differ from other automation
+Realistic possibilities vs. hype
+Where to start exploring options`,
+  `Identify automation opportunities
+Recognize AI as a viable solution
+Commit time to exploring and setting agents up
+Connect the agents on offer with the pain points they have experienced
+Look for agents in HubSpot
+Think beyond initial use cases`,
+  `Users don’t think to turn to Marketplace or Agents to solve their problems
+Users don’t see the link between their problem and a relevant agent
+Users try to solve the problem with Copilot when they need a more specialized agent.`,
+  `“I’d expect to give it a task and have it work on that task… and try to solve it without me having to give it a hundred percent of the direction that it needs.” Participant 1
+
+Users often don't start by looking for "agents" specifically. They look for solutions to business problems. Many aren't aware of what AI agents can do or how they differ from other automation options. Often, initial discovery comes from pain points, not technology interest.`,
+  `Voice: Clear, Human, Helpful
+Tone: Direct, Opinionated
+Trust Pillars: Benevolence, Ability
+
+Frame in terms of business problems
+Use everyday language
+Show concrete examples of problems solved
+Connect to the user's efficiency goals`,
+  `"Streamline your workflow"
+"Automate repetitive tasks"
+"Free up time to spend on what’s most important"
+"Solve [specific problem] faster"
+"Turn data into actionable insights"`]},
+ {name:"Discovering agents in marketplace", cells:[
+  `How agents differ from each other, and from other tools, like Copilot, skills, and workflows
+Which agents are relevant to their role/task
+What agents will cost (pricing, credits, trials)
+Which agents work with their subscription
+How agents can solve their specific problems
+Where and how agents can be surfaced`,
+  `Basic concept of AI agents vs other tools
+How they can find relevant agents using search and filters
+Compatibility with their current setup
+How agents might solve their pain points
+Whether they can trust agents`,
+  `Navigate the marketplace with confidence in what they are seeing
+Understand agent capabilities at a high level
+Identify relevant agents for their needs
+Begin visualizing agent implementation
+Select an agent and take the next step to using it`,
+  `Users don’t have permissions to add or edit an agent or data source to solve their problem
+User misunderstands whether an agent is relevant to their problem
+Reluctance to spend the time required to set up, test, and iterate the agent`,
+  `“I’d probably start looking through and seeing hey, which agents would actually be helpful for me.” Participant 1
+
+Users compare this to existing app marketplaces and expect similar discovery mechanisms. Some users showed confusion around what an agent is, initially thinking of chatbots. Users want clear categorization and filtering options.`,
+  `Voice: Clear, Human, Helpful
+Tone: Direct, Opinionated
+Trust Pillars: Ability, Predictability
+
+Use clear, jargon-free language
+Organize by business problem
+Provide transparent pricing info
+Incorporate social proof, such as ratings and reviews`,
+  `"Find the right tools to grow faster"
+"Automate your most time-consuming tasks"
+"Recommended for [your role/industry]"
+"Works with your current plan"
+"Used by X customers like you"`]},
+ {name:"Browsing and selecting", cells:[
+  `Specific outcomes the agent will produce
+Exactly what the agent will do in their account
+Required inputs/prerequisites for success
+Time investment needed for setup
+Indication of the efficiency/benefits the agent will create (ROI, time savings, time to value)
+How much control they'll maintain, and any risks associated with activating the agent
+How people in similar roles utilize this agent`,
+  `Concrete examples of agent outputs
+Clear explanation of agent functionality
+How the agent connects to existing workflows
+What differentiates agent from similar options
+Security/permission implications`,
+  `Evaluate if agent meets their specific needs
+Form accurate expectations about agent capabilities
+Select appropriate agents for their use case
+Click through to activation with confidence
+Share selected agents with team members`,
+  `Marketplace listings don’t demonstrate ROI or time savings clearly enough to justify deeper investigation.
+Lack of relevant testimonials, role-specific examples, or industry validation leads to uncertainty.
+Users struggle to evaluate agents without a trial or demo, especially when output quality is unknown.`,
+  `“It’s not trying to use buzzword[s]… I look at this and go, there’s something here for [the] company object… I’d expect to see if there’s a company research agent, there’s a contact research agent” Participant 2
+
+In testing, some customers found agent descriptions vague, making it difficult to form a clear mental model of the output or required inputs. They wanted more context and clarity about what the agent actually does and its effect on their account.`,
+  `Voice: Clear, Human, Helpful
+Tone: Direct, Opinionated
+Trust Pillars: Ability, Integrity
+
+Show concrete before/after examples
+Use clear visuals of actual outputs
+Provide specific use cases
+Highlight security measures and reassurance about what will and won’t happen next`,
+  `"Here's exactly what this agent will do"
+"See what the output looks like"
+"You'll always maintain control"
+"Setup takes about X minutes"
+"Used by X customers in your industry"
+“Great for [sales/service/marketers]”`]},
+ {name:"Activating / installing", cells:[
+  `What happens immediately after activation
+Whether the agent starts working automatically or waits for an input
+How to configure before first use
+How to undo/remove if needed
+Who can access this agent`,
+  `Clear next steps after installation
+That nothing runs automatically without configuration
+Admin rights requirements
+Impact on existing workflows/processes
+Data privacy implications`,
+  `Complete the activation process
+Complete onboarding
+Proceed to configuration before running
+Understand permissions implications
+Feel in control of the implementation
+Share activation with team if relevant`,
+  `Unclear what permissions, dependencies, or data access the agent requires before installation.
+No upfront guidance on where the agent will appear or how it integrates into existing workflows.
+Admins are hesitant to enable agents broadly without role-based controls or visibility into user impact.`,
+  `“If I click activate, I would assume that it would do something to integrate it into… my current workflow.” Participant 3
+
+Users expected to be taken directly to the agent's settings or configuration page immediately after installation, before the first run opportunity. This would allow personalization before receiving information or triggering actions.`,
+  `Voice: Clear, Human, Kind
+Tone: Direct, Urgent (when needed)
+Trust Pillars: Predictability, Integrity
+
+Provide step-by-step guidance
+Use clear confirmation messaging
+Include transparent data usage information
+Offer easy reversal options`,
+  `"You're in control – nothing happens automatically"
+"Next step: customize your agent"
+"You can change these settings anytime"
+"Your data stays private and secure"
+"Review your settings before the agent starts"`]},
+ {name:"Configuring and testing", cells:[
+  `How to tailor the agent to their specific needs
+How to test without risk or harm
+How to ensure the agent works as expected
+Which configuration options matter most
+How to connect to their data
+What a successful test looks like
+How their decisions impact the cost of running the agent`,
+  `Role-related configuration options and limitations
+Difference between skills, instructions, knowledge
+Difference between cloning, updating, and adding custom instructions
+How configuration choices impact outputs
+Best practices for agent configuration
+Data security implications
+What will change when the agent runs`,
+  `Complete minimum required configuration
+Complete enough configuration to ensure the agent will add value
+Add relevant knowledge sources
+Set appropriate permissions
+Run appropriate tests before deployment
+Verify outputs and make adjustments
+Balance customization with simplicity`,
+  `Setup feels abstract; users don’t know what inputs are required or what a “successful” config looks like.
+Terminology (e.g., “skills,” “triggers,” “data sources”) is unfamiliar or overloaded.
+There’s no safe, sandboxed way to test the agent without risk of real data leakage or business disruption.`,
+  `“I would now expect that I can change instructions… run the next test and compare the different data sets or test results.” Participant 4
+
+Users wanted to know the intended output or inputs for the agent. They expressed concerns about agents taking actions without proper testing and validation first. The concept of "skills" as modular building blocks was understood but potentially overwhelming.`,
+  `Voice: Clear, Helpful, Human
+Tone: Direct, Friendly
+Trust Pillars: Ability, Benevolence
+
+Use progressive disclosure
+Provide configuration templates
+Show previews of configuration impacts
+Include testing best practices
+Emphasize safety and control`,
+  `"Start with the basics – you can refine later"
+"Choose what information your agent can access"
+"Test in a safe environment first"
+"Verify before deploying"
+"See exactly what will happen"
+"Here's what we recommend for your situation"`]},
+ {name:"Running / triggering", cells:[
+  `Where and how to trigger the agent
+Whether triggers can be automated
+Cost/credit usage per run
+How frequently they should run the agent
+How to monitor agent activity
+How to reduce run costs and any impact on agent performance`,
+  `Contextual vs. standalone triggering options
+Event-based trigger possibilities
+Appropriate use cases for different trigger methods
+How to monitor usage/costs
+Performance expectations`,
+  `Use agents in context (when appropriate)
+Set up automatic triggers for repetitive tasks
+Integrate agents into existing workflows
+Run agents at appropriate frequency
+Monitor and optimize usage`,
+  `It’s unclear when the agent acts: manual vs. automatic, real-time vs. scheduled.
+Triggers don’t match user workflows or mental models.
+Fear of unexpected behavior (e.g., automated sends or edits) blocks adoption.`,
+  `“If I’ve got… a thousand calls a week, this list is gonna be pretty exhaustive… I’d want a button right here that says run the agent as opposed to me having to go… into the agent hub.” Participant 3
+
+A significant theme was the strong desire for contextual triggering directly from HubSpot records rather than having to navigate to the Agent Library. Event-based triggers were highly desired for automating research tasks.`,
+  `Voice: Clear, Helpful
+Tone: Direct, Opinionated
+Trust Pillars: Predictability, Ability
+
+Provide clear visual indicators
+Explain appropriate trigger frequency
+Use consistent triggering patterns
+Include clear cost information`,
+  `"Run this agent directly from your contact record"
+"Set it to run automatically when [event happens]"
+"This will use X credits"
+"Recommended frequency: [daily/weekly/etc.]"
+"Monitor usage in your dashboard"`]},
+ {name:"Interacting with outputs", cells:[
+  `Where outputs appear in their account
+How to use/act on agent outputs
+How to modify/approve outputs before finalizing
+Who can see the outputs
+Who can use, edit, and adapt the agent
+How to provide feedback on output quality`,
+  `Different output types and locations
+How to validate output accuracy
+Options for editing/refining outputs
+Output visibility and permissions
+How to iterate and improve results
+Appropriate level of detail and reassurance around how outputs were generated`,
+  `Locate and utilize agent outputs
+Take appropriate actions based on outputs
+Provide feedback on output quality
+Integrate outputs into their workflow
+Share successful outcomes with team
+Recruit other team members to use agents`,
+  `Outputs aren’t contextualized: users don’t know what’s AI-generated or why.
+No easy way to edit, approve, or refine the output before action is taken.
+Low trust in quality leads users to ignore or redo the agent’s work.`,
+  `“It allows you to do a customer call recap, and saves you a lot of time when you go into your customer contact data.” Participant 3
+
+Users want outputs to be easily accessible and appear in relevant contexts, with suggestions for dedicated tabs or prominent icons on records. The nature of the output needs to be valuable and not just "noise."`,
+  `Voice: Clear, Helpful, Human
+Tone: Direct, Motivating
+Trust Pillars: Benevolence, Integrity
+
+Use clear indicators for outputs
+Provide transparent source info
+Include actionable next steps
+Celebrate completions appropriately`,
+  `"Here's what your agent found"
+"Based on data from [sources]"
+"Review and edit before finalizing"
+"Suggested next steps"
+"You just saved X hours"`]},
+ {name:"Monitoring and optimising performance", cells:[
+  `How agents are performing over time
+What agents are costing over time
+What ROI they're generating
+Usage statistics by team/user
+Opportunities for optimization`,
+  `Available monitoring tools
+Key performance indicators
+How to interpret performance data
+When to adjust configurations
+How to communicate value to stakeholders
+How to make changes to optimize agent performance
+How to manage ongoing agent costs`,
+  `Regularly review performance metrics
+Optimize configurations based on data
+Expand successful implementations by inviting more users or creating more agents
+Address underperforming agents
+Quickly stop underperforming agents from consuming credits
+Share wins and learnings with team`,
+  `There’s no clear dashboard to track usage, value, or success over time.
+Users don’t know how to improve results, with no feedback loop or training mechanism.
+Performance data feels too high-level or too buried to be actionable.`,
+  `“If we have multiple people in there… having visibility into how your team is using it is really the crux of it... If they’re paying for it… then it becomes also about like, are they getting their money’s worth? So who’s using all the credits?” Participant 5
+
+Research showed ongoing monitoring and optimization were critical for long-term adoption. Users wanted clear metrics to demonstrate value and identify opportunities for improvement.`,
+  `Voice: Clear, Helpful
+Tone: Direct, Motivating
+Trust Pillars: Ability, Predictability
+
+Use data visualizations
+Provide comparative benchmarks
+Highlight trends and patterns
+Connect metrics to business goals`,
+  `"Track your agent's impact"
+"See time saved across your team"
+"Optimize for better results"
+"Compare performance over time"
+"Measure ROI on your automation"`]}
+];
+const rows = [
+ {label:"What customers want to know", sub:"What customers have told us", kind:"list"},
+ {label:"What customers need to know", sub:"What we can infer from research", kind:"list"},
+ {label:"What HubSpot needs customers to do", sub:"Business requirements", kind:"list"},
+ {label:"Possible blockers", sub:"", kind:"list"},
+ {label:"Research context", sub:"", kind:"research"},
+ {label:"Content approach", sub:"", kind:"approach"},
+ {label:"Messaging approach", sub:"Indicative examples, to adapt and build on", kind:"eg"}
+];
+const stepsEl=document.getElementById('ajm-steps'), rowsEl=document.getElementById('ajm-rows'), titleEl=document.getElementById('ajm-step-title');
+let cur=0;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ul=(lines,cls)=>'<ul'+(cls?' class="'+cls+'"':'')+'>'+lines.filter(Boolean).map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>';
+function body(kind,text){
+  const blocks=text.split(/\n\s*\n/);
+  if(kind==='list') return ul(text.split('\n'));
+  if(kind==='eg') return ul(text.split('\n'),'eg');
+  if(kind==='research'){
+    const [q,...rest]=blocks;
+    return '<p class="quote">'+esc(q)+'</p>'+rest.map(b=>'<p>'+esc(b)+'</p>').join('');
+  }
+  const meta=blocks[0].split('\n').map(l=>'<span>'+esc(l)+'</span>').join('');
+  return '<div class="meta">'+meta+'</div>'+ul((blocks[1]||'').split('\n'));
+}
+function render(){
+  titleEl.textContent='Step '+(cur+1)+': '+steps[cur].name;
+  [...stepsEl.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cur)));
+  rowsEl.innerHTML=rows.map((r,i)=>'<details'+(i===0?' open':'')+'><summary>'+esc(r.label)+(r.sub?' <small>'+esc(r.sub)+'</small>':'')+'</summary><div class="body">'+body(r.kind,steps[cur].cells[i])+'</div></details>').join('');
+}
+steps.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.type='button'; 
+  b.innerHTML='<span class="n">Step '+(i+1)+'</span>'+esc(s.name);
+  b.onclick=()=>{cur=i;render();};
+  stepsEl.appendChild(b);
+});
+document.getElementById('ajm-expand').onclick=()=>rowsEl.querySelectorAll('details').forEach(d=>d.open=true);
+document.getElementById('ajm-collapse').onclick=()=>rowsEl.querySelectorAll('details').forEach(d=>d.open=false);
+render();
+
+})();
+    </script>
+    </figure>
+  </section>
+
+  <section class="section" id="builder-versions" aria-labelledby="h-builder">
+    <h2 class="section-title" id="h-builder">Designing the builder: three versions</h2>
+    <div class="prose">
+      <p>Told in retrospect, this looks like a neat, tidy process. It wasn't! While I was doing the groundwork, the product designer I worked with had already started on the interface and its content.</p>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <div class="tabs-list" role="tablist" aria-label="Three versions of the agent builder">
+        <button type="button" class="tabs-tab" role="tab" id="tab-started" aria-controls="panel-started" aria-selected="true">Where it started</button>
+        <button type="button" class="tabs-tab" role="tab" id="tab-middle" aria-controls="panel-middle" aria-selected="false" tabindex="-1">The messy middle</button>
+        <button type="button" class="tabs-tab" role="tab" id="tab-launched" aria-controls="panel-launched" aria-selected="false" tabindex="-1">What launched</button>
+      </div>
+      <div class="tabs-panel" role="tabpanel" id="panel-started" aria-labelledby="tab-started" tabindex="0">
+        <div class="tabs-shot">
+          <a href="images/ai08-builder-where-it-started.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai08-builder-where-it-started.webp" width="1600" height="662" loading="lazy" alt="First draft of the agent builder. The left column lists technical fields such as skill input method, user input and input type. The right side shows the agent as a workflow of skill steps." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+        </div>
+        <div class="prose tabs-text">
+          <h3 class="sub-title">Where it started</h3>
+          <p>When I joined the builder design, the language was very technically led. The left-hand column talked about inputs, skills and triggers. The right-hand side showed the agent's workflow, based on HubSpot's existing workflows feature, which wouldn't feel familiar to anyone who hadn't used that part of the product.</p>
+        </div>
+      </div>
+      <div class="tabs-panel" role="tabpanel" id="panel-middle" aria-labelledby="tab-middle" tabindex="0">
+        <div class="tabs-shot">
+          <a href="images/ai09-builder-messy-middle.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai09-builder-messy-middle.webp" width="1600" height="1067" loading="lazy" alt="A middle version of the agent builder with Instructions, Skills and Knowledge sections, each with short help text, and a test panel on the right that says the agent won't take any actions outside the test environment." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+        </div>
+        <div class="prose tabs-text">
+          <h3 class="sub-title">The messy middle</h3>
+          <p>My first changes simplified and structured the agent's inputs. Research told us people risked feeling overwhelmed and needed structure to get the inputs right, so I avoided technical words like "input" and "prompt", added help text for context, and used the newly aligned concepts of skills and knowledge.</p>
+          <p>I also suggested using the right-hand space to let people test their agent, with reassurance that it won't take any actions outside the test environment. That spoke directly to the fear of an agent doing something irreversible.</p>
+          <p>It still wasn't quite right. The headings were clean, but they were still technical, and still framed around what HubSpot needs for an agent to run, not the job the user is trying to do.</p>
+        </div>
+      </div>
+      <div class="tabs-panel" role="tabpanel" id="panel-launched" aria-labelledby="tab-launched" tabindex="0">
+        <div class="tabs-shot">
+          <a href="images/ai10-builder-what-launched.webp" target="_blank" rel="noopener noreferrer"><img src="images/ai10-builder-what-launched.webp" width="1600" height="1034" loading="lazy" alt="The launched agent builder. Grouped sections are headed in plain language, such as Guide how your agent behaves and Automate when your agent runs, with Save and Publish in the header and a test panel on the right." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+        </div>
+        <div class="prose tabs-text">
+          <h3 class="sub-title">What launched</h3>
+          <p>In the final version I wrote conversational headings that describe the job: what your agent needs, how your agent behaves and when your agent runs. The button on each section still uses the technical term. I saw that as a kind of “progressive disclosure”: technical users can find what they're looking for, and new users start to make the connection without it feeling overwhelming.</p>
+          <p>Because the headings were longer, I moved the help text into popovers. That was a trade-off, because some people won't find that content, but it kept the screen simpler. I worked with the product designer to group related decisions visually, using boxes. The header actions changed from "Actions" and "Update" to "Save" and "Publish", to match builder screens elsewhere in HubSpot. And I made sure the same language carried through from the builder to the place where people watch an agent run.</p>
+        </div>
+      </div>
+    </div>
+    <script>
+    (function () {
+      var root = document.querySelector('[data-tabs]');
+      if (!root) return;
+      var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+      var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+      function select(i, focus) {
+        tabs.forEach(function (t, j) {
+          var on = i === j;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panels[j].hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+      }
+      root.classList.add('is-js');
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(i); });
+        t.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+          e.preventDefault();
+          var n = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          select(n, true);
+        });
+      });
+      select(0);
+    })();
+    </script>
+    <h3 class="sub-title" id="words-i-chose">The words I chose, and why</h3>
+    <div class="prose">
+      <p>I started from existing conventions and competitor products, then kept only the words that made sense to someone new to AI. Three rules decided it: focus on what the person needs, not the agent; explain technical ideas in plain words; and reuse words people already know from HubSpot.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th scope="col">Ruled out</th><th scope="col">Chose</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Instructions, Prompt</td><td>What this agent should do</td><td>It reflects what the user is thinking about, not the technical term</td></tr>
+          <tr><td>Trigger</td><td>When should this agent run?</td><td>Plain words</td></tr>
+          <tr><td>Test your agent</td><td>Preview your agent</td><td>Words people already know from HubSpot</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="navigation-curveball" aria-labelledby="h-nav">
+    <h2 class="section-title" id="h-nav">A navigation curveball</h2>
+    <div class="prose">
+      <p>In the run-up to launch, I built a working HTML prototype to test with users. Around the same time, I learned that HubSpot marketing wanted to brand the agent builder for launch, changing the navigation labels I'd planned from "Breeze AI" to "Breeze", and from "Agent Builder" to "Breeze Studio".</p>
+      <p>I was worried that people already unfamiliar with these concepts would struggle to connect the brand names with what they described. Rather than debate the two options, I designed a tree test to check findability directly with users.</p>
+    </div>
+    <figure class="visual navab" role="group" aria-label="Two versions of the HubSpot main navigation">
+      <div class="navab-grid">
+        <div class="navab-card">
+          <p class="navab-title">Navigation A · Descriptive</p>
+          <ul class="navab-list">
+            <li>CRM</li>
+            <li>Marketing</li>
+            <li>Content</li>
+            <li>Sales</li>
+            <li>Commerce</li>
+            <li>Service</li>
+            <li>Data Management</li>
+            <li>Automation</li>
+            <li><mark>Breeze AI</mark></li>
+            <li class="navab-sub">Tools</li>
+            <li class="navab-sub"><mark>Agent Builder</mark></li>
+          </ul>
+        </div>
+        <div class="navab-card">
+          <p class="navab-title">Navigation B · Branded</p>
+          <ul class="navab-list">
+            <li>CRM</li>
+            <li>Marketing</li>
+            <li>Content</li>
+            <li>Sales</li>
+            <li>Commerce</li>
+            <li>Service</li>
+            <li>Data Management</li>
+            <li>Automation</li>
+            <li><mark>Breeze</mark></li>
+            <li class="navab-sub">Tools</li>
+            <li class="navab-sub"><mark>Breeze Studio</mark></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th scope="col">What I tested</th><th scope="col">Branded label</th><th scope="col">Descriptive label</th></tr></thead>
+        <tbody>
+          <tr><td>The label for the AI area in the main navigation: branded "Breeze" vs more descriptive "Breeze AI"</td><td>about 25% found it</td><td>about 85% found it</td></tr>
+          <tr><td>The name of the agent builder: branded "Breeze Studio" vs more descriptive "Agent Builder"</td><td>about 33% found it</td><td>about 95% found it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>Faced with a choice between A and B, of course, we shipped option C: a combined set of labels, "Breeze AI" and "Breeze Agent Builder". It helped marketing hit its brand goals, and I was confident people could use it, even though it was a trade-off against my ideal approach.</p>
+      <p>The evidence turned a naming opinion into a case the right teams could act on. It also helped me argue for fewer tool categories, and for more people working on AI onboarding across product lines.</p>
+    </div>
+  </section>
+
+  <section class="section" id="naming-rules" aria-labelledby="h-naming-rules">
+    <h2 class="section-title" id="h-naming-rules">Naming rules, backed by a tool</h2>
+    <div class="prose">
+      <p>As teams built the ready-made agents for launch, there were no naming standards. Some names were very wordy, and some used unclear acronyms. I wrote guidance that agent names should be specific, brief (three to five words) and start with the outcome or output the agent creates. Then I built a custom GPT that generates names and descriptions following the guidance, so other teams could use the rules too.</p>
+    </div>
+    <h3 class="nm-title">Before and after</h3>
+    <div class="table-wrap">
+      <table class="nm-table">
+        <thead><tr><th scope="col">Existing name</th><th scope="col">Revised name</th><th scope="col">Reason</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Existing name">RFP agent</td><td class="new" data-label="Revised name">Proposal builder agent</td><td data-label="Reason">Output-led. Replaces an unclear acronym.</td></tr>
+          <tr><td data-label="Existing name">Company research agent</td><td class="new" data-label="Revised name">Prospecting research agent</td><td data-label="Reason">Specific. Names the job.</td></tr>
+          <tr><td data-label="Existing name">Customer relationship improvement agent</td><td class="new" data-label="Revised name">Account risk insights agent</td><td data-label="Reason">Outcome-led. Shorter and clearer.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="nm-title">What fails the rules</h3>
+    <div class="nm-weak">
+      <p class="nm-weak-label">Weak name</p>
+      <p class="nm-weak-name">Auto call summarizer bot</p>
+      <ul class="nm-fails">
+        <li><span class="nm-icon x" aria-hidden="true">✕</span><span>Redundant word: “Auto”. Fails.</span></li>
+        <li><span class="nm-icon x" aria-hidden="true">✕</span><span>Redundant word: “bot”. Fails.</span></li>
+        <li><span class="nm-icon x" aria-hidden="true">✕</span><span>Doesn’t end with “agent”. Fails.</span></li>
+      </ul>
+      <div class="nm-ok"><span class="nm-icon ok" aria-hidden="true">✓</span><span><strong>Revised: “Summarize call agent”</strong><span class="sub">Focus on the benefit to the user.</span></span></div>
+    </div>
+    <div class="prose">
+      <p>I also wrote separate guidance for naming the tools and skills agents call when they run. It had to work for agents and people, so tool names follow an action, detail, output pattern, such as "Summarize CRM contact record" or "Generate video SEO description". After launch, the number of unique tools used by agents grew 5x. Clear names helped agents pick the right tool and work more effectively.</p>
+    </div>
+  </section>
+
+  <section class="section" id="after-launch" aria-labelledby="h-after-launch">
+    <h2 class="section-title" id="h-after-launch">After launch</h2>
+    <div class="prose">
+      <p>People found the builder and kept using it. Two weeks after launch, 4.9% of Pro+ portals used agents each week, up from 3.9%. By March 2026, customers were running about 70,000 agent jobs a week in Breeze Studio.</p>
+    </div>
+  </section>
+
+  <section class="section" id="making-it-stick" aria-labelledby="h-stick">
+    <h2 class="section-title" id="h-stick">Making it stick</h2>
+
+    <h3 class="sub-title" id="ai-content-guidelines">HubSpot's first AI content guidelines</h3>
+    <div class="prose">
+      <p>Teams across HubSpot were adding AI features while we built the agent builder, and describing shared concepts in different ways. I drafted HubSpot's first AI content guidelines so designers could describe AI features consistently. They cover language and naming, content patterns and writing, in a consistent do and don't format. I added them to the design system and shared them through Slack and a video walkthrough. They've been adopted by 200+ teams.</p>
+    </div>
+    <ul class="rules">
+      <li class="rule">
+        <h3 class="rule-title">Make the user the hero</h3>
+        <div class="rule-col not"><p class="rule-tag"><span class="nm-icon x" aria-hidden="true">✕</span>Not this</p><p class="rule-box">AI will write your posts</p></div>
+        <div class="rule-col say"><p class="rule-tag"><span class="nm-icon ok" aria-hidden="true">✓</span>Say this</p><p class="rule-box">Write posts faster with AI</p></div>
+      </li>
+      <li class="rule">
+        <h3 class="rule-title">Use plain, simple language</h3>
+        <div class="rule-col not"><p class="rule-tag"><span class="nm-icon x" aria-hidden="true">✕</span>Not this</p><p class="rule-box">Use generative AI to create a blog</p></div>
+        <div class="rule-col say"><p class="rule-tag"><span class="nm-icon ok" aria-hidden="true">✓</span>Say this</p><p class="rule-box">Generate a blog post</p></div>
+      </li>
+      <li class="rule">
+        <h3 class="rule-title">Be honest about reliability</h3>
+        <div class="rule-col not"><p class="rule-tag"><span class="nm-icon x" aria-hidden="true">✕</span>Not this</p><p class="rule-box">This agent never misses</p></div>
+        <div class="rule-col say"><p class="rule-tag"><span class="nm-icon ok" aria-hidden="true">✓</span>Say this</p><p class="rule-box">AI-generated content may be inaccurate</p></div>
+      </li>
+    </ul>
+
+    <h3 class="sub-title" id="ways-of-working">Ways of working</h3>
+    <div class="prose">
+      <ul>
+        <li><strong>Shipping copy faster.</strong> I set up a workflow in GitHub so I could edit content strings directly, instead of waiting for copy improvements to be bundled into slower design updates.</li>
+        <li><strong>Weekly UX critique.</strong> I helped set up a weekly critique across AI teams, so content and terminology problems were seen early.</li>
+        <li><strong>Agents or apps with AI.</strong> I worked with HubSpot Marketplace and Ecosystem designers to define how agents differ from third-party apps with AI features, so each was named and positioned clearly.</li>
+        <li><strong>Office hours.</strong> I ran office hours for designers and engineers, so teams could get content help without pulling me off the core work.</li>
+      </ul>
+      <figure class="tq tq--aside">
+        <blockquote><p>“When design delays blocked improvements, you shipped fixes directly in GitHub.”</p></blockquote>
+        <figcaption>
+          <strong>My manager at HubSpot</strong>
+          <span class="tq-ctx">2025 review</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-title" id="using-ai">Using AI in my own work</h3>
+    <div class="prose">
+      <ul>
+        <li><strong>A Claude project for agents.</strong> I set up a Claude project with all the context on agents, so I had support throughout the work.</li>
+        <li><strong>Options for interface copy.</strong> I used Claude, armed with my own content design skills and standards, to generate options for UI copy and explore the reasoning behind them.</li>
+        <li><strong>A prototype for research.</strong> I built the research prototype in Lovable.</li>
+        <li><strong>A naming tool.</strong> I built the custom GPT so other teams could apply the naming rules.</li>
+      </ul>
+      <figure class="tq tq--aside">
+        <blockquote><p>“You vibe-coded AI tools that opened integration opportunities with Developer and Platform teams, going well beyond expectations. You’re not just using AI tools, you’re creating them for integration with engineering.”</p></blockquote>
+        <figcaption>
+          <strong>Senior UX manager at HubSpot</strong>
+          <span class="tq-ctx">2025 review</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="results" aria-labelledby="h-results">
+    <h2 class="section-title" id="h-results">Results</h2>
+    <div class="prose">
+      <ul>
+        <li>Supported the launch of HubSpot's flagship agents features, with 15 agents on the platform.</li>
+        <li>Defined 40+ terms and concepts and documented them for consistent use.</li>
+        <li>Unique tools used by agents grew 5x after launch, as a result of my tool naming guidance.</li>
+        <li>My naming guidance was used to name 25+ agents by the 2025 conference, and is now used across all agents at HubSpot.</li>
+        <li>HubSpot's first AI content guidelines, which I drafted, have been adopted by 200+ teams.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="what-i-learned" aria-labelledby="h-what-i-learned">
+    <h2 class="section-title" id="h-what-i-learned">What I learned</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Agree what things are before naming them.</strong> Time spent establishing the core concepts and getting people aligned saves time later and leads to a more consistent product.</li>
+        <li><strong>Rules work better when they're backed by tools.</strong> Teams adopted the naming GPT. A page of naming rules is easier to skip.</li>
+        <li><strong>A great feature behind a label nobody recognises might as well not exist.</strong> Only 25% of people found the AI area when it was labelled "Breeze". With "Breeze AI", 85% did.</li>
+      </ul>
+      <p><strong>What I'd do differently.</strong> I'd bring marketing into the test design earlier, so we could design for the brand's needs while we were learning about users' needs.</p>
+    </div>
+  </section>
+
+  <section class="section" id="related-work" aria-labelledby="h-related-work">
+    <h2 class="section-title" id="h-related-work">Related work</h2>
+    <div class="prose">
+      <ul>
+        <li><a href="terminology-governance-and-ai-tooling.html"><strong>Building terminology governance and AI tooling for 200+ product teams</strong></a>: the same problem of inconsistent words showed up across the whole product, so I built a checker that finds and fixes terms in code.</li>
+        <li><a href="growth-sign-up-flow.html"><strong>Redesigning sign-up so it feels like a conversation</strong></a>: a sign-up flow that plays back what people tell us, as a sales rep would.</li>
+        <li><a href="design-systems.html"><strong>Writing design system guidance for designers, engineers and AI agents</strong></a>: component guidance written for people and AI agents, and where the AI content guidelines sit in it.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <p class="footer-note">Kieran Forde · Staff Content Designer · <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+</footer>
+
+<script src="toc.js" defer></script>
+<script src="feedback.js" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script src="scroll-depth.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="quotes.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redesigning a sign-up flow | Kieran Forde</title>
+  <meta name="description" content="Content design on HubSpot's Growth team: a sign-up flow that builds trust based on what people tell us, and a use case content framework." />
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kieran Forde" />
+  <meta property="og:title" content="Redesigning a sign-up flow | Kieran Forde" />
+  <meta property="og:description" content="Content design on HubSpot's Growth team: a sign-up flow that builds trust based on what people tell us, and a use case content framework." />
+  <meta property="og:url" content="https://kieran-forde.vercel.app/growth-sign-up-flow.html" />
+  <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait of Kieran Forde: a smiling man with a short beard, wearing a navy t-shirt, against an orange background." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --col-accent: #B07846;
+      --col-accent-light: #D4A56A;
+      --col-primary: #1C2B3A;
+      --col-cream: #F7F4EF;
+      --col-neutral: #141414;
+      --col-muted: #8FA8B5;
+      --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif: 'Cutive', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); font-weight: 400; background: var(--col-cream); color: var(--col-neutral); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100; background: var(--col-primary);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 64px;
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 400; text-decoration: none; }
+    .nav-link { font-size: 15px; color: #fff; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+    .nav-link:hover { border-bottom-color: var(--col-accent-light); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+
+    /* HERO */
+    .hero { background: var(--col-primary); padding: 72px 40px 100px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px;
+      background: var(--col-cream); clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .hero-breadcrumb { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--col-accent-light); margin-bottom: 28px; }
+    .hero-breadcrumb a { color: var(--col-accent-light); text-decoration: none; }
+    .hero-breadcrumb a:hover { text-decoration: underline; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(34px, 5vw, 56px); font-weight: 400; color: #fff; line-height: 1.2; margin-bottom: 24px; }
+    .hero-subtitle { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.85); max-width: 700px; line-height: 1.6; margin-bottom: 36px; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+    .hero-meta-row .meta-item { max-width: 460px; }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--col-muted); }
+    .meta-value { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
+
+    /* BODY */
+    .page-body { max-width: 860px; margin: 0 auto; padding: 56px 40px 120px; }
+    .section { margin-bottom: 64px; scroll-margin-top: 80px; }
+    .section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--col-primary); line-height: 1.3; margin-bottom: 20px; }
+    .sub-title { font-size: 18px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 32px 0 10px; scroll-margin-top: 80px; }
+    .prose { font-size: 16px; line-height: 1.75; color: rgba(20,20,20,0.85); }
+    .prose p { margin-bottom: 16px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 700; color: var(--col-neutral); }
+    .prose ul, .prose ol { margin: 0 0 16px 22px; }
+    .prose li { margin-bottom: 8px; }
+    .prose a { color: var(--col-primary); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .prose a:hover { color: var(--col-accent); }
+    .glance { background: #fff; border: 1.5px solid rgba(28,43,58,0.08); border-radius: 12px; padding: 28px 28px 12px; }
+    .glance p { margin-bottom: 16px; }
+    .demo-link { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--col-primary); background: rgba(176,120,70,0.12); border-radius: 8px; padding: 10px 16px; text-decoration: none; }
+    .demo-link:hover { background: rgba(176,120,70,0.24); }
+    figure.visual { margin: 28px 0; }
+    figure.visual img { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid rgba(28,43,58,0.45); box-shadow: 0 8px 28px rgba(28,43,58,0.16); background: #fff; }
+    figure.embed { margin: 28px 0; border-radius: 10px; border: 1.5px solid rgba(28,43,58,0.1); overflow: hidden; background: #fff; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    .compare { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+    .compare th, .compare td { text-align: left; padding: 12px 14px; border: 1.5px solid rgba(28,43,58,0.1); vertical-align: top; }
+    .compare th { background: rgba(28,43,58,0.06); font-weight: 700; }
+
+    footer { background: var(--col-neutral); padding: 32px 40px; }
+    .footer-note { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .footer-note a { color: rgba(255,255,255,0.85); }
+
+    /* Growth visuals: cropped screens with real captions */
+    .flow { margin: 32px 0; }
+    .flow-group { margin-bottom: 32px; }
+    .flow-group:last-of-type { margin-bottom: 16px; }
+    .flow-label { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 8px; }
+    .flow-label.before { background: rgba(176,120,70,0.16); color: #6B3F14; }
+    .flow-label.after, .flow-label.path { background: rgba(14,122,134,0.14); color: #0A5560; }
+    .flow-heading { font-size: 17px; font-weight: 700; color: var(--col-primary); line-height: 1.35; margin: 0 0 4px; }
+    .flow-note { font-size: 14px; color: rgba(20,20,20,0.75); margin-bottom: 16px; }
+    .flow-grid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .flow-grid .flow-card.wide { grid-column: 1 / -1; }
+    .flow-card { background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .flow-shot { display: block; border-bottom: 1.5px solid rgba(28,43,58,0.12); background: #fff; }
+    .flow-shot img { display: block; width: 100%; height: auto; }
+    .flow-shot:hover img { opacity: 0.92; }
+    .flow-text { padding: 16px 18px 18px; background: rgba(28,43,58,0.04); flex: 1; }
+    .flow-card-title { font-size: 16px; font-weight: 700; color: var(--col-primary); line-height: 1.3; margin: 0 0 8px; }
+    .flow-quote { font-size: 14px; font-weight: 600; line-height: 1.5; color: #0A5560; margin-bottom: 8px; }
+    .flow-desc { font-size: 14px; line-height: 1.55; color: rgba(20,20,20,0.85); }
+    .flow-full { font-size: 14px; margin-top: 8px; }
+    .flow-full a { color: var(--col-primary); text-underline-offset: 3px; }
+
+    .order { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; background: #fff; border: 1.5px solid rgba(28,43,58,0.15); border-radius: 12px; padding: 24px; }
+    .order-title { font-size: 17px; font-weight: 700; color: var(--col-primary); line-height: 1.3; margin: 0 0 2px; }
+    .order-sub { font-size: 14px; color: rgba(20,20,20,0.75); margin-bottom: 14px; }
+    .order-list { list-style: none; display: grid; gap: 6px; }
+    .order-step { font-size: 14px; font-weight: 700; line-height: 1.35; padding: 10px 12px; border-radius: 8px; border: 1.5px solid transparent; }
+    .order-step.about { background: #E8EEF2; color: var(--col-primary); }
+    .order-step.company { background: #C9D6DE; color: var(--col-primary); }
+    .order-step.goal { background: var(--col-accent-light); color: var(--col-primary); }
+    .order-step.template { background: #8A5A2B; color: #fff; }
+    .order-step.account { background: var(--col-primary); color: #fff; }
+    .order-step.onboarding { background: #fff; color: var(--col-primary); border-color: rgba(28,43,58,0.25); }
+    .order-iterations { list-style: none; }
+    .order-iterations li { margin-bottom: 14px; }
+    .order-iterations strong { display: block; font-size: 14px; line-height: 1.35; color: var(--col-primary); }
+    .order-iterations span { display: block; font-size: 14px; line-height: 1.45; color: rgba(20,20,20,0.85); }
+
+    figure.visual > .flow-heading { margin-bottom: 12px; }
+    .annot { padding: 0 104px; }
+    .annot-stage { position: relative; }
+    .annot-stage > a { display: block; }
+    .annot .c1 { --c: #8A5A2B; --cs: rgba(176,120,70,0.12); }
+    .annot .c2 { --c: #1C2B3A; --cs: rgba(28,43,58,0.07); }
+    .annot .c3 { --c: #0A5560; --cs: rgba(10,85,96,0.09); }
+    .annot-box { position: absolute; border: 2px solid var(--c); border-radius: 6px; background: var(--cs); pointer-events: none; }
+    .annot-line { position: absolute; height: 2px; margin-top: -1px; background: var(--c); pointer-events: none; }
+    .annot-chip { position: absolute; top: var(--y); transform: translateY(-50%); background: var(--c); color: #fff; font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 12px; border-radius: 8px; white-space: nowrap; pointer-events: none; }
+    .annot-chip.l { right: calc(100% + 10px); }
+    .annot-chip.r { left: calc(100% + 10px); }
+    .annot-key { display: none; list-style: none; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--col-primary); }
+    .annot-key li { display: flex; align-items: center; gap: 8px; }
+    .annot-key i { display: block; width: 14px; height: 14px; border-radius: 4px; background: var(--cs); border: 2px solid var(--c); }
+    .acct-grid { display: grid; grid-template-columns: 879fr 1441fr; gap: 16px; }
+    .acct-col { display: flex; flex-direction: column; }
+    .acct-stack { list-style: none; display: grid; gap: 16px; }
+    .acct-col--after .acct-stack { flex: 1; align-content: center; }
+    .acct .flow-shot { border-bottom: 0; }
+    @media (max-width: 820px) {
+      .annot { padding: 0; }
+      .annot-line, .annot-chip { display: none; }
+      .annot-key { display: flex; }
+    }
+
+    @media (max-width: 720px) {
+      .acct-grid { grid-template-columns: 1fr; }
+      .order { grid-template-columns: 1fr; padding: 18px; }
+      .flow-grid { grid-template-columns: 1fr; }
+      nav, .hero { padding-left: 20px; padding-right: 20px; }
+      .nav-logo { font-size: 18px; white-space: nowrap; }
+      .nav-links { gap: 14px; }
+      .nav-link { font-size: 14px; white-space: nowrap; }
+      .page-body { padding: 40px 20px 80px; }
+      footer { padding: 24px 20px; }
+      .glance { padding: 20px 18px 8px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links a[href="index.html#selected-work"] { display: none; }
+    }
+    @media (max-width: 400px) {
+      nav { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; row-gap: 8px; }
+    }
+    :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
+    nav :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--col-accent-light); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
+    .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+  </style>
+  <link rel="stylesheet" href="quotes.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Kieran Forde</a>
+  <div class="nav-links">
+    <a href="index.html#selected-work" class="nav-link">Selected work</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-breadcrumb"><a href="index.html">Selected work</a> · Growth</p>
+    <h1 class="hero-title">Redesigning sign-up so it feels like a conversation</h1>
+    <p class="hero-subtitle">I led a redesign of HubSpot's main sign-up flow, from the vision and principles through to the content and journey.</p>
+    <dl class="hero-meta-row">
+      <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Content designer, Growth team</dd></div>
+      <div class="meta-item"><dt class="meta-label">Worked with</dt><dd class="meta-value">A product designer, a product manager, engineers and a user researcher, plus marketing and onboarding teams</dd></div>
+      <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Figma</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="page-body" id="main-content" tabindex="-1">
+
+  <section class="section" id="at-a-glance" aria-labelledby="h-glance">
+    <h2 class="section-title" id="h-glance">At a glance</h2>
+    <div class="prose glance">
+      <p><strong>The problem.</strong> Only 23.8% of website visitors completed sign-up, and 70% of the people who did went on to do nothing in the product. People didn't understand why we asked so many questions, or how the answers would help them.</p>
+      <p><strong>What I did.</strong> I interviewed 25 customers, set the vision and principles for a sign-up flow that feels more like a conversation, then designed its architecture, step order and content. I built a use case content framework that carried the same language from the website, through to sign-up and onboarding.</p>
+      <p><strong>The result.</strong> In the end-to-end experiment, sign-up completions fell by about 9%, but the people signing up were more valuable: activation rose by 25%, and monetisation rose 52%.</p>
+    </div>
+  </section>
+
+  <section class="section" id="two-introductions" aria-labelledby="h-intro">
+    <h2 class="section-title" id="h-intro">Two very different introductions to HubSpot</h2>
+    <div class="prose">
+      <p>To start the project, I worked with a product analyst to look at market segments with better sign-up and activation rates. Larger HubSpot customers tend to be more successful because they speak to a sales rep when they sign up. Someone has a conversation with them, listens to their goals, then shows how HubSpot can help.</p>
+      <p>Smaller customers sign themselves up on the website, with nobody to help them make those connections. Our research backed this up: visitors who already knew what they needed were five times more likely to buy.</p>
+    </div>
+  </section>
+
+  <section class="section" id="what-people-told-us" aria-labelledby="h-told">
+    <h2 class="section-title" id="h-told">What people told us</h2>
+    <div class="prose">
+      <p>To understand the problem better, I interviewed 25 customers one-to-one. They ranged from businesses of under five people to around 200, at different levels of decision-making seniority, in sales, marketing and support roles that reflect HubSpot's core products.</p>
+      <p>There were two big findings that shaped my work:</p>
+      <ol>
+        <li>Sign-up felt long, and people didn't know why we were asking so many questions.</li>
+        <li>After sign-up, the product didn't reflect the goals they'd signed up to achieve.</li>
+      </ol>
+    </div>
+    <figure class="flow" aria-label="The old sign-up flow">
+      <div class="flow-group">
+        <span class="flow-label before">Before</span>
+        <h3 class="flow-heading">Asking for a lot but explaining very little</h3>
+        <p class="flow-note">Discovery interviews showed us some important pain points in the sign-up journey.</p>
+        <ul class="flow-grid">
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-before-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-before-1.webp" width="1119" height="746" loading="lazy" alt="Sign-up screen headed Create your free account, with Continue with Google and Sign up with Microsoft buttons, an email address field and a Verify email button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">No motivation to continue</h4>
+          <p class="flow-desc">The first screen asks for an email address but says nothing about what HubSpot will do for you.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-before-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-before-2.webp" width="723" height="482" loading="lazy" alt="Sign-up screen asking What industry are you in?, with an industry field showing Fishery and a Next button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">No reason given</h4>
+          <p class="flow-desc">Each question arrives without explaining why it’s being asked or how the answer will be used.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-before-3.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-before-3.webp" width="750" height="500" loading="lazy" alt="Sign-up screen asking What is your company’s name?, with a company name field showing Hubspot, Inc. and a Next button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Effort builds without payoff</h4>
+          <p class="flow-desc">Questions keep coming, so the effort grows while the benefit stays unclear.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-before-4.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-before-4.webp" width="1182" height="788" loading="lazy" alt="Screen asking Which of these sounds most like you?, with three options about experience with a CRM, beside an illustration of two people looking at a laptop." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Answers don’t seem to help</h4>
+          <p class="flow-desc">By the end, it isn’t clear that the answers will lead to a better start.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </figure>
+    <figure class="tq tq--aside">
+      <blockquote><p>“Thank you for the amazing work you did redesigning the user journey in sign-up. This is such a great piece of work. You are so structured and methodical in everything you do, with such high impact output!”</p></blockquote>
+      <figcaption>
+        <strong>Senior Manager, Product Management at HubSpot</strong>
+        <span class="tq-ctx">January 2023</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="four-principles" aria-labelledby="h-principles">
+    <h2 class="section-title" id="h-principles">Four principles</h2>
+    <div class="prose">
+      <p>Our hypothesis was that making sign-up feel more like a two-way conversation would lead to better sign-up and activation rates. I set the vision and four principles for the new flow:</p>
+      <ul>
+        <li><strong>Create momentum.</strong> Start with easy questions about you, then move to harder ones about your company.</li>
+        <li><strong>Feel understood.</strong> Play back what you've told us, and adapt to it, as a person would.</li>
+        <li><strong>Show value.</strong> Earn your attention by showing how HubSpot will help you grow.</li>
+        <li><strong>Reassure.</strong> Show how businesses like yours have succeeded with HubSpot.</li>
+      </ul>
+      <p>There were some significant constraints. Every question in the existing signup flow mapped to account data that HubSpot needed. Most of the questions people struggled with were there for technical or compliance reasons, such as where to store your data. So removing steps wasn't really in scope. An earlier experiment had also shown that cutting steps actually lowered conversion: some friction in signup is useful. The job was to make every step easier to understand and worth answering.</p>
+    </div>
+  </section>
+
+  <section class="section" id="finding-the-right-order" aria-labelledby="h-order">
+    <h2 class="section-title" id="h-order">Finding the right order</h2>
+    <div class="prose">
+      <p>The order of the steps was an information architecture problem as much as anything. As I worked on structuring and framing the questions, I sought feedback from other designers in weekly critique, ran smaller experiments that my product manager helped plan and run, and ran usability testing, with support from a user researcher.</p>
+      <p>The old flow asked for your account details first, then your company, and only asked about your goal at the very end. Across 17 iterations, we tried different orders, each testing our four principles:</p>
+      <ul>
+        <li><strong>Quick questions first.</strong> Multiple choice questions first, typing last. A big improvement, but the end still felt like a slog.</li>
+        <li><strong>Goal first.</strong> More buy-in at the start, but the journey lost momentum later.</li>
+        <li><strong>Goal in the middle.</strong> Closer.</li>
+        <li><strong>Goal plus template.</strong> The big unlock! Pairing the goal with a template that shows how HubSpot will help you reach it became the "aha" moment.</li>
+      </ul>
+    </div>
+    <figure class="visual order" role="group" aria-label="How the order of sign-up steps changed, from the old flow through 17 iterations to the redesign">
+      <div>
+        <h3 class="order-title">The old sign-up flow</h3>
+        <p class="order-sub">Account first, goal last</p>
+        <ol class="order-list">
+          <li class="order-step account">Steps 1–3 · Account</li>
+          <li class="order-step company">Steps 4–8 · Company</li>
+          <li class="order-step goal">Step 9 · Goal</li>
+          <li class="order-step onboarding">Step 10 · Onboarding</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="order-title">The messy middle</h3>
+        <p class="order-sub">17 iterations</p>
+        <ol class="order-iterations">
+          <li><strong>Iterations 2–4 · Quick questions first</strong><span>About you → Goal → Company → Account</span></li>
+          <li><strong>Iterations 8–11 · Goal first</strong><span>Goal → About you → Company → Account</span></li>
+          <li><strong>Iterations 12–14 · Goal moved back</strong><span>About you → Company → Goal → Account</span></li>
+          <li><strong>Iterations 15–17 · Goal + template</strong><span>About you → Goal → Template → Account → Company</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="order-title">The redesign</h3>
+        <p class="order-sub">Goal and template before the account</p>
+        <ol class="order-list">
+          <li class="order-step about">Steps 1–4 · About you</li>
+          <li class="order-step goal">Step 5 · Goal</li>
+          <li class="order-step template">Step 6 · Template</li>
+          <li class="order-step account">Steps 7–8 · Account</li>
+          <li class="order-step company">Step 9 · Company</li>
+          <li class="order-step onboarding">Step 10 · Onboarding</li>
+        </ol>
+      </div>
+    </figure>
+  </section>
+
+  <section class="section" id="pattern-for-every-question" aria-labelledby="h-pattern">
+    <h2 class="section-title" id="h-pattern">A pattern for every question</h2>
+    <div class="prose">
+      <p>I set a consistent format for every step, so people could build familiarity and nothing added friction:</p>
+      <ul>
+        <li><strong>The top line</strong> sets the conversational context: a hello, social proof, or a playback of something you've already told us.</li>
+        <li><strong>The question</strong> is always the most prominent text on the screen, and always a question.</li>
+        <li><strong>The subhead</strong> explains why we're asking, such as "We'll use this to show you useful templates to help you get started faster."</li>
+      </ul>
+      <p>Not every step needed all three, but the layout stayed the same. We started with industry because it's a low-effort question (no typing, broad categories) and it let us introduce social proof on the next steps.</p>
+    </div>
+    <figure class="visual annot">
+      <div class="annot-stage">
+        <a href="images/growth06-question-pattern.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth06-question-pattern.webp" width="1230" height="713" loading="lazy" alt="An annotated sign-up step. Labels point to the context line, 'Hello! Tell us about you', the question, 'First, which industry is your company in?', and the reason beneath it." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+        <span class="annot-box c1" style="left:30.49%;top:7.29%;width:38.86%;height:8.27%" aria-hidden="true"></span>
+        <span class="annot-line c1" style="left:-10px;top:11.43%;width:calc(30.49% + 10px)" aria-hidden="true"></span>
+        <span class="annot-chip c1 l" style="--y:11.43%" aria-hidden="true">Context</span>
+        <span class="annot-box c2" style="left:4.23%;top:16.55%;width:91.55%;height:10.38%" aria-hidden="true"></span>
+        <span class="annot-line c2" style="left:95.78%;top:21.74%;width:calc(4.22% + 10px)" aria-hidden="true"></span>
+        <span class="annot-chip c2 r" style="--y:21.74%" aria-hidden="true">Question</span>
+        <span class="annot-box c3" style="left:14.63%;top:30.15%;width:70.33%;height:5.89%" aria-hidden="true"></span>
+        <span class="annot-line c3" style="left:-10px;top:33.1%;width:calc(14.63% + 10px)" aria-hidden="true"></span>
+        <span class="annot-chip c3 l" style="--y:33.1%" aria-hidden="true">Reason</span>
+      </div>
+      <ol class="annot-key" aria-hidden="true">
+        <li class="c1"><i></i>Context</li>
+        <li class="c2"><i></i>Question</li>
+        <li class="c3"><i></i>Reason</li>
+      </ol>
+    </figure>
+    <div class="prose">
+      <p>I built a bank of social proof for each industry, so the context line changes with your answers. The aim was to show we were listening, as a sales rep would, and reassure people they were on the right track.</p>
+    </div>
+    <figure class="flow" aria-label="Social proof and callbacks to past answers">
+      <ul class="flow-grid">
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth03-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth03-1.webp" width="1081" height="721" loading="lazy" alt="Sign-up screen asking How many people work for your company?, with a line above it saying a marketing and advertising company increased its marketing-qualified leads 200% using HubSpot, and company size options from Just me to 10,001 or more." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h3 class="flow-card-title">Result from a similar company</h3>
+          <p class="flow-quote">“Marketing and advertising company ... increased their marketing-qualified leads 200% using HubSpot.”</p>
+          <p class="flow-desc">Shown after they pick an industry, just as the effort starts to build.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth03-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth03-2.webp" width="944" height="629" loading="lazy" alt="Sign-up screen asking Great. Which best describes your role at this marketing and advertising company?, with options Owner, Executive team, Manager, Employee, Student / Intern and Freelancer." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h3 class="flow-card-title">Play back what they told us</h3>
+          <p class="flow-quote">“Great. Which best describes your role at this marketing and advertising company?”</p>
+          <p class="flow-desc">The role question repeats their industry, so it’s clear we listened.</p>
+          </div>
+        </li>
+      </ul>
+      <p class="flow-full"><a href="images/Growth03.webp" target="_blank" rel="noopener noreferrer">View the full image<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </figure>
+  </section>
+
+  <section class="section" id="show-value" aria-labelledby="h-value">
+    <h2 class="section-title" id="h-value">Show value: the goal and the template</h2>
+    <div class="prose">
+      <p>Before the redesign, the goal question came at the very end of sign-up, and its options were about HubSpot features rather than the business goals people told us about.</p>
+    </div>
+    <figure class="visual">
+      <span class="flow-label before">Before</span>
+      <h3 class="flow-heading">The old goal question</h3>
+      <a href="images/growth08-goal-before.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth08-goal-before.webp" width="1565" height="840" loading="lazy" alt="The old goal question, 'What would you like to do with HubSpot first?', with three feature-led options and a target illustration." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+    </figure>
+    <div class="prose">
+      <p>The new goal step builds on earlier answers. The question plays back your role, "In your role as owner, what do you mostly work on?". The subhead answers a worry from user testing, that choosing would limit your options, by saying you'll still have access to every part of HubSpot. Then you choose a goal that matches your work: sales goals like "Close more deals", or marketing goals like "Attract and convert customers". The wording comes from the use case content framework below, so it matches the marketing, search, social, or AI content that could have brought people to sign up and the onboarding that follows.</p>
+      <p>After the user has selected a goal, we sealed the "aha" moment. Based on your goal, you see a specific recommended template, with a simplified preview of what your account will look like. People told us this helped them to visualise how HubSpot would get them where they wanted to be, and gave them the motivation to finish. I worked with the onboarding team to build templated account set-ups like this for all our major use cases.</p>
+    </div>
+    <figure class="flow" aria-label="How one answer shapes the next">
+      <div class="flow-group">
+        <h3 class="flow-label path">If they choose Sales</h3>
+                <ul class="flow-grid">
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth02-sales-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-sales-1.webp" width="806" height="537" loading="lazy" alt="Sign-up screen asking In your role as owner, what do you mostly work on?, with Sales selected from six options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">They pick Sales</h4>
+          <p class="flow-desc">Everything after this is framed around selling.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth02-sales-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-sales-2.webp" width="910" height="607" loading="lazy" alt="Sign-up screen asking What’s your top sales goal right now?, with Close more deals selected from three options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Goals are about selling</h4>
+          <p class="flow-desc">The options use plain-language names from the use cases framework, such as “Close more deals”.</p>
+          </div>
+        </li>
+        <li class="flow-card wide">
+          <a class="flow-shot" href="images/Growth02-sales-3.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-sales-3.webp" width="1232" height="587" loading="lazy" alt="Screen reading Try the Track and close more deals template, beside a preview of a deals table." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">A sales template to start</h4>
+          <p class="flow-desc">They begin with deal stages already set up, not a blank account.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+      <div class="flow-group">
+        <h3 class="flow-label path">If they choose Marketing</h3>
+        <ul class="flow-grid">
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth02-marketing-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-marketing-1.webp" width="806" height="537" loading="lazy" alt="Sign-up screen asking In your role as owner, what do you mostly work on?, with Marketing selected from six options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">They pick Marketing</h4>
+          <p class="flow-desc">Everything after this is framed around attracting customers.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth02-marketing-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-marketing-2.webp" width="919" height="613" loading="lazy" alt="Sign-up screen asking What’s your top marketing goal right now?, with Attract and convert customers selected from three options." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Goals are about marketing</h4>
+          <p class="flow-desc">The options use the framework’s marketing use cases.</p>
+          </div>
+        </li>
+        <li class="flow-card wide">
+          <a class="flow-shot" href="images/Growth02-marketing-3.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth02-marketing-3.webp" width="1205" height="574" loading="lazy" alt="Screen reading Try the Attract and convert customers template, beside a preview of a marketing contact list." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">A marketing template to start</h4>
+          <p class="flow-desc">They begin with a contact list already set up.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+      <p class="flow-full"><a href="images/Growth02.webp" target="_blank" rel="noopener noreferrer">View the full image<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </figure>
+  </section>
+
+  <section class="section" id="fewer-steps" aria-labelledby="h-steps">
+    <h2 class="section-title" id="h-steps">Fewer steps to create an account</h2>
+    <div class="prose">
+      <p>After the "aha" moment, people had enough momentum to get through the less motivating steps. We couldn't remove them, but we made them smoother where drop-off was worst.</p>
+      <ul>
+        <li><strong>Before:</strong> people entered an email address, verified it, and answered a separate question about where their data should be hosted.</li>
+        <li><strong>After:</strong> the step keeps the conversational style and plays back the previous answer.</li>
+      </ul>
+      <p>Signing up with Google or Microsoft is more prominent, because those options skip three signup steps. An earlier experiment showed 64% of people who signed up with Google completed sign-up, compared with 51.6% for email, mostly because they skipped email verification.</p>
+      <p>I also managed to remove the data hosting location question as a separate step and incorporated it into the signup page. I worked with a data analyst and found less than 15% of people chose a different location from the one we recommended, so we made an informed default people can change, instead of a whole extra step. That was a business trade-off: moving an account's hosting location later costs HubSpot money, but every extra step in sign-up loses signups and income.</p>
+    </div>
+    <figure class="flow acct" aria-label="Creating an account, before and after">
+      <div class="acct-grid">
+        <div class="acct-col">
+          <span class="flow-label before">Before</span>
+          <ul class="acct-stack">
+            <li class="flow-card">
+              <a class="flow-shot" href="images/growth13-account-before-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth13-account-before-1.webp" width="878" height="670" loading="lazy" alt="Sign-up screen headed Create your free account, with an email address field, a Verify email button and a privacy note." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+            </li>
+            <li class="flow-card">
+              <a class="flow-shot" href="images/growth13-account-before-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth13-account-before-2.webp" width="879" height="1071" loading="lazy" alt="Sign-up screen asking Where would you like your data to be hosted?, with EU selected, US as the other option and a Create Account button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+            </li>
+          </ul>
+        </div>
+        <div class="acct-col acct-col--after">
+          <span class="flow-label after">After</span>
+          <ul class="acct-stack">
+            <li class="flow-card">
+              <a class="flow-shot" href="images/growth13-account-after.webp" target="_blank" rel="noopener noreferrer"><img src="images/growth13-account-after.webp" width="1441" height="1079" loading="lazy" alt="One screen reading Thanks! Your template is ready to use. How would you like to sign in to HubSpot? A line says We'll host your data in Europe, with a link to switch to the U.S. Sign up with Google and Sign up with Microsoft come first, then an email address field and a Continue button." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="section" id="ideas-i-considered" aria-labelledby="h-ideas">
+    <h2 class="section-title" id="h-ideas">Ideas I considered</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>A single signup page containing multiple fields.</strong> It tested badly, and it would have stopped us adapting the content as people answered.</li>
+        <li><strong>Chat-style sign-up.</strong> Questions appearing as if in discussion with an assistant. In practice, it felt forced and distracting. People expected a sign-up flow.</li>
+        <li><strong>Removing any questions that didn’t directly connect to user goals.</strong> The data hosting location and GDPR questions were mandatory, even though they caused drop-offs and lowered user satisfaction. Instead, I focused on trying to build motivation earlier in the flow, and making some questions opt-out, where reasonable.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="flow-start-to-finish" aria-labelledby="h-flow">
+    <h2 class="section-title" id="h-flow">The flow, start to finish</h2>
+    <div class="prose">
+      <p>Put together, every step now explains why we ask, shows proof or plays back an earlier answer, and ends on a template that matches the person's goal.</p>
+    </div>
+    <figure class="flow" aria-label="The new sign-up flow">
+      <div class="flow-group">
+        <span class="flow-label after">After</span>
+        <h3 class="flow-heading">Helping people understand how we’re getting them closer to their goal</h3>
+        <ul class="flow-grid">
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-after-1.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-after-1.webp" width="876" height="584" loading="lazy" alt="Sign-up screen reading Hello! Tell us about you. First, which industry is your company in?, with six industry options including Marketing and advertising and Real estate, and a link reading None of these describe my industry." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Say why we ask</h4>
+          <p class="flow-quote">“We’ll use this to show you useful templates to help you get started faster.”</p>
+          <p class="flow-desc">Industry comes first, and the reason for asking sits under the question.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-after-2.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-after-2.webp" width="1081" height="721" loading="lazy" alt="Sign-up screen with a line above the question saying a marketing and advertising company increased its marketing-qualified leads 200% using HubSpot. The question is How many people work for your company?, with nine company size options from Just me to 10,001 or more." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Proof that matches</h4>
+          <p class="flow-quote">“Marketing and advertising company M&amp;C Saatchi increased their marketing-qualified leads 200% using HubSpot.”</p>
+          <p class="flow-desc">The next question shows proof for the industry they just chose, as effort starts to build.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-after-3.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-after-3.webp" width="806" height="537" loading="lazy" alt="Sign-up screen asking In your role as owner, what do you mostly work on?, with six options including Sales, Marketing and Customer service, and a line saying whatever you choose, you’ll still have access to every part of HubSpot." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Reassure, don’t restrict</h4>
+          <p class="flow-quote">“Whatever you choose, you’ll still have access to every part of HubSpot.”</p>
+          <p class="flow-desc">Research showed friction around whether this might restrict options later on. The question has a callback to a past answer.</p>
+          </div>
+        </li>
+        <li class="flow-card">
+          <a class="flow-shot" href="images/Growth01-after-4.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-after-4.webp" width="908" height="605" loading="lazy" alt="Sign-up screen asking What’s your top sales goal right now?, with three options: Close more deals, Understand how my business is performing and Improve my business processes." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Goals follow role</h4>
+          <p class="flow-quote">“Choose your main priority and we’ll show you how HubSpot can help.”</p>
+          <p class="flow-desc">The goal options relate to the role they picked, so the question feels relevant.</p>
+          </div>
+        </li>
+        <li class="flow-card wide">
+          <a class="flow-shot" href="images/Growth01-after-5.webp" target="_blank" rel="noopener noreferrer"><img src="images/Growth01-after-5.webp" width="1232" height="587" loading="lazy" alt="Screen reading Try the Track and close more deals template, with an Apply template button, beside a preview of a deals table." /><span class="sr-only"> (opens a larger image in a new tab)</span></a>
+          <div class="flow-text">
+          <h4 class="flow-card-title">Goal sets the start</h4>
+          <p class="flow-quote">“Try the track and close more deals template.”</p>
+          <p class="flow-desc">Their goal picks the use case template that sets where they start.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+      <p class="flow-full"><a href="images/Growth01.webp" target="_blank" rel="noopener noreferrer">View the full before and after image<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </figure>
+  </section>
+
+  <section class="section" id="results" aria-labelledby="h-results">
+    <h2 class="section-title" id="h-results">Results</h2>
+    <div class="prose">
+      <p>In the end-to-end experiment, sign-up completions fell by about 9%. But activation (people who went on to use the product) rose by a statistically significant 25%, and monetisation rose 52%. Fewer people signed up, but the people who did were better quality, and more of them went on to pay.</p>
+      <figure class="tq tq--aside">
+        <blockquote><p>“You drove principles and vision for the redesign, which is shaking up a stale approach to sign-up with innovative experiments to boost data insights and personalization for users. You played an important role in leading research projects to inform the work, and fostered collab with Growth Adoption colleagues to make sure the UX is seamless and that we don’t ship the org chart.”</p></blockquote>
+        <figcaption>
+          <strong>UX leadership at HubSpot</strong>
+          <span class="tq-ctx">2023 review</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="use-cases-framework" aria-labelledby="h-uc">
+    <h2 class="section-title" id="h-uc">Use cases content framework: one language from sign-up to onboarding</h2>
+    <div class="prose">
+      <p>While we redesigned sign-up, HubSpot's website and Growth teams were starting to sell use cases: the specific jobs HubSpot does for a business. I built a content framework so that we described them the same way everywhere. It covers 10 prioritised use cases, each with plain-language names for small business owners, value snippets, the design rationale and guidance on when to adapt them. It also sets out how to update the wording as we learn what people need.</p>
+      <p>The goals in sign-up use its wording, and I used it to tailor messaging through onboarding. I shared it across marketing, onboarding and product growth teams, so sign-up, the website and onboarding felt like one experience.</p>
+      <figure class="tq tq--aside">
+        <blockquote><p>“This consistent framework of prioritized use cases in customer-facing language is SO important and foundational to all of the relaunch workstreams.”</p></blockquote>
+        <figcaption>
+          <strong>Director, Product Strategy at HubSpot</strong>
+          <span class="tq-ctx">January 2024</span>
+        </figcaption>
+      </figure>
+    </div>
+    <figure class="embed">
+    <style>
+    figure.embed{margin:28px 0;border-radius:10px;border:1.5px solid rgba(28,43,58,.1);overflow:hidden;background:#fff}
+    .uc{--il-ink:#1b2a41;--il-muted:#4a5568;--il-accent:#e0a43b;--il-border:#c9d3e3;--il-bg:#f4f6fa;font-family:"Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI",Helvetica,Arial,sans-serif;color:var(--il-ink);max-width:920px;margin:0 auto;padding:24px}
+    .uc *{box-sizing:border-box}
+    .uc-title{font-size:1.5rem;font-weight:800;line-height:1.2;margin:0 0 8px}
+    .uc-intro{margin:0 0 16px;font-size:.9375rem;line-height:1.4;color:var(--il-muted)}
+    .uc-controls{display:flex;gap:8px;margin:0 0 16px}
+    .uc-btn{font:inherit;font-size:.8125rem;font-weight:600;color:var(--il-ink);background:#fff;border:1.5px solid var(--il-border);border-radius:5px;padding:7px 14px;cursor:pointer}
+    .uc-btn:hover{background:var(--il-bg)}
+    .uc-btn:focus-visible,.uc-sum:focus-visible{outline:3px solid var(--il-ink);outline-offset:2px}
+    .uc-item{background:#fff;border:1.5px solid var(--il-border);border-radius:8px;margin:0 0 10px}
+    .uc-item[open]{border-color:var(--il-ink)}
+    .uc-sum{list-style:none;cursor:pointer;padding:14px 48px 14px 16px;position:relative;border-radius:8px}
+    .uc-sum::-webkit-details-marker{display:none}
+    .uc-sum::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2px solid var(--il-ink);border-bottom:2px solid var(--il-ink);transform:translateY(-70%) rotate(45deg)}
+    .uc-item[open]>.uc-sum::after{transform:translateY(-30%) rotate(-135deg)}
+    .uc-name{display:block;font-size:1.0625rem;font-weight:700;line-height:1.3}
+    .uc-body{padding:2px 16px 16px;border-top:1.5px solid var(--il-border)}
+    .uc-h{margin:16px 0 6px;font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--il-muted)}
+    .uc-list{margin:0;padding-left:1.1rem;font-size:.9375rem;line-height:1.4}
+    .uc-list li{margin:0 0 4px}
+    .uc-why{margin:0;padding-left:12px;border-left:4px solid var(--il-accent);font-size:.9375rem;line-height:1.4}
+    .uc-foot{margin:20px 0 0;font-size:.8125rem;color:var(--il-muted)}
+    </style>
+    <div class="uc" id="uc-framework">
+      <h3 class="uc-title">Use case content framework: an extract</h3>
+      <p class="uc-intro">Ten use cases, each named in plain language for small business owners, with value snippets and the reasoning behind the wording. Select one to see its content.</p>
+      <div class="uc-controls">
+        <button type="button" class="uc-btn" data-uc="expand">Expand all</button>
+        <button type="button" class="uc-btn" data-uc="collapse">Collapse all</button>
+      </div>
+
+      <details class="uc-item">
+          <summary class="uc-sum"><span class="uc-name">Organize and track contacts</span></summary>
+          <div class="uc-body">
+            <h4 class="uc-h">Value snippets</h4>
+            <ul class="uc-list">
+              <li>Organize, track, and manage your contacts in one place.</li>
+              <li>See important information about a contact at a glance.</li>
+              <li>Track everything about your contacts’ sales, marketing, website, and support interactions with you.</li>
+              <li>Automatically sort contacts into lists to organize your sales and marketing activities.</li>
+            </ul>
+            <h4 class="uc-h">So you can…</h4>
+            <ul class="uc-list">
+              <li>Save time and focus on the things that matter to your business.</li>
+              <li>Easily find and use customer information.</li>
+              <li>Build better customer relationships.</li>
+            </ul>
+            <h4 class="uc-h">Why it’s worded this way</h4>
+            <p class="uc-why">Early stage businesses are more likely to resonate with the basics than the problems of “unifying” many systems.</p>
+          </div>
+        </details>
+
+      <details class="uc-item">
+          <summary class="uc-sum"><span class="uc-name">Generate marketing content</span></summary>
+          <div class="uc-body">
+            <h4 class="uc-h">Value snippets</h4>
+            <ul class="uc-list">
+              <li>AI-powered content marketing helps you create and manage content quickly, at scale.</li>
+              <li>Generate text and images for your website and marketing in seconds using HubSpot AI.</li>
+            </ul>
+            <h4 class="uc-h">So you can…</h4>
+            <ul class="uc-list">
+              <li>Save time and money.</li>
+              <li>Spend less time creating and more time being creative.</li>
+            </ul>
+            <h4 class="uc-h">Why it’s worded this way</h4>
+            <p class="uc-why">The key benefits are about using AI to scale content work, so this name calls out the type of content people will generate.</p>
+          </div>
+        </details>
+
+      <details class="uc-item">
+          <summary class="uc-sum"><span class="uc-name">Build websites and landing pages</span></summary>
+          <div class="uc-body">
+            <h4 class="uc-h">Value snippets</h4>
+            <ul class="uc-list">
+              <li>Build a professional-looking website in minutes with HubSpot AI, get started with a simple text prompt.</li>
+            </ul>
+            <h4 class="uc-h">So you can…</h4>
+            <ul class="uc-list">
+              <li>Save time and money.</li>
+              <li>Create a great impression on leads and customers.</li>
+            </ul>
+            <h4 class="uc-h">Why it’s worded this way</h4>
+            <p class="uc-why">These features offer significant value to this audience, so it helps to be specific about the website content people can create.</p>
+          </div>
+        </details>
+
+      <details class="uc-item">
+          <summary class="uc-sum"><span class="uc-name">Attract and convert customers</span></summary>
+          <div class="uc-body">
+            <h4 class="uc-h">Value snippets</h4>
+            <ul class="uc-list">
+              <li>Attract and capture leads with professional-looking landing pages to convert website visitors.</li>
+              <li>Collect and analyze valuable customer data to build high-performing marketing campaigns.</li>
+              <li>Personalize your customer journey by automating follow-ups when leads see your ads or fill out your forms.</li>
+            </ul>
+            <h4 class="uc-h">So you can…</h4>
+            <ul class="uc-list">
+              <li>Create a great impression on potential customers.</li>
+              <li>Never miss an opportunity to capture a new customer.</li>
+            </ul>
+            <h4 class="uc-h">Why it’s worded this way</h4>
+            <p class="uc-why">“Attract” is a foundational term of our Flywheel, a tried-and-tested way to introduce small business owners to inbound marketing. “Convert” is how this use case delivers value.</p>
+          </div>
+        </details>
+
+      <details class="uc-item">
+          <summary class="uc-sum"><span class="uc-name">Optimize email marketing</span></summary>
+          <div class="uc-body">
+            <h4 class="uc-h">Value snippets</h4>
+            <ul class="uc-list">
+              <li>Target the right leads at the right time by automatically segmenting your audience.</li>
+              <li>Send relevant emails when they will have the most impact, based on your contacts’ activity, using email automation.</li>
+            </ul>
+            <h4 class="uc-h">So you can…</h4>
+            <ul class="uc-list">
+              <li>Run your business more efficiently and reliably.</li>
+              <li>Save time and focus on the things that matter to your business.</li>
+            </ul>
+            <h4 class="uc-h">Why it’s worded this way</h4>
+            <p class="uc-why">At Free and Starter level, the feature set is mostly about email marketing. Focusing on “optimize” reflects that many small business owners already have some email marketing in place, and that HubSpot can help to level up.</p>
+          </div>
+        </details>
+
+      <details class="uc-item">
+          <summary class="uc-sum"><span class="uc-name">Get paid faster</span></summary>
+          <div class="uc-body">
+            <h4 class="uc-h">Value snippets</h4>
+            <ul class="uc-list">
+              <li>Get paid in the ways that suit you and your customers best – send a link or invoice in seconds.</li>
+              <li>Be sure you’re getting paid on time by automating payments with subscriptions.</li>
+            </ul>
+            <h4 class="uc-h">So you can…</h4>
+            <ul class="uc-list">
+              <li>Spend less time managing and chasing payments.</li>
+              <li>Be confident about your income and cashflow.</li>
+            </ul>
+            <h4 class="uc-h">Why it’s worded this way</h4>
+            <p class="uc-why">“Get paid faster” frames this use case from the business owner’s perspective, emphasizing the benefit.</p>
+          </div>
+        </details>
+
+      <details class="uc-item">
+          <summary class="uc-sum"><span class="uc-name">Simplify customer billing</span></summary>
+          <div class="uc-body">
+            <h4 class="uc-h">Value snippets</h4>
+            <ul class="uc-list">
+              <li>Generate professional-looking invoices and quotes quickly and consistently using your product library.</li>
+              <li>Send payment links with your invoices so that you can get paid through your website.</li>
+            </ul>
+            <h4 class="uc-h">Why it’s worded this way</h4>
+            <p class="uc-why">Some small businesses use traditional billing and payment methods, or other tools. Simplicity is HubSpot’s main advantage here.</p>
+          </div>
+        </details>
+
+      <details class="uc-item">
+          <summary class="uc-sum"><span class="uc-name">Develop promising leads</span></summary>
+          <div class="uc-body">
+            <h4 class="uc-h">Value snippets</h4>
+            <ul class="uc-list">
+              <li>Organize, track, and automatically update information about leads in one place, so that you never miss a follow-up.</li>
+              <li>Send faster, better emails with tracking, templates, and productivity tools right inside your inbox.</li>
+              <li>Connect your calendar and let contacts book a meeting time that works for both of you.</li>
+            </ul>
+            <h4 class="uc-h">So you can…</h4>
+            <ul class="uc-list">
+              <li>Never miss a follow-up.</li>
+              <li>Be more productive.</li>
+            </ul>
+            <h4 class="uc-h">Why it’s worded this way</h4>
+            <p class="uc-why">Small business owners may not be familiar with the concept of a lead or deal pipeline. “Develop promising leads” explains the use case in terms of the activity they’re doing.</p>
+          </div>
+        </details>
+
+      <details class="uc-item">
+          <summary class="uc-sum"><span class="uc-name">Close more deals</span></summary>
+          <div class="uc-body">
+            <h4 class="uc-h">Value snippets</h4>
+            <ul class="uc-list">
+              <li>Keep track of deals using pipelines that match the way your business works – never lose track of a sale again.</li>
+              <li>Get the best results and improve your customer experience by tracking and analyzing your sales performance.</li>
+              <li>Forecast and hit your goals with a reports dashboard.</li>
+            </ul>
+            <h4 class="uc-h">So you can…</h4>
+            <ul class="uc-list">
+              <li>Keep track of your priorities.</li>
+              <li>Keep on top of your most promising deals.</li>
+            </ul>
+            <h4 class="uc-h">Why it’s worded this way</h4>
+            <p class="uc-why">A deals pipeline is seen as a basic requirement, so this snippet emphasizes that HubSpot will help you do it better and close “more” deals.</p>
+          </div>
+        </details>
+
+      <details class="uc-item">
+          <summary class="uc-sum"><span class="uc-name">Manage customer relationships</span></summary>
+          <div class="uc-body">
+            <h4 class="uc-h">Value snippets</h4>
+            <ul class="uc-list">
+              <li>Support your customers by letting HubSpot assign, organize, and prioritize customer support tickets for your team, all tracked in a central location.</li>
+              <li>Quickly respond to customers with live chat, or use AI chatbots to solve problems before sending visitors to your team.</li>
+            </ul>
+            <h4 class="uc-h">So you can…</h4>
+            <ul class="uc-list">
+              <li>Build better relationships with your customers.</li>
+              <li>Offer a great customer experience.</li>
+            </ul>
+            <h4 class="uc-h">Why it’s worded this way</h4>
+            <p class="uc-why">Usability testing showed that small business owners are more likely to see support through the lens of managing existing customers.</p>
+          </div>
+        </details>
+
+      <p class="uc-foot">Extract from the use case content framework. Snippets shown are for Free plans.</p>
+    </div>
+    <script>
+    (function(){
+      var root=document.getElementById("uc-framework");
+      if(!root)return;
+      root.addEventListener("click",function(e){
+        var b=e.target.closest("[data-uc]");
+        if(!b)return;
+        var open=b.getAttribute("data-uc")==="expand";
+        root.querySelectorAll("details").forEach(function(d){d.open=open;});
+      });
+    })();
+    </script>
+    </figure>
+    <figure class="tq tq--aside">
+      <blockquote><p>“You worked across a massive spread of stakeholders in Growth and across product lines to develop clear, compelling value props for all of HubSpot’s use cases to ensure we speak to customers in the best and most consistent ways everywhere.”</p></blockquote>
+      <figcaption>
+        <strong>My manager at HubSpot</strong>
+        <span class="tq-ctx">2024 review</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="what-i-learned" aria-labelledby="h-learned">
+    <h2 class="section-title" id="h-learned">What I learned</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Find the most impactful part of the journey.</strong> Combining the goal and the template created a moment that unlocked the rest of the flow. It came from usability testing a mid-redesign version, which showed the value of testing before everything is perfect.</li>
+        <li><strong>People want a human-feeling, goal-centred sign-up.</strong> Playing back what people told us, and explaining why we were asking, was how we built momentum.</li>
+        <li><strong>Give teams clear language to use and reuse across journeys.</strong> The use cases framework meant sign-up, the website and onboarding described the same jobs in the same words.</li>
+      </ul>
+      <p><strong>What I'd do differently.</strong> We went through 17 versions, which was too many. I took updates to critique too often and let the design change course before putting it in front of users. Next time I'd take bolder, more opinionated swings between rounds of critique.</p>
+    </div>
+  </section>
+
+  <section class="section" id="related-work" aria-labelledby="h-related">
+    <h2 class="section-title" id="h-related">Related work</h2>
+    <div class="prose">
+      <ul>
+        <li><a href="growth-onboarding-and-self-serve-help.html"><strong>Getting new users to value: guided tours, empty states and in-product help</strong></a>: guided tours, the help tool, microapp journeys and growth experiments.</li>
+        <li><a href="ai-agents-concepts-names-and-structure.html"><strong>Designing HubSpot's first AI agent builder in words people trust</strong></a>: concepts, names and structure for HubSpot's first AI agent builder.</li>
+        <li><a href="trim.html"><strong>Taking Trim, a content analytics product, from concept to market</strong></a>: an earlier product I took from concept to market, including its sign-up and onboarding.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <p class="footer-note">Kieran Forde · Staff Content Designer · <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+</footer>
+
+<script src="toc.js" defer></script>
+<script src="feedback.js" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script src="scroll-depth.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="quotes.js" defer></script>
+</body>
+</html>

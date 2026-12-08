@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a finished guideline page works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cutive&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1C2B3A;--accent:#B07846;--accent-text:#85552A;--tint:#F6EDE3;--cream:#F7F4EF;--text:#141414;--muted:#4A5763;--line:#D9D2C7}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream)}
+body{font:400 16px/1.5 "Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);padding:16px}
+.wrap{max-width:920px;margin:0 auto}
+h2{font:400 26px/1.25 Cutive,Georgia,serif;color:var(--navy);margin:0 0 6px}
+h3{font:400 18px/1.3 Cutive,Georgia,serif;color:var(--navy);margin:0 0 6px}
+p{margin:0}
+.grid{margin-top:14px}
+.row{display:grid;grid-template-columns:3fr 2fr;column-gap:18px}
+.row:first-child .sec{border-top:1px solid var(--line);border-radius:8px 8px 0 0}
+.row:last-child .sec{border-bottom:1px solid var(--line);border-radius:0 0 8px 8px}
+.sec{background:#fff;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:16px 18px 18px}
+.sec h3{margin:0 0 10px}
+.bar{display:block;height:8px;border-radius:4px;background:#DDD8CF;margin:0 0 8px}
+.pill{display:inline-block;width:64px;height:15px;border-radius:4px;background:var(--tint);border:1px solid var(--accent);vertical-align:middle}
+.h4{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 7px}
+.sub{display:flex;align-items:center;gap:8px;margin-top:12px}.sub .bar{margin:0}
+.optgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{background:#EFEBE4;border-radius:6px;padding:10px;font-size:13px;font-weight:500;color:var(--muted)}.opt .g{display:flex;gap:4px;height:34px;margin-bottom:8px}.opt .g.v{flex-direction:column}.opt .g i{flex:1;background:#C9C3B8;border-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:3px 12px;border-radius:999px;background:var(--tint);border:1px solid var(--accent);font-size:13px;font-weight:500;color:var(--accent-text)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.tiles i,.tile{display:block;height:48px;background:#EFEBE4;border-radius:6px}
+.diagram{position:relative;height:84px;background:#EFEBE4;border-radius:6px;margin-bottom:10px}
+.comp{position:absolute;left:18%;right:18%;top:30%;bottom:30%;background:#fff;border:1px solid var(--line);border-radius:6px}
+.pin{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--navy);color:#fff;font:500 11px/18px "Atkinson Hyperlegible Next",Arial,sans-serif;text-align:center}
+.legend{margin:0;padding:0 0 0 18px;font-size:12px;color:var(--muted)}.legend .bar{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+th{text-align:left;font-weight:700;color:var(--muted);padding:0 8px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:8px 8px 8px 0;border-bottom:1px solid #EEE9E1;vertical-align:middle}td .bar{margin:0}
+.use{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;color:var(--text)}.use .pill{width:44px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.do,.dont{font-size:13px;font-weight:700;margin:8px 0 7px}.do{color:#1F6B45}.dont{color:#A3312A}
+.note{padding:16px 4px 16px 12px;border-left:4px solid var(--accent);margin:10px 0;align-self:start}
+.note.none{border:0;margin:0;padding:0}
+.stack .sec+.sec{border-top:0;border-radius:0}.stack .sec{border-radius:0}.stack{align-self:stretch}
+.nt{font-weight:700;color:var(--navy);margin-bottom:3px}
+.note p:last-child{font-size:15px;color:var(--muted)}
+@media (max-width:620px){.row{grid-template-columns:1fr}.sec{border-bottom:0}.note{background:#fff;margin:0;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 18px 16px;}.note .nt{padding-left:10px;border-left:4px solid var(--accent)}.note p:last-child{padding-left:14px}.note.none{display:none}.row:last-child .sec{border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h2>How a finished guideline page works</h2><p>Every component page uses the same structure, for people and agents.</p><div class="grid"><div class="row"><div class="sec"><h3>Overview</h3><div class="wf" aria-hidden="true"><i class="bar " style="width:96%"></i><i class="bar " style="width:88%"></i><i class="bar " style="width:54%"></i></div></div><div class="note"><p class="nt">Same headings, same order</p><p>Every component page follows this structure, so people and agents know where to find what they need.</p></div></div><div class="row"><div class="sec"><h3>Anatomy</h3><div class="wf" aria-hidden="true"><div class="diagram" aria-hidden="true"><i class="comp"></i><b class="pin" style="left:14%;top:22%">1</b><b class="pin" style="left:44%;top:22%">2</b><b class="pin" style="left:74%;top:68%">3</b></div><ol class="legend" aria-hidden="true"><li><i class="bar " style="width:62%"></i></li><li><i class="bar " style="width:78%"></i></li><li><i class="bar " style="width:50%"></i></li></ol></div></div><div class="note"><p class="nt">Everything important is machine-readable</p><p>Each part of the diagram is also described in words, so it's accessible for people and agents.</p></div></div><div class="row"><div class="sec"><h3>Options</h3><div class="wf" aria-hidden="true"><p class="h4">Orientation</p><div class="optgrid"><div class="opt"><div class="g v"><i></i><i></i><i></i></div>Vertical</div><div class="opt"><div class="g"><i></i><i></i><i></i></div>Horizontal</div></div><p class="h4">Size</p><div class="chips"><span class="chip">Small</span><span class="chip">Medium</span><span class="chip">Large</span></div></div></div><div class="note"><p class="nt">Helping builders make decisions</p><p>Showing everything the component can do, to help steer good decision making.</p></div></div><div class="row"><div class="sec"><h3>Behaviours</h3><div class="wf" aria-hidden="true"><p class="h4">States</p><i class="bar " style="width:82%"></i><i class="bar " style="width:70%"></i><p class="h4">Responsiveness</p><i class="bar " style="width:88%"></i><i class="bar " style="width:46%"></i><p class="h4">Edge cases</p><i class="bar " style="width:76%"></i><i class="bar " style="width:60%"></i></div></div><div class="note"><p class="nt">Sections that make sense alone</p><p>People jump to the section they need, and agents may read one section alone, so everything is self-contained.</p></div></div><div class="row"><div class="sec"><h3>When to use</h3><div class="wf" aria-hidden="true"><table><thead><tr><th>Situation</th><th>Recommendation</th></tr></thead><tbody><tr><td><i class="bar " style="width:86%"></i></td><td><span class="use">Use <i class="pill"></i></span></td></tr><tr><td><i class="bar " style="width:72%"></i></td><td><span class="use">Use <i class="pill"></i> instead</span></td></tr><tr><td><i class="bar " style="width:92%"></i></td><td><span class="use">Use <i class="pill"></i> instead</span></td></tr></tbody></table></div></div><div class="note"><p class="nt">Explicit rules</p><p>Each situation gets a direct recommendation, naming the component to use instead, so nobody has to guess.</p></div></div><div class="row"><div class="sec"><h3>How to use</h3><div class="wf" aria-hidden="true"><div class="pair"><div><i class="tile"></i><p class="do"><span aria-hidden="true">✓</span> Do</p><i class="bar " style="width:90%"></i><i class="bar " style="width:62%"></i></div><div><i class="tile"></i><p class="dont"><span aria-hidden="true">✕</span> Don't</p><i class="bar " style="width:84%"></i><i class="bar " style="width:70%"></i></div></div></div></div><div class="note"><p class="nt">Written examples</p><p>Do and don't pairs show people what good looks like, and give agents a clear pattern to copy.</p></div></div><div class="row"><div class="stack"><div class="sec"><h3>Accessibility</h3><div class="wf" aria-hidden="true"><i class="bar " style="width:92%"></i><i class="bar " style="width:66%"></i></div></div><div class="sec"><h3>Content</h3><div class="wf" aria-hidden="true"><i class="bar " style="width:92%"></i><i class="bar " style="width:66%"></i></div></div></div><div class="note"><p class="nt">Considered as a whole</p><p>Content and technical accessibility guidance are built into every component page, so each component is considered holistically.</p></div></div><div class="row"><div class="sec"><h3>Related components</h3><div class="wf" aria-hidden="true"><i class="bar " style="width:80%"></i><i class="bar " style="width:58%"></i></div></div><div class="note none"></div></div></div>
+</div>
+</body>
+</html>
