@@ -1,6 +1,6 @@
 # Kieran Forde: content design portfolio
 
-Live site: https://kieran-forde.vercel.app
+This is the source of my live portfolio: https://kieran-forde.vercel.app
 
 A small static site. There is no build step: every page is a plain HTML file with its own styles.
 
