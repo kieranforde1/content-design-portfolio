@@ -206,6 +206,15 @@
     .chart th { color: var(--soft); }
     @media (max-width: 720px) { .chart-y, .chart-plot { height: 180px; } .chart-bars .lbl { font-size: 11px; } }
     @media (prefers-reduced-motion: reduce) { .chart-bars .col, .chart-tip { transition: none; } }
+
+    /* Embedded skill tester: framed and labelled so it reads as a separate tool */
+    .embed { margin: 28px 0 8px; border: 1.5px solid #D9D2C3; border-radius: 14px; overflow: hidden; background: #F8F5EE; }
+    .embed-bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 10px 16px; background: #fff; border-bottom: 1.5px solid #D9D2C3; font-size: 14px; }
+    .embed-tag { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--soft); }
+    .embed-label { color: var(--ink); font-weight: 500; flex: 1; min-width: 12em; }
+    .embed-bar a { color: var(--ink); text-underline-offset: 3px; }
+    .embed-frame { display: block; width: 100%; height: 640px; border: 0; padding: 16px 12px; box-sizing: border-box; background: #F8F5EE; }
+    @media (max-width: 720px) { .embed-frame { height: 1150px; padding: 12px 8px; } }
   </style>
   <link rel="stylesheet" href="site.css" />
   <link rel="stylesheet" href="quotes.css" />
@@ -284,21 +293,19 @@
         <p class="chart-title" id="chart-title">Comments about terminology problems, per 1,000 customer responses</p>
         <p class="chart-sub">By quarter, 2023 to early 2026. Values are approximate. Hover over or select a bar to see its quarter and value.</p>
       </figcaption>
-      <p class="sr-only">Bar chart of comments mentioning terminology problems for each 1,000 customer responses, by quarter from 2023 Q1 to 2026 Q1. The rate rises from about 12 to a peak of about 58 in 2025 Q3, then falls to about 19 by 2026 Q1. Markers show the Lists to Segments rename in September 2025 and the start of my manual pilot in late 2025.</p>
+      <p class="sr-only">Bar chart of comments mentioning terminology problems for each 1,000 customer responses, by quarter from 2023 Q1 to 2026 Q1. The rate rises from about 12 to a peak of about 58 in 2025 Q3, then falls to about 19 by 2026 Q1. A marker shows the start of my manual pilot in late 2025.</p>
       <div class="chart-area">
         <div class="chart-y" aria-hidden="true"><span style="bottom:0.0000%">0</span><span style="bottom:33.3333%">20</span><span style="bottom:66.6667%">40</span><span style="bottom:100.0000%">60</span></div>
         <div class="chart-plot">
           <span class="chart-grid" style="bottom:33.3333%"></span><span class="chart-grid" style="bottom:66.6667%"></span><span class="chart-grid" style="bottom:100.0000%"></span>
-          <span class="chart-mark" style="left:calc(10.5/13*100%)" aria-hidden="true"><b>1</b></span>
-          <span class="chart-mark" style="left:calc(11.5/13*100%)" aria-hidden="true"><b>2</b></span>
-          <div class="chart-bars" role="group" aria-label="Quarterly values"><button type="button" style="--v:12" data-q="2023 Q1" data-v="12" data-note="" aria-label="2023 Q1: about 12 per 1,000 responses."><span class="col"></span><span class="lbl" aria-hidden="true">12</span></button><button type="button" style="--v:10" data-q="2023 Q2" data-v="10" data-note="" aria-label="2023 Q2: about 10 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:22" data-q="2023 Q3" data-v="22" data-note="" aria-label="2023 Q3: about 22 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:16" data-q="2023 Q4" data-v="16" data-note="" aria-label="2023 Q4: about 16 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:15" data-q="2024 Q1" data-v="15" data-note="" aria-label="2024 Q1: about 15 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:22" data-q="2024 Q2" data-v="22" data-note="" aria-label="2024 Q2: about 22 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:29" data-q="2024 Q3" data-v="29" data-note="" aria-label="2024 Q3: about 29 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:29" data-q="2024 Q4" data-v="29" data-note="" aria-label="2024 Q4: about 29 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:23" data-q="2025 Q1" data-v="23" data-note="" aria-label="2025 Q1: about 23 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:31" data-q="2025 Q2" data-v="31" data-note="" aria-label="2025 Q2: about 31 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:58" data-q="2025 Q3" data-v="58" data-note="Lists renamed Segments (September 2025)" aria-label="2025 Q3: about 58 per 1,000 responses. Lists renamed Segments (September 2025)."><span class="col"></span><span class="lbl" aria-hidden="true">58</span></button><button type="button" style="--v:48" data-q="2025 Q4" data-v="48" data-note="My manual pilot starts (late 2025)" aria-label="2025 Q4: about 48 per 1,000 responses. My manual pilot starts (late 2025)."><span class="col"></span></button><button type="button" style="--v:19" data-q="2026 Q1" data-v="19" data-note="" aria-label="2026 Q1: about 19 per 1,000 responses."><span class="col"></span><span class="lbl" aria-hidden="true">19</span></button></div>
+          <span class="chart-mark" style="left:calc(11.5/13*100%)" aria-hidden="true"><b>1</b></span>
+          <div class="chart-bars" role="group" aria-label="Quarterly values"><button type="button" style="--v:12" data-q="2023 Q1" data-v="12" data-note="" aria-label="2023 Q1: about 12 per 1,000 responses."><span class="col"></span><span class="lbl" aria-hidden="true">12</span></button><button type="button" style="--v:10" data-q="2023 Q2" data-v="10" data-note="" aria-label="2023 Q2: about 10 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:22" data-q="2023 Q3" data-v="22" data-note="" aria-label="2023 Q3: about 22 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:16" data-q="2023 Q4" data-v="16" data-note="" aria-label="2023 Q4: about 16 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:15" data-q="2024 Q1" data-v="15" data-note="" aria-label="2024 Q1: about 15 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:22" data-q="2024 Q2" data-v="22" data-note="" aria-label="2024 Q2: about 22 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:29" data-q="2024 Q3" data-v="29" data-note="" aria-label="2024 Q3: about 29 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:29" data-q="2024 Q4" data-v="29" data-note="" aria-label="2024 Q4: about 29 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:23" data-q="2025 Q1" data-v="23" data-note="" aria-label="2025 Q1: about 23 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:31" data-q="2025 Q2" data-v="31" data-note="" aria-label="2025 Q2: about 31 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:58" data-q="2025 Q3" data-v="58" data-note="" aria-label="2025 Q3: about 58 per 1,000 responses."><span class="col"></span><span class="lbl" aria-hidden="true">58</span></button><button type="button" style="--v:48" data-q="2025 Q4" data-v="48" data-note="My manual pilot starts (late 2025)" aria-label="2025 Q4: about 48 per 1,000 responses. My manual pilot starts (late 2025)."><span class="col"></span></button><button type="button" style="--v:19" data-q="2026 Q1" data-v="19" data-note="" aria-label="2026 Q1: about 19 per 1,000 responses."><span class="col"></span><span class="lbl" aria-hidden="true">19</span></button></div>
           <div class="chart-tip" aria-hidden="true"></div>
         </div>
         <div class="chart-x" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
       </div>
       <ol class="chart-key">
-        <li><b>1</b>Lists renamed Segments, September 2025</li>
-        <li><b>2</b>My manual pilot starts, late 2025</li>
+        <li><b>1</b>My manual pilot starts, late 2025</li>
       </ol>
       <details>
         <summary>Show the data as a table</summary>
@@ -338,7 +345,6 @@
     <h3 class="sub-title" id="skill-tester">When the tool I needed wasn't built, I built it</h3>
     <div class="prose">
       <p>As I was building and testing new Claude skills, I realised that I needed a way to check that my skills hit high, reliable standards. So I built a skill testing tool. It runs each prompt with and without the skill and records its reasoning, so a person can review whether the skill acted correctly. The rest of the team adopted this process as they built and tested more skills later on.</p>
-      <p><a class="demo-link" href="https://content-design-skills-tester.vercel.app/" target="_blank" rel="noopener noreferrer">Try a demo of the skill testing tool<span class="sr-only"> (opens in a new tab)</span></a></p>
       <figure class="tq tq--aside">
         <blockquote><p>“You vibe-coded AI tools that opened integration opportunities with Developer and Platform teams, going well beyond expectations. You’re not just using AI tools, you’re creating them for integration with engineering.”</p></blockquote>
         <figcaption>
@@ -347,6 +353,14 @@
         </figcaption>
       </figure>
     </div>
+    <figure class="embed" aria-labelledby="embed-label">
+      <div class="embed-bar">
+        <span class="embed-tag">Interactive demo</span>
+        <span id="embed-label" class="embed-label">The skill testing tool, running inside this page</span>
+        <a href="https://content-design-skills-tester.vercel.app/" target="_blank" rel="noopener noreferrer">Open in a new tab<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+      <iframe class="embed-frame" src="https://content-design-skills-tester.vercel.app/?embed=1" title="Skill testing tool: the same prompt written with and without a Claude skill" loading="lazy"></iframe>
+    </figure>
   </section>
 
   <section class="section" id="how-i-got-there" aria-labelledby="h-how">
@@ -452,6 +466,17 @@
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
   })();
+</script>
+<script>
+  // The skill tester posts its height, so the frame fits its content.
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://content-design-skills-tester.vercel.app') return;
+    var d = e.data;
+    if (!d || d.type !== 'skill-tester:height' || typeof d.height !== 'number') return;
+    var f = document.querySelector('.embed-frame');
+    var pad = f.offsetHeight - f.clientHeight + parseFloat(getComputedStyle(f).paddingTop) + parseFloat(getComputedStyle(f).paddingBottom);
+    f.style.height = Math.ceil(d.height + pad) + 'px';
+  });
 </script>
 <script src="toc.js" defer></script>
 <script src="feedback.js" defer></script>
