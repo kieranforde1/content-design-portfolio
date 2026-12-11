@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminology governance and AI tooling | Kieran Forde</title>
-  <meta name="description" content="An automated terminology governance tool built into engineering's production systems, with an AI agent and Claude skills on top, across a product organisation of 200+ teams. A content design case study." />
+  <meta name="description" content="With three content designers supporting 2,000+ product builders, I built terminology checks into engineering's systems, plus an AI agent and Claude skills. A content design case study." />
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kieran Forde" />
   <meta property="og:title" content="Terminology governance and AI tooling | Kieran Forde" />
-  <meta property="og:description" content="An automated terminology governance tool built into engineering's production systems, with an AI agent and Claude skills on top, across a product organisation of 200+ teams. A content design case study." />
+  <meta property="og:description" content="With three content designers supporting 2,000+ product builders, I built terminology checks into engineering's systems, plus an AI agent and Claude skills. A content design case study." />
   <meta property="og:url" content="https://kieran-forde.vercel.app/terminology-governance-and-ai-tooling.html" />
   <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -151,6 +151,61 @@
       .il-list--3 { grid-template-columns: 1fr; }
       .il-row { grid-template-columns: 1fr; gap: 8px; }
     }
+
+    /* System diagram */
+    .sysd { margin: 36px 0; display: grid; gap: 0; justify-items: center; font-size: 15px; line-height: 1.45; }
+    .sysd-box { width: 100%; max-width: 460px; background: #fff; border: 1px solid var(--faint); border-radius: 10px; padding: 14px 18px; text-align: center; }
+    .sysd-box b { display: block; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+    .sysd-box span { color: #4A4D51; }
+    .sysd-box small { display: block; margin-top: 6px; font-size: 13px; color: var(--soft); }
+    .sysd-link { display: flex; flex-direction: column; align-items: center; padding: 6px 0; color: var(--soft); font-size: 13px; }
+    .sysd-link::before { content: ""; width: 1px; height: 18px; background: #C9C5BE; }
+    .sysd-link::after { content: ""; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid #C9C5BE; }
+    .sysd-link span { padding: 4px 0; }
+    .sysd-mine { width: 100%; border: 1px dashed #C9C5BE; border-radius: 14px; padding: 14px; }
+    .sysd-mine > p { text-align: center; font-size: 13px; color: var(--soft); margin: 0 0 10px; }
+    .sysd-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .sysd-tools .sysd-box { max-width: none; padding: 12px 12px; font-size: 14px; }
+    @media (max-width: 720px) { .sysd-tools { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 420px) { .sysd-tools { grid-template-columns: 1fr; } }
+
+    /* Complaints chart */
+    .chart { margin: 32px 0 36px; }
+    .chart-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+    .chart-sub { font-size: 14px; color: var(--soft); margin-bottom: 18px; }
+    .chart-area { position: relative; display: grid; grid-template-columns: 28px 1fr; column-gap: 8px; }
+    .chart-y { position: relative; height: 220px; font-family: var(--font-mono); font-size: 12px; color: var(--soft); }
+    .chart-y span { position: absolute; right: 0; transform: translateY(50%); }
+    .chart-plot { position: relative; height: 220px; border-bottom: 1px solid #CFCBC4; }
+    .chart-area { padding-top: 26px; }
+    .chart-grid { position: absolute; left: 0; right: 0; height: 1px; background: #EDEAE5; }
+    .chart-bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(13, 1fr); }
+    .chart-bars button { position: relative; appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: default; display: flex; align-items: flex-end; justify-content: center; height: 100%; font: inherit; }
+    .chart-bars .col { width: min(24px, 62%); height: calc(var(--v) / 60 * 100%); background: #3B6EA8; border-radius: 4px 4px 0 0; transition: opacity .15s; }
+    .chart-bars:hover .col, .chart-bars:focus-within .col { opacity: .45; }
+    .chart-bars button:hover .col, .chart-bars button:focus-visible .col { opacity: 1; }
+    .chart-bars button:focus-visible { outline: 2px solid var(--flag); outline-offset: 2px; border-radius: 4px; }
+    .chart-bars .lbl { position: absolute; bottom: calc(var(--v) / 60 * 100% + 4px); left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--ink); pointer-events: none; }
+    .chart-mark { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed var(--soft); pointer-events: none; }
+    .chart-mark { top: -26px; }
+    .chart-mark b { position: absolute; top: -3px; left: 0; transform: translateX(-50%); background: var(--paper); padding: 0 3px; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--soft); }
+    .chart-x { grid-column: 2; display: grid; grid-template-columns: repeat(13, 1fr); font-family: var(--font-mono); font-size: 12px; color: var(--soft); padding-top: 6px; }
+    .chart-x span { grid-column: span 4; }
+    .chart-x span:last-child { grid-column: span 1; }
+    .chart-tip { position: absolute; z-index: 3; pointer-events: none; background: #fff; border: 1px solid var(--faint); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.08); padding: 8px 12px; font-size: 13px; line-height: 1.4; white-space: nowrap; transform: translate(-50%, -100%); opacity: 0; transition: opacity .12s; }
+    .chart-tip.on { opacity: 1; }
+    .chart-tip strong { display: block; font-size: 15px; font-weight: 500; color: var(--ink); }
+    .chart-tip span { color: var(--soft); }
+    .chart-key { list-style: none; margin: 14px 0 0; padding: 0; font-size: 14px; color: var(--soft); }
+    .chart-key li { margin: 2px 0; }
+    .chart-key b { font-family: var(--font-mono); font-weight: 400; color: var(--ink); margin-right: 6px; }
+    .chart details { margin-top: 10px; font-size: 14px; color: var(--soft); }
+    .chart summary { cursor: pointer; width: max-content; }
+    .chart table { margin-top: 10px; border-collapse: collapse; font-size: 14px; color: var(--ink); }
+    .chart th, .chart td { text-align: left; padding: 4px 18px 4px 0; border-bottom: 1px solid var(--faint); font-weight: 400; }
+    .chart th { color: var(--soft); }
+    @media (max-width: 720px) { .chart-y, .chart-plot { height: 180px; } .chart-bars .lbl { font-size: 11px; } }
+    @media (prefers-reduced-motion: reduce) { .chart-bars .col, .chart-tip { transition: none; } }
   </style>
   <link rel="stylesheet" href="site.css" />
   <link rel="stylesheet" href="quotes.css" />
@@ -173,9 +228,11 @@
   <div class="hero-inner">
     <p class="hero-breadcrumb"><a href="index.html">Selected work</a> · Terminology and AI tooling</p>
     <h1 class="hero-title">Building terminology governance and AI tooling for 200+ product teams</h1>
-    <p class="hero-subtitle">I built an automated terminology governance tool and worked with engineering to integrate it into HubSpot's production systems, making content checks an unavoidable part of product updates. I then built an AI agent and Claude skills on top of it, so anyone at HubSpot can check their own work.</p>
+    <p class="hero-subtitle">With just three content designers supporting 2,000+ product builders, content standards depended on people remembering to follow guidance. This wasn’t happening reliably, so I built the tooling that makes good content unavoidable: terminology checks inside engineering's systems, an AI agent, pull request checks, and Claude skills, all drawing on one term database.</p>
     <dl class="hero-meta-row">
       <div class="meta-item"><dt class="meta-label">Role</dt><dd class="meta-value">Owner and content design lead</dd></div>
+      <div class="meta-item"><dt class="meta-label">Scope</dt><dd class="meta-value">A product organisation of 200+ teams and 2,000+ builders</dd></div>
+      <div class="meta-item"><dt class="meta-label">Worked with</dt><dd class="meta-value">A backend engineer, DevEx engineers, product owners, and content design colleagues</dd></div>
       <div class="meta-item"><dt class="meta-label">Tools</dt><dd class="meta-value">Lovable, Claude, Claude Code, Cursor, Supabase, GitHub</dd></div>
     </dl>
   </div>
@@ -186,158 +243,101 @@
   <section class="section" id="at-a-glance" aria-labelledby="h-glance">
     <h2 class="section-title" id="h-glance">At a glance</h2>
     <div class="prose glance">
-      <p><strong>The problem.</strong> The same word meant different things in different parts of the product, and no one could find the inconsistencies across 200+ teams' code, let alone fix them.</p>
-      <p><strong>What I did.</strong> Built a terminology checker prototype, then led work with engineering to make it production tooling that finds and fixes incorrect terms in code. I then built an AI agent and Claude skills on top of the same services.</p>
-      <p><strong>The result.</strong> A full scan flagged over 10,000 instances of incorrect terms across all product code. I ran a manual pilot that fixed 500+ issues in 2 weeks. Teams could then set up automated content checks on their pull requests to stop any bad terminology being added to the product, and use my AI agent to spot and fix problems already in the product.</p>
-      <p><a class="demo-link" href="https://terminology-prototype.vercel.app/" target="_blank" rel="noopener noreferrer">Try the demo version of my prototype.<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <p><strong>The problem.</strong> The same word meant different things across the product, and deprecated terms were still live years after they were retired. With three content designers, no one could find the inconsistencies across all that code, let alone fix them.</p>
+      <p><strong>What I built.</strong> A terminology governance service, built on engineering's infrastructure, with four tools on top of it. Pull request checks stop new problems. Weekly scans find existing ones. An AI agent proactively looks for fixes, and Claude skills let anyone generate content based on the right standards. I also led the replacement of a costly third-party term tool with our own term database.</p>
+      <p><strong>The result.</strong> The tooling flagged 10,000+ incorrect terms across all product code. My manual pilot got 500+ issues fixed in two weeks, and won the buy-in to build the checks into engineering's tools. The new term database ended a 3-year, $1M contract, saving about $330K a year.</p>
+      <p><a class="demo-link" href="https://terminology-prototype.vercel.app/" target="_blank" rel="noopener noreferrer">Try the prototype<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
-    <figure class="visual">
-      <img src="images/Terminology01.webp" width="1720" height="1493" loading="lazy" alt="Screenshot of the Terminology checker tool, showing issues found, a filter to navigate issues by product area, and a table showing terms flagged by the tool, with recommendations to fix them." />
+    <figure class="sysd" aria-label="Diagram of the terminology system">
+      <div class="sysd-box"><b>Term database</b><span>Approved and banned terms, audited so people can trust them</span></div>
+      <div class="sysd-link"><span>One source for every tool</span></div>
+      <div class="sysd-box"><b>Content-checking services</b><span>Check any text against the term database</span><small>Built by an engineering partner, from my requirements</small></div>
+      <div class="sysd-link"></div>
+      <div class="sysd-mine">
+        <p>I built these on top of the services</p>
+        <div class="sysd-tools">
+          <div class="sysd-box"><b>Pull request checks</b><span>Catch incorrect terms in code review, before customers see them</span></div>
+          <div class="sysd-box"><b>Codebase scans</b><span>Regular scans find incorrect terms already in product code</span></div>
+          <div class="sysd-box"><b>AI agent</b><span>Reviews a code change or repository and proposes the fix</span></div>
+          <div class="sysd-box"><b>Claude skills</b><span>Let people check their own work before it reaches review</span></div>
+        </div>
+      </div>
+      <div class="sysd-link"><span>Fixes arrive where people already work</span></div>
+      <div class="sysd-box"><b>Product teams</b><span>Engineers, designers and PMs across 200+ teams</span></div>
     </figure>
   </section>
 
   <section class="section" id="the-problem" aria-labelledby="h-problem">
-    <h2 class="section-title" id="h-problem">The problem</h2>
+    <h2 class="section-title" id="h-problem">Nobody could see the problem</h2>
     <div class="prose">
-      <p>In daily use, customers see the same word used for different things, and different words used for the same things. There were also hundreds of instances of old or deprecated terms being used. This made the product harder to understand, especially in new areas like AI, where customers were still building their mental model. There was a terminology database of approved and banned terms, but very few people working on the product referenced it.</p>
-    </div>
-
-    <figure class="embed">
-<figure class="il" style="margin:0 auto">
-<figcaption class="il-title">Example: Inconsistent labelling</figcaption>
-
-<section class="il-block" aria-labelledby="il-b1">
-<h3 class="il-block-title" id="il-b1">“Account” means different things in different places</h3>
-<ul class="il-list il-list--3">
-  <li>
-    <p class="il-where">Profile menu</p>
-    <div class="il-menu" role="group" aria-label="Example 1: profile menu">
+      <p>Deprecated terms were still live in product content in September 2026:</p>
       <ul>
-        <li class="is-word">Account</li>
-        <li>Notifications</li>
-        <li>Sign out</li>
+        <li><strong>“Breeze”:</strong> HubSpot stopped using this brand for anything except its AI assistant, but three months after the change, 482 mentions were still live.</li>
+        <li><strong>“HubSpot CRM”</strong> was rebranded “HubSpot customer platform” in 2023, yet there were still 221 mentions in live content strings.</li>
+        <li><strong>“HubSpot Sales”:</strong> 134 mentions of this brand that was dropped in 2017.</li>
       </ul>
+      <p>These are just the branded terms. My tool also detected complex words where a simpler option could be used, incorrect spelling and capitalisation, and words that didn’t meet our inclusivity or accessibility standards. Customers noticed these problems too. One survey response in December 2025 said: “You use the same language to discuss very different things and I'm so confused I want to scream.”</p>
+      <p>To see how widespread it was, I connected Claude Code to Snowflake and built a dashboard over 500K+ customer responses from multiple feedback sources and call recordings. Comments about terminology problems, per 1,000 responses, rose from about 12 in early 2023 to a peak of about 58 in Q3 2025. I started my manual pilot in late 2025.</p>
     </div>
-    <p class="il-means">Means your own login and settings</p>
-  </li>
-
-  <li>
-    <p class="il-where">Company record</p>
-    <div class="il-card" role="group" aria-label="Example 2: company record">
-      <h4 class="il-card-title">Account</h4>
-      <p class="il-card-name">Northwind Traders</p>
-      <span class="il-btn il-btn--solid" style="border-color:#9aa1ad">Edit</span>
-    </div>
-    <p class="il-means">Means a company you sell to</p>
-  </li>
-
-  <li>
-    <p class="il-where">Billing page</p>
-    <div class="il-menu il-menu--nav" role="group" aria-label="Example 3: billing menu">
-      <p class="il-menu-head">Billing</p>
-      <ul>
-        <li class="is-word">Account</li>
-        <li>Invoices</li>
-        <li>Payment methods</li>
-      </ul>
-    </div>
-    <p class="il-means">Means your subscription and invoices</p>
-  </li>
-</ul>
-</section>
-
-<section class="il-block" aria-labelledby="il-b2">
-<h3 class="il-block-title" id="il-b2">Different words, same thing</h3>
-<p class="il-intro">All three toolbars mean the same thing: everything is saved and there is nothing left to do. The buttons are identical. Only the label changes.</p>
-<ul class="il-list il-list--rows">
-  <li class="il-row">
-    <div class="il-bar" role="group" aria-label="Toolbar 1: says no unsaved changes">
-      <span class="il-status"><span aria-hidden="true">✓ </span>No unsaved changes</span>
-      <span class="il-spacer"></span>
-      <span class="il-btn">Preview</span>
-      <span class="il-btn il-btn--solid">Update</span>
-    </div>
-    <p class="il-means">Here, it says “No unsaved changes”.</p>
-  </li>
-
-  <li class="il-row">
-    <div class="il-bar" role="group" aria-label="Toolbar 2: says all changes saved">
-      <span class="il-status">All changes saved</span>
-      <span class="il-spacer"></span>
-      <span class="il-btn">Preview</span>
-      <span class="il-btn il-btn--solid">Update</span>
-    </div>
-    <p class="il-means">Here, it says “All changes saved”.</p>
-  </li>
-
-  <li class="il-row">
-    <div class="il-bar" role="group" aria-label="Toolbar 3: says saved">
-      <span class="il-status">Saved</span>
-      <span class="il-spacer"></span>
-      <span class="il-btn">Preview</span>
-      <span class="il-btn il-btn--solid">Update</span>
-    </div>
-    <p class="il-means">Here, it just says “Saved”.</p>
-  </li>
-</ul>
-</section>
-</figure>
+    <figure class="chart" aria-labelledby="chart-title">
+      <figcaption>
+        <p class="chart-title" id="chart-title">Comments about terminology problems, per 1,000 customer responses</p>
+        <p class="chart-sub">By quarter, 2023 to early 2026. Values are approximate. Hover over or select a bar to see its quarter and value.</p>
+      </figcaption>
+      <p class="sr-only">Bar chart of comments mentioning terminology problems for each 1,000 customer responses, by quarter from 2023 Q1 to 2026 Q1. The rate rises from about 12 to a peak of about 58 in 2025 Q3, then falls to about 19 by 2026 Q1. Markers show the Lists to Segments rename in September 2025 and the start of my manual pilot in late 2025.</p>
+      <div class="chart-area">
+        <div class="chart-y" aria-hidden="true"><span style="bottom:0.0000%">0</span><span style="bottom:33.3333%">20</span><span style="bottom:66.6667%">40</span><span style="bottom:100.0000%">60</span></div>
+        <div class="chart-plot">
+          <span class="chart-grid" style="bottom:33.3333%"></span><span class="chart-grid" style="bottom:66.6667%"></span><span class="chart-grid" style="bottom:100.0000%"></span>
+          <span class="chart-mark" style="left:calc(10.5/13*100%)" aria-hidden="true"><b>1</b></span>
+          <span class="chart-mark" style="left:calc(11.5/13*100%)" aria-hidden="true"><b>2</b></span>
+          <div class="chart-bars" role="group" aria-label="Quarterly values"><button type="button" style="--v:12" data-q="2023 Q1" data-v="12" data-note="" aria-label="2023 Q1: about 12 per 1,000 responses."><span class="col"></span><span class="lbl" aria-hidden="true">12</span></button><button type="button" style="--v:10" data-q="2023 Q2" data-v="10" data-note="" aria-label="2023 Q2: about 10 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:22" data-q="2023 Q3" data-v="22" data-note="" aria-label="2023 Q3: about 22 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:16" data-q="2023 Q4" data-v="16" data-note="" aria-label="2023 Q4: about 16 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:15" data-q="2024 Q1" data-v="15" data-note="" aria-label="2024 Q1: about 15 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:22" data-q="2024 Q2" data-v="22" data-note="" aria-label="2024 Q2: about 22 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:29" data-q="2024 Q3" data-v="29" data-note="" aria-label="2024 Q3: about 29 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:29" data-q="2024 Q4" data-v="29" data-note="" aria-label="2024 Q4: about 29 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:23" data-q="2025 Q1" data-v="23" data-note="" aria-label="2025 Q1: about 23 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:31" data-q="2025 Q2" data-v="31" data-note="" aria-label="2025 Q2: about 31 per 1,000 responses."><span class="col"></span></button><button type="button" style="--v:58" data-q="2025 Q3" data-v="58" data-note="Lists renamed Segments (September 2025)" aria-label="2025 Q3: about 58 per 1,000 responses. Lists renamed Segments (September 2025)."><span class="col"></span><span class="lbl" aria-hidden="true">58</span></button><button type="button" style="--v:48" data-q="2025 Q4" data-v="48" data-note="My manual pilot starts (late 2025)" aria-label="2025 Q4: about 48 per 1,000 responses. My manual pilot starts (late 2025)."><span class="col"></span></button><button type="button" style="--v:19" data-q="2026 Q1" data-v="19" data-note="" aria-label="2026 Q1: about 19 per 1,000 responses."><span class="col"></span><span class="lbl" aria-hidden="true">19</span></button></div>
+          <div class="chart-tip" aria-hidden="true"></div>
+        </div>
+        <div class="chart-x" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      </div>
+      <ol class="chart-key">
+        <li><b>1</b>Lists renamed Segments, September 2025</li>
+        <li><b>2</b>My manual pilot starts, late 2025</li>
+      </ol>
+      <details>
+        <summary>Show the data as a table</summary>
+        <table>
+          <thead><tr><th scope="col">Quarter</th><th scope="col">Comments per 1,000 responses (approx.)</th></tr></thead>
+          <tbody><tr><td>2023 Q1</td><td>12</td></tr><tr><td>2023 Q2</td><td>10</td></tr><tr><td>2023 Q3</td><td>22</td></tr><tr><td>2023 Q4</td><td>16</td></tr><tr><td>2024 Q1</td><td>15</td></tr><tr><td>2024 Q2</td><td>22</td></tr><tr><td>2024 Q3</td><td>29</td></tr><tr><td>2024 Q4</td><td>29</td></tr><tr><td>2025 Q1</td><td>23</td></tr><tr><td>2025 Q2</td><td>31</td></tr><tr><td>2025 Q3</td><td>58</td></tr><tr><td>2025 Q4</td><td>48</td></tr><tr><td>2026 Q1</td><td>19</td></tr></tbody>
+        </table>
+      </details>
     </figure>
+    <div class="prose">
+      <p>The guidance already existed, but few people used it. Only 29% of the 235 designers with access to the term tool were active in a month.</p>
+    </div>
+  </section>
+
+  <section class="section" id="the-idea" aria-labelledby="h-idea">
+    <h2 class="section-title" id="h-idea">The idea: make good content unavoidable</h2>
+    <div class="prose">
+      <p>I led a change to the content design team's strategy: to stop embedding with a few high-profile teams, and start building systems that lifted the baseline for everyone (2,000+ builders). Standards had to be built into the tools people already used, not siloed in guidance someone has to remember. That meant checks in code review, and a single source of truth that tools and AI could read.</p>
+    </div>
   </section>
 
   <section class="section" id="the-system" aria-labelledby="h-system">
-    <h2 class="section-title" id="h-system">The system: terminology checks built into engineering's tools</h2>
+    <h2 class="section-title" id="h-system">The system</h2>
     <div class="prose">
-      <p>After a detailed <a href="#discovery">discovery</a>, <a href="#prototype">prototyping</a>, and <a href="#manual-pilot">pilot phase</a>, I got buy-in to lead a programme to build my tooling into HubSpot’s engineering stack. I wrote the requirements and worked with a backend engineer, who built the backend services for terminology and content checking. That meant I could build a terminology agent, automated pull request checks, and regular codebase scans on top of them. I also tested the tool and managed the rollout. I also audited and improved the terminology database so the checker would run against a list people could trust.</p>
-      <p>The system detects issues, then creates pull requests that put fixes where engineers already work. Its first full scan flagged over 10,000 instances of incorrect terms across all product code.</p>
-      <p>Here are two examples of outdated terms the checker flagged, with the current term to use instead. They are illustrative: the rollout was still under way, so these fixes hadn’t been made yet.</p>
+      <p>There was already a term database that people could use to manually check words. I tidied up the data, added hundreds of replacement terms, and cleaned the metadata. A backend engineer built the content-checking services on engineering's infrastructure based on my requirements, prototype, and reference documentation. On top of those services, I built:</p>
       <ul>
-        <li>“HubSpot CRM” → “HubSpot customer platform”</li>
-        <li>“HubSpot Sales” → “Sales Hub”</li>
+        <li><strong>Pull request checks</strong> that stop new problems shipping.</li>
+        <li><strong>Weekly codebase scans</strong> that find the issues already live.</li>
+        <li><strong>An AI agent</strong> that reviews a string, a code change or a whole repo, and proposes the fix, ready to raise as a pull request.</li>
+        <li><strong>Claude skills</strong> for terminology, style, grammar, and accessibility, available in Claude Code, Sidekick (HubSpot’s internal AI coding assistant), and Claude Desktop, so designers, PMs, and engineers can check their own work. I set the template and evaluation process for all the content design skills that followed.</li>
       </ul>
-      <figure class="tq tq--aside">
-        <blockquote><p>“Your terminology tool has shown us an entirely new way to have impact at scale… you always show up with so much HEART.”</p></blockquote>
-        <figcaption>
-          <strong>My manager at HubSpot</strong>
-          <span class="tq-ctx">January 2026</span>
-        </figcaption>
-      </figure>
+      <p>The checker services are deterministic, so the same string gets the same result every time, with no room for guesswork. This was important for making sure that engineers can trust and explain any changes, and for making sure I could reliably measure progress as we rolled the checks out.</p>
     </div>
     <figure class="visual">
       <img src="images/Terminology02.webp" width="1590" height="1226" loading="lazy" alt="Screenshot of a GitHub pull request comment, showing the tool detecting a banned term and suggesting a replacement." />
     </figure>
-  </section>
-
-  <section class="section" id="strategy" aria-labelledby="h-strategy">
-    <h2 class="section-title" id="h-strategy">Strategy: making good content unavoidable</h2>
+    <h3 class="sub-title" id="skill-tester">When the tool I needed wasn't built, I built it</h3>
     <div class="prose">
-      <p>My approach set the template for the content design team strategy: good content should be an unavoidable part of how HubSpot designs and builds, not something people have to remember. That meant building content design infrastructure we could build on top of, rather than a series of one-off tools.</p>
-      <p>In practice, this meant:</p>
-      <ul>
-        <li>Creating definitive sources of information that people and AI could reference, like a database of approved and banned terms.</li>
-        <li>Working with engineering to build back-end services that reference these sources.</li>
-        <li>Building agents and skills on top of central information sources and back-end services, so that when we made changes, they showed up everywhere.</li>
-        <li>Opening our infrastructure to everyone at HubSpot, so teams could build their own checks on top of terminology.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="the-ai-agent" aria-labelledby="h-agent">
-    <h2 class="section-title" id="h-agent">The AI agent: from finding issues to proposing fixes</h2>
-    <div class="prose">
-      <p>I built an agent that uses those internal services to review a text string, a code change or a whole repository for terminology issues and propose the fix, ready to raise as a pull request.</p>
-    </div>
-    <figure class="visual">
-      <img src="images/Terminology03.webp" width="1720" height="1185" loading="lazy" alt="The AI agent reviewing a code change and proposing a replacement term, with the reason." />
-    </figure>
-  </section>
-
-  <section class="section" id="ai-design-tools" aria-labelledby="h-tools">
-    <h2 class="section-title" id="h-tools">Building a suite of AI design tools</h2>
-    <div class="prose">
-      <p>The UX team at HubSpot was encouraging designers to switch to Claude Design and Claude Code to get their work done. I identified Claude skills as a great way to scale our content design guidance and make sure that any new content generated by these AI tools would meet high content design standards.</p>
-      <p>I built Claude skills covering terminology and accessibility, and set the template for more skills covering grammar and voice and tone. The skills were built into HubSpot’s internal AI tooling, so they were available to all 2,000 people in product. Designers, PMs and engineers could check their own work before it reached review.</p>
-      <p>I also built a skill testing tool for the Content Design team. It evaluated skills using sample content, then recorded its decision-making process so that a person could review and decide whether the skill acted correctly. Based on this, our team could evaluate the success and “false alarm” rate of any new skills compared to existing ones, and generate feedback for AI tools to improve the skill design. Each test prompt ran twice, once with the skill loaded and once without, and both outputs were checked against the rules. In one run, a prompt to write a notification that single sign-on was now active broke one of the rules without the skill and came out clean with it. My testing tool was adopted by the rest of the content design team.</p>
+      <p>As I was building and testing new Claude skills, I realised that I needed a way to check that my skills hit high, reliable standards. So I built a skill testing tool. It runs each prompt with and without the skill and records its reasoning, so a person can review whether the skill acted correctly. The rest of the team adopted this process as they built and tested more skills later on.</p>
       <p><a class="demo-link" href="https://content-design-skills-tester.vercel.app/" target="_blank" rel="noopener noreferrer">Try a demo of the skill testing tool<span class="sr-only"> (opens in a new tab)</span></a></p>
       <figure class="tq tq--aside">
         <blockquote><p>“You vibe-coded AI tools that opened integration opportunities with Developer and Platform teams, going well beyond expectations. You’re not just using AI tools, you’re creating them for integration with engineering.”</p></blockquote>
@@ -349,32 +349,22 @@
     </div>
   </section>
 
-  <section class="section" id="contract" aria-labelledby="h-contract">
-    <h2 class="section-title" id="h-contract">Ending a $1M contract and owning the term database</h2>
-    <div class="prose">
-      <p>The checker's results, and the working relationship I had built with engineering, opened up a new opportunity to stop paying a third party to host our terminology tool and to build our own tool in-house.</p>
-      <p>I led the evaluation and requirements process that ended a 3-year, $1M contract with that third party. I also oversaw the build of the new tool.</p>
-      <p>This unlocked:</p>
-      <ul>
-        <li><strong>A new term database on internal systems.</strong> Built to replace the third-party tool.</li>
-        <li><strong>More content design infrastructure</strong> that other teams could build on top of, making good content part of our default processes.</li>
-        <li><strong>More control.</strong> That control meant we could automate more fixes directly in code.</li>
-      </ul>
-    </div>
-  </section>
-
   <section class="section" id="how-i-got-there" aria-labelledby="h-how">
     <h2 class="section-title" id="h-how">How I got there</h2>
     <div class="prose">
-      <p>Four steps took the idea from interviews to engineering buy-in.</p>
+      <p>This was a side project for the majority of the time I worked on it at HubSpot. I kept coming back to the problem over months whenever I found the time alongside my main priorities. Here’s everything I did before I made the case for it to be my main project:</p>
+      <ol>
+        <li id="discovery"><strong>Discovery.</strong> I interviewed 8 people across 6 product lines to understand the scale of the problem. Teams told me they wanted to check their terms, but it only worked when a content designer was in the room.</li>
+        <li id="workshop-toolkit"><strong>Workshop.</strong> I designed a self-serve 60-minute session anyone could run. Three pilot teams identified 27 terms. Design leadership backed a full workshop rollout, but asked me to measure progress.</li>
+        <li id="prototype"><strong>Prototype.</strong> I built a script to export strings from hundreds of repositories, then built a checker with Lovable and Claude Code. It grouped findings to fix, use with caution, manually review, and found potential new terms to document.</li>
+        <li id="manual-pilot"><strong>Manual pilot.</strong> I used my prototype to generate specific reports for product owners, with an app to help them speed up checks. Teams fixed 500+ issues in two weeks, with no content designer involved.</li>
+      </ol>
     </div>
-    <h3 class="sub-title" id="discovery">Discovery: teams wanted to help but lacked tooling</h3>
+    <figure class="visual">
+      <img src="images/Terminology01.webp" width="1720" height="1493" loading="lazy" alt="Screenshot of the Terminology checker tool, showing issues found, a filter to navigate issues by product area, and a table showing terms flagged by the tool, with recommendations to fix them." />
+    </figure>
     <div class="prose">
-      <p>I interviewed 8 people across 6 product lines. I learned that teams wanted to document and check their terminology, but the process was heavy and only worked when a content designer happened to be in the right conversation. That doesn't work across 200+ teams.</p>
-    </div>
-    <h3 class="sub-title" id="workshop-toolkit">Workshop toolkit: a 60-minute session anyone can run</h3>
-    <div class="prose">
-      <p>I designed a self-serve workshop that any PM, designer or engineer could run without a content designer. Across pilots with three teams, one 60-minute session identified 27 terms. I presented the results to design leadership and secured director-level support for a 2025 rollout.</p>
+      <p>The pilot proved that specific evidence sent to the right owner gets fixes made. It also showed the limit. Most issues I shared with teams still didn’t get fixed, and every report needed my time to generate and share. The first full scan had found 10,000+ issues, so paying that down needed checks inside engineering's own tools, and the pilot's results gave me the evidence to win buy-in for the full build.</p>
       <figure class="tq tq--aside">
         <blockquote><p>“You’ve come up with a really solid solution to a problem that we NEED to solve and that we can’t solve in central CD with the small team we have.”</p></blockquote>
         <figcaption>
@@ -383,13 +373,26 @@
         </figcaption>
       </figure>
     </div>
-    <h3 class="sub-title" id="prototype">Prototype: showing it worked before asking for engineering time</h3>
+  </section>
+
+  <section class="section" id="decisions" aria-labelledby="h-decisions">
+    <h2 class="section-title" id="h-decisions">Decisions I made</h2>
     <div class="prose">
-      <p>Following the workshop rollout, I decided to explore how I might build a more automated way to surface and fix inconsistencies. I built a script to export content strings from hundreds of code repositories, then used Lovable and Claude Code to build an app that checked those strings against our terminology database. It loaded product text through an internal API, compared it with the approved terms, and grouped findings by severity: fix, caution, review and document.</p>
+      <ol>
+        <li><strong>A working prototype instead of a proposal.</strong> I built the checker myself and used real results to make the case.</li>
+        <li><strong>Checks in code review instead of a manual tool.</strong> The manual pilot worked, but most issues stayed open, and every scan depended on me. With checks built into code review, issues are caught before customers see them, and the fix happens where engineers already work.</li>
+        <li><strong>Deterministic checks instead of AI judgement.</strong> The AI agent proposes fixes, but what counts as a problem comes from solid rules. Consistent results that engineers can audit were worth the extra effort compared to a pure AI check.</li>
+      </ol>
     </div>
-    <h3 class="sub-title" id="manual-pilot">Manual pilot: teams acted when the report was specific</h3>
+    <figure class="visual">
+      <img src="images/Terminology03.webp" width="1720" height="1185" loading="lazy" alt="The AI agent auditing a repository on request: it lists the banned terms it found, most frequent first, with the approved replacement for each." />
+    </figure>
+  </section>
+
+  <section class="section" id="contract" aria-labelledby="h-contract">
+    <h2 class="section-title" id="h-contract">Ending a $1M contract and owning the term database</h2>
     <div class="prose">
-      <p>I used the prototype to scan live product text and sent 22 reports to product owners across a sample of teams. In response, they fixed 500+ issues. It showed that teams act when the evidence is clear and sent to the person who owns the area. It also showed the limit: every scan needed me to run it by hand, so I made the case for building the checker into engineering's own tools, creating pull requests to fix the code directly from the report.</p>
+      <p>The checker's results, and my working relationship with engineering, opened up a chance to build an in-house replacement for the third-party tool we were paying to host our terminology database. I led the evaluation and requirements process that ended a 3-year, $1M contract, a saving of about $330K a year. I also oversaw the build of the new tool: a term database, with an improved editing interface and revision history, which records why a term was added or changed. This was new functionality that directly addressed the feedback I got from designers in my early discovery work.</p>
     </div>
   </section>
 
@@ -397,10 +400,11 @@
     <h2 class="section-title" id="h-learned">What I learned</h2>
     <div class="prose">
       <ul>
-        <li><strong>Make good design choices unavoidable.</strong> Guidance that people have to remember gets skipped. Checks built into the tools they already use don’t.</li>
-        <li><strong>Stop new problems and clear the backlog at the same time.</strong> I built checks on pull requests to stop bad terms getting in, and an agent to work through problems already in the product.</li>
-        <li><strong>Prove it with a prototype before asking for engineering time.</strong> A working tool with real results was a much easier case than a proposal.</li>
+        <li><strong>Make good design choices unavoidable.</strong> Guidance people must remember gets skipped. Checks in the tools they already use don't.</li>
+        <li><strong>Stop new problems and clear the backlog at the same time.</strong> Pull request checks for the first, the agent and scans for the second.</li>
+        <li><strong>Tool quality depends on data quality.</strong> Cleaning the term data made every tool on top of it more useful.</li>
       </ul>
+      <p><strong>What I'd do differently.</strong> I'd focus on tooling and infrastructure from the outset. My early work focused on finding lightweight manual ways to reduce terminology debt. As AI capabilities improved, it became easier to build tools and reduce reliance on manual workshops and incremental updates.</p>
     </div>
   </section>
 
@@ -408,8 +412,8 @@
     <h2 class="section-title" id="h-related">Related work</h2>
     <div class="prose">
       <ul>
-        <li><a href="ai-agents-concepts-names-and-structure.html"><strong>Designing HubSpot's first AI agent builder in words people trust</strong></a>: the naming conventions and terms that the checker enforces in AI products.</li>
-        <li><a href="design-systems.html"><strong>Writing design system guidance for designers, engineers and AI agents</strong></a>: component guidelines written to be read by engineers and AI agents.</li>
+        <li><a href="ai-agents-concepts-names-and-structure.html"><strong>Designing HubSpot's first AI agent builder in words people trust</strong></a>: the same problem showed up in an AI product, where “knowledge”, “context” and “memory” meant one thing in three places.</li>
+        <li><a href="design-systems.html"><strong>Writing design system guidance for designers, engineers and AI agents</strong></a>: component guidance written for people and AI agents.</li>
       </ul>
     </div>
   </section>
@@ -420,6 +424,35 @@
   <p class="footer-note">Kieran Forde · Staff Content Designer · <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
 </footer>
 
+<script>
+  // Complaints chart: show a tooltip on hover or focus.
+  (function () {
+    const plot = document.querySelector('.chart-plot');
+    if (!plot) return;
+    const tip = plot.querySelector('.chart-tip');
+    const show = (b) => {
+      tip.textContent = '';
+      const v = document.createElement('strong'); v.textContent = 'About ' + b.dataset.v + ' per 1,000';
+      const q = document.createElement('span'); q.textContent = b.dataset.q + (b.dataset.note ? ' · ' + b.dataset.note : '');
+      tip.append(v, q);
+      const pr = plot.getBoundingClientRect(), br = b.querySelector('.col').getBoundingClientRect();
+      let x = br.left + br.width / 2 - pr.left;
+      tip.classList.add('on');
+      const half = tip.offsetWidth / 2;
+      x = Math.max(half - 28, Math.min(pr.width - half + 8, x));
+      tip.style.left = x + 'px';
+      tip.style.top = (br.top - pr.top - 8) + 'px';
+    };
+    const hide = () => tip.classList.remove('on');
+    plot.querySelectorAll('.chart-bars button').forEach((b) => {
+      b.addEventListener('mouseenter', () => show(b));
+      b.addEventListener('focus', () => show(b));
+      b.addEventListener('mouseleave', hide);
+      b.addEventListener('blur', hide);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  })();
+</script>
 <script src="toc.js" defer></script>
 <script src="feedback.js" defer></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
