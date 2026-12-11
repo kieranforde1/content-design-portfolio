@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kieran Forde | Direction A: The proof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #F6F2EA; --ink: #1B2733; --soft: #56616B; --rule: #DCD4C6; --pen: #A0451F;
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6;
+         font-feature-settings: "onum" 1; }
+  a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: var(--rule); }
+  a:hover { text-decoration-color: var(--pen); }
+  :focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+
+  /* A page with a real margin for notes */
+  .sheet { max-width: 1040px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 64px minmax(0, 620px) 1fr; column-gap: 40px; }
+  .full { grid-column: 1 / -1; }
+  .text { grid-column: 2; }
+  .margin { grid-column: 3; }
+
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: 36px 0 0; font-size: 15px; color: var(--soft); }
+  header .name { font-family: var(--serif); font-size: 19px; color: var(--ink); text-decoration: none; }
+  header nav { display: flex; gap: 24px; }
+  header nav a { text-decoration: none; }
+
+  .opening { padding: 120px 0 88px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6.4vw, 68px); line-height: 1.08; letter-spacing: -0.015em; }
+  h1 del { color: var(--soft); text-decoration-color: var(--pen); text-decoration-thickness: 3px; }
+  h1 .insert { position: relative; font-style: italic; }
+  h1 .caret { position: absolute; left: -0.42em; bottom: 0.02em; width: 0.5em; height: 0.36em; color: var(--pen); }
+  .lead { font-family: var(--serif); font-size: 23px; line-height: 1.5; margin-top: 36px; }
+  .note { font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.45; color: var(--pen); }
+  .opening .note { align-self: end; padding-bottom: 6px; border-left: 1px solid var(--pen); padding-left: 14px; }
+
+  .section-mark { font-family: var(--serif); font-size: 15px; color: var(--soft); padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 8px; display: flex; gap: 12px; }
+  .section-mark span:first-child { color: var(--pen); }
+
+  .entry { display: contents; }
+  .num { grid-column: 1; font-family: var(--serif); font-size: 15px; color: var(--soft); padding-top: 38px; text-align: right; }
+  .body { grid-column: 2; padding: 34px 0; border-bottom: 1px solid var(--rule); }
+  .aside { grid-column: 3; padding: 38px 0; border-bottom: 1px solid var(--rule); }
+  .where { font-size: 14px; color: var(--soft); margin-bottom: 4px; }
+  h3 { font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.22; margin-bottom: 10px; }
+  h3 a { text-decoration: none; background-image: linear-gradient(var(--pen), var(--pen)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .25s; }
+  h3 a:hover { background-size: 100% 1px; }
+  .body p { color: #2D3944; }
+  .figure { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--ink); margin-bottom: 6px; display: block; }
+  .figure del { font-size: 20px; color: var(--soft); text-decoration-color: var(--pen); text-decoration-thickness: 1.5px; margin-right: 6px; }
+  .figure ins { text-decoration: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+  footer { padding: 96px 0 72px; }
+  .closing { font-family: var(--serif); font-size: 30px; line-height: 1.3; }
+  .closing a { text-decoration-color: var(--pen); }
+  .colophon { margin-top: 18px; font-size: 14px; color: var(--soft); max-width: 36em; }
+
+  @media (max-width: 860px) {
+    .sheet { grid-template-columns: 1fr; padding: 0 22px; }
+    .text, .margin, .num, .body, .aside { grid-column: 1; }
+    .opening { padding: 64px 0 56px; }
+    .opening .note { margin-top: 24px; }
+    .num { padding-top: 28px; text-align: left; }
+    .body { padding: 4px 0 8px; border-bottom: 0; }
+    .aside { padding: 0 0 28px; }
+    .lead { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="full">
+    <a class="name" href="index.html">Kieran Forde</a>
+    <nav aria-label="Main"><a href="about.html">About</a><a href="cv/kieran-forde-cv.pdf">CV</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <section class="full sheet opening" style="padding-left:0;padding-right:0">
+    <div class="text">
+      <h1>Good content should be <del>optional</del> <span class="insert"><svg class="caret" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 13 L10 2 L19 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>unavoidable.</span></h1>
+      <p class="lead">I'm Kieran, a staff content designer at HubSpot. I build the systems and AI tools that keep product language consistent across 200+ teams.</p>
+    </div>
+    <p class="margin note">Before HubSpot: head of content design and publishing at the Office for National Statistics.</p>
+  </section>
+
+  <div class="text section-mark" id="work"><span>¶</span><span>Selected work, newest first</span></div>
+
+  <div class="entry">
+    <span class="num">1</span>
+    <div class="body">
+      <p class="where">HubSpot · Terminology and AI tooling</p>
+      <h3><a href="terminology-governance-and-ai-tooling.html">I made good terminology unavoidable.</a></h3>
+      <p>I built a terminology checker into HubSpot's production systems with engineering, then an AI agent on top of it.</p>
+    </div>
+    <div class="aside"><span class="figure">10,000+</span><p class="note">incorrect terms found in the first full scan</p></div>
+  </div>
+
+  <div class="entry">
+    <span class="num">2</span>
+    <div class="body">
+      <p class="where">HubSpot · AI agents</p>
+      <h3><a href="ai-agents-concepts-names-and-structure.html">I gave HubSpot's AI agent builder its language.</a></h3>
+      <p>I defined the new concepts, drafted HubSpot's first AI content guidelines and fixed the navigation.</p>
+    </div>
+    <div class="aside"><span class="figure"><span class="sr">Up from </span><del>25%</del><ins>85%</ins></span><p class="note">of people found the AI tools</p></div>
+  </div>
+
+  <div class="entry">
+    <span class="num">3</span>
+    <div class="body">
+      <p class="where">HubSpot · Design systems</p>
+      <h3><a href="design-systems.html">Design system guidance written for people and AI agents.</a></h3>
+      <p>I led content design for the component documentation in HubSpot's new design system, and built a Claude skill to draft it.</p>
+    </div>
+    <div class="aside"><span class="figure">60+</span><p class="note">pages, by a team of three, in under 2 months</p></div>
+  </div>
+
+  <div class="entry">
+    <span class="num">4</span>
+    <div class="body">
+      <p class="where">HubSpot · Sign-up</p>
+      <h3><a href="growth-sign-up-flow.html">I redesigned sign-up to feel more like a conversation.</a></h3>
+      <p>Fewer people finished signing up. More of the people who did went on to use the product.</p>
+    </div>
+    <div class="aside"><span class="figure">+25%</span><p class="note">activation, even though completions fell 9%</p></div>
+  </div>
+
+  <div class="entry">
+    <span class="num">5</span>
+    <div class="body">
+      <p class="where">HubSpot · Onboarding and help</p>
+      <h3><a href="growth-onboarding-and-self-serve-help.html">I got new users to value faster.</a></h3>
+      <p>Guided tours and empty states built around “aha” moments, and a redesigned help tool.</p>
+    </div>
+    <div class="aside"><span class="figure"><span class="sr">Up from </span><del>28.9%</del><ins>51.8%</ins></span><p class="note">of people found their own answer</p></div>
+  </div>
+
+  <div class="entry">
+    <span class="num">6</span>
+    <div class="body">
+      <p class="where">Office for National Statistics · Team leadership</p>
+      <h3><a href="ons-content-team-leadership.html">I led a 30-person team publishing the UK's official statistics.</a></h3>
+      <p>Releases stayed on time through the move to home working in 2020, and every statistical team wrote to my style guide.</p>
+    </div>
+    <div class="aside"><span class="figure">+40%</span><p class="note">on-time publishing, with 80% more content</p></div>
+  </div>
+
+  <div class="entry">
+    <span class="num">7</span>
+    <div class="body">
+      <p class="where">Office for National Statistics · Statistical bulletins</p>
+      <h3><a href="ons-statistical-bulletins.html">I redesigned statistical bulletins around what people needed from them.</a></h3>
+      <p>A structure and style based on user research, adopted by more than 100 statistical teams.</p>
+    </div>
+    <div class="aside"><span class="figure">+33%</span><p class="note">page views within 6 months</p></div>
+  </div>
+
+  <div class="entry">
+    <span class="num">8</span>
+    <div class="body">
+      <p class="where">Edo · Trim</p>
+      <h3><a href="trim.html">I took a content analytics product from concept to market.</a></h3>
+      <p>As Product Director, I made the case for Trim, led the research and took it to market.</p>
+    </div>
+    <div class="aside"><span class="figure">100+</span><p class="note">subscribers, including the New Zealand Government</p></div>
+  </div>
+
+  <footer class="text" id="contact">
+    <p class="closing">Hiring a content designer? <a href="mailto:kieranforde1@gmail.com">Email me</a>.</p>
+    <p class="colophon">Set in Newsreader and Atkinson Hyperlegible. Written in Notion and built by hand, with help from Claude Code. <a href="https://www.linkedin.com/in/kieranforde/">LinkedIn</a></p>
+  </footer>
+</div>
+</body>
+</html>

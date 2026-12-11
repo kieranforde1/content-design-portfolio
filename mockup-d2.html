@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kieran Forde | Direction D, round 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root { --paper: #FBFAF8; --ink: #1D1F21; --soft: #74777B; --faint: #E9E6E1; --flag: #C2410C; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--flag); outline-offset: 3px; border-radius: 2px; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: minmax(0, 560px) 1fr; column-gap: 72px; }
+
+  header { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 40px 0 0; font-size: 15px; }
+  header .who { font-weight: 500; }
+  header nav { display: flex; gap: 22px; color: var(--soft); }
+  header nav a:hover { color: var(--ink); }
+
+  .intro { grid-column: 1; padding: 128px 0 80px; font-size: 19px; }
+  .intro p + p { margin-top: 14px; }
+  .headline { font-size: clamp(34px, 4.6vw, 48px); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 24px; }
+  .me { position: relative; cursor: help; border-bottom: 1.5px dotted var(--soft); }
+  .tip.tip-photo { width: max-content; display: flex; align-items: center; gap: 14px; padding: 10px 16px 10px 10px; white-space: nowrap; }
+  .tip-photo img { width: 64px; height: 64px; border-radius: 6px; object-fit: cover; display: block; }
+  .me:hover .tip, .me:focus .tip { opacity: 1; transform: none; }
+  .career { grid-column: 1; margin-bottom: 88px; }
+  .career dl div { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--faint); }
+  .career dt { font-weight: 500; }
+  .career dd { color: var(--soft); }
+  .intro .muted { color: var(--soft); }
+  .intro a.u { border-bottom: 1px solid var(--faint); }
+  .intro a.u:hover { border-bottom-color: var(--ink); }
+
+  /* The squiggle: a real terminology flag */
+  .flagged { position: relative; cursor: help; text-decoration: underline wavy var(--flag); text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
+  .tip { position: absolute; left: 0; top: calc(100% + 10px); width: 290px; padding: 12px 14px; background: #fff; border: 1px solid var(--faint); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.07); font-size: 14px; line-height: 1.45; color: var(--ink); opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .16s ease, transform .16s ease; z-index: 5; font-weight: 400; }
+  .tip b { font-weight: 500; }
+  .tip .why { color: var(--soft); display: block; margin-top: 6px; font-size: 13px; }
+  .tip .use { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 4px; background: #F3F1EC; }
+  .flagged:hover .tip, .flagged:focus .tip, .flagged:focus-within .tip { opacity: 1; transform: none; }
+
+  .work { grid-column: 1; }
+  .label { font-weight: 400; color: var(--soft); font-size: 15px; padding-bottom: 12px; border-bottom: 1px solid var(--faint); }
+  .rows { list-style: none; }
+  .rows a { display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--faint); transition: padding .2s ease; }
+  .rows .n { color: var(--soft); font-variant-numeric: tabular-nums; font-size: 14px; }
+  .rows .t { font-size: 16px; }
+  .rows .o { color: var(--soft); font-size: 14px; }
+  .rows a:hover .t, .rows a:focus-visible .t { text-decoration: underline; text-decoration-color: var(--soft); text-underline-offset: 4px; }
+
+  /* Preview of the real work, beside the list */
+  .preview { grid-column: 2; grid-row: 4; position: sticky; top: 40px; align-self: start; margin-top: 44px; min-height: 360px; }
+  .shot { position: absolute; inset: 0 auto auto 0; width: 100%; opacity: 0; transform: translateY(6px) scale(.99); transition: opacity .25s ease, transform .25s ease; }
+  .shot.on { opacity: 1; transform: none; }
+  .shot img { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--faint); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 12px 40px rgba(0,0,0,.06); }
+  .shot iframe, .shot .card { display: block; width: 100%; height: 420px; border-radius: 10px; border: 1px solid var(--faint); background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.06); pointer-events: none; }
+  .shot .card { height: auto; padding: 28px; font-size: 17px; line-height: 2; }
+  .shot .card span { display: inline-block; min-width: 56px; font-weight: 500; }
+  .shot p { margin-top: 12px; font-size: 14px; color: var(--soft); max-width: 40ch; }
+
+  .currently { grid-column: 1; margin-top: 88px; }
+  .currently dl { display: grid; grid-template-columns: 120px 1fr; row-gap: 8px; padding-top: 14px; font-size: 15px; }
+  .currently dt { color: var(--soft); }
+
+  footer { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 24px; margin-top: 104px; padding: 22px 0 48px; border-top: 1px solid var(--faint); font-size: 15px; color: var(--soft); }
+  footer .links { display: flex; gap: 22px; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .page { grid-template-columns: 1fr; padding: 0 22px; }
+    .preview { display: none; }
+    .intro { padding: 72px 0 56px; font-size: 17px; }
+    .tip { width: 250px; }
+    .career dl div { grid-template-columns: 1fr; gap: 2px; }
+    footer { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="who">Kieran Forde</span>
+    <nav aria-label="Main"><a href="about.html">About</a><a href="cv/kieran-forde-cv.pdf">CV</a><a href="mailto:kieranforde1@gmail.com">Email</a></nav>
+  </header>
+
+  <section class="intro">
+    <h1 class="headline">Good content should be unavoidable.</h1>
+    <p>I'm <span class="me" tabindex="0">Kieran<span class="tip tip-photo" role="tooltip"><img src="images/portrait.jpg" alt="Portrait of Kieran Forde" width="120" height="120" /><span>Hello, that's me.</span></span></span>, a content designer who builds. I design the words people read in products, and the tools that stop 200+ teams writing
+      <span class="flagged" tabindex="0">HubSpot CRM<span class="tip" role="tooltip"><b>Outdated term.</b> <span class="use">Use “HubSpot customer platform”</span><span class="why">Flagged by the terminology checker I built. It found 10,000+ of these.</span></span></span> in the first place.</p>
+  </section>
+
+  <section class="career" aria-labelledby="career-label">
+    <h2 class="label" id="career-label">Over 10 years in content design</h2>
+    <dl>
+      <div><dt>Led a publishing team</dt><dd>At the Office for National Statistics, I led a 30-person content design and publishing team.</dd></div>
+      <div><dt>Got new users to value</dt><dd>On HubSpot's Growth team, I redesigned sign-up and designed the onboarding and help journeys that helped new users reach value faster.</dd></div>
+      <div><dt>Built the infrastructure</dt><dd>At HubSpot, in the design systems team, I build the tools and checks that make good content part of how product teams work.</dd></div>
+    </dl>
+  </section>
+
+  <section class="work" aria-labelledby="work-label">
+    <h2 class="label" id="work-label">Selected work</h2>
+    <ol class="rows">
+      <li><a href="terminology-governance-and-ai-tooling.html" data-shot="0"><span class="n">01</span><span class="t">Terminology checker</span><span class="o">HubSpot</span></a></li>
+      <li><a href="ai-agents-concepts-names-and-structure.html" data-shot="1"><span class="n">02</span><span class="t">AI agent builder</span><span class="o">HubSpot</span></a></li>
+      <li><a href="design-systems.html" data-shot="2"><span class="n">03</span><span class="t">Design system guidance</span><span class="o">HubSpot</span></a></li>
+      <li><a href="growth-sign-up-flow.html" data-shot="3"><span class="n">04</span><span class="t">Sign-up</span><span class="o">HubSpot</span></a></li>
+      <li><a href="growth-onboarding-and-self-serve-help.html" data-shot="4"><span class="n">05</span><span class="t">Onboarding and help</span><span class="o">HubSpot</span></a></li>
+      <li><a href="ons-content-team-leadership.html" data-shot="5"><span class="n">06</span><span class="t">Leading a publishing team</span><span class="o">ONS</span></a></li>
+      <li><a href="ons-statistical-bulletins.html" data-shot="6"><span class="n">07</span><span class="t">Statistical bulletins</span><span class="o">ONS</span></a></li>
+      <li><a href="trim.html" data-shot="7"><span class="n">08</span><span class="t">Trim</span><span class="o">Edo</span></a></li>
+    </ol>
+  </section>
+
+  <aside class="preview" aria-hidden="true">
+    <figure class="shot on"><img src="images/Terminology01.webp" alt="" /><p>A checker that finds outdated and inconsistent terms in product code, then proposes the fix.</p></figure>
+    <figure class="shot"><img src="images/ai10-builder-what-launched.webp" alt="" /><p>The words people see when they build and run an AI agent.</p></figure>
+    <figure class="shot"><iframe src="images/DesignSystems01.html" tabindex="-1" title=""></iframe><p>Component guidance written for designers, engineers and AI agents.</p></figure>
+    <figure class="shot"><img src="images/growth13-account-after.webp" alt="" /><p>Sign-up redesigned to feel more like a conversation.</p></figure>
+    <figure class="shot"><iframe src="images/OnboardingHelp02.html" tabindex="-1" title=""></iframe><p>Tours, empty states and help built around the first “aha” moment.</p></figure>
+    <figure class="shot"><div class="card"><span>30</span> people on the team<br><span>100+</span> statistical teams writing to one style guide<br><span>+40%</span> on-time publishing, with 80% more content</div><p>A 30-person team publishing the UK's official statistics.</p></figure>
+    <figure class="shot"><iframe src="images/ons02-bulletin-structure.html" tabindex="-1" title=""></iframe><p>Bulletins rebuilt around what people needed from them.</p></figure>
+    <figure class="shot"><img src="images/trim02-first-sketch.webp" alt="" /><p>The first sketch of Trim, a content audit product I took to market.</p></figure>
+  </aside>
+
+  <footer>
+    <span>Hiring a content designer? <a href="mailto:kieranforde1@gmail.com" style="color:var(--ink);border-bottom:1px solid var(--soft)">Email me</a>.</span>
+    <span class="links"><a href="https://www.linkedin.com/in/kieranforde/">LinkedIn</a><a href="cv/kieran-forde-cv.pdf">CV</a><a href="about.html">About</a></span>
+  </footer>
+</div>
+<script>
+  const shots = document.querySelectorAll('.shot');
+  document.querySelectorAll('.rows a').forEach(a => {
+    const show = () => shots.forEach((s, i) => s.classList.toggle('on', i == a.dataset.shot));
+    a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
+  });
+</script>
+</body>
+</html>

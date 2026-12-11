@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="ESVoZ79oAqyWWT7RggFlZIz8PI7J6FbwzhRGlyz5TvM" />
+  <title>Kieran Forde | Staff Content Designer: content systems and AI workflows</title>
+  <meta name="description" content="Kieran Forde is a staff content designer with over 10 years' experience, building the content systems and AI workflows that keep product language consistent across 200+ product teams." />
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kieran Forde" />
+  <meta property="og:title" content="Kieran Forde | Staff Content Designer: content systems and AI workflows" />
+  <meta property="og:description" content="Kieran Forde is a staff content designer with over 10 years' experience, building the content systems and AI workflows that keep product language consistent across 200+ product teams." />
+  <meta property="og:url" content="https://kieran-forde.vercel.app/" />
+  <meta property="og:image" content="https://kieran-forde.vercel.app/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait of Kieran Forde: a smiling man with a short beard, wearing a navy t-shirt, against an orange background." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --col-accent: #B07846;
+      --col-accent-light: #D4A56A;
+      --col-primary: #1C2B3A;
+      --col-cream: #F7F4EF;
+      --col-neutral: #141414;
+      --col-muted: #4F6272;
+      --col-brown: #8A5A2B;
+      --col-tan: #EBD6B8;
+      --col-rule: #E1D9CB;
+      --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+      --font-serif: 'Cutive', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); font-weight: 400; background: var(--col-cream); color: var(--col-primary); min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: inherit; }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+
+    nav { position: sticky; top: 0; z-index: 100; background: var(--col-primary); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { font-family: var(--font-serif); font-size: 20px; font-weight: 400; color: #fff; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-link { font-size: 15px; color: #fff; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+    .nav-link:hover { border-bottom-color: var(--col-accent-light); }
+
+    .hero { background: var(--col-primary); padding: 64px 0 80px; }
+    .hero-text { max-width: 760px; }
+    .hero-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(40px, 5.4vw, 64px); line-height: 1.15; color: #fff; margin-bottom: 28px; }
+    .hl { background: var(--col-tan); color: var(--col-primary); padding: 0 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .hero-body { font-family: var(--font-serif); font-size: 20px; line-height: 1.55; color: #fff; max-width: 540px; }
+
+    .arc { padding: 24px 0 8px; }
+    .arc-label { font-size: 14px; font-weight: 400; color: var(--col-muted); margin-bottom: 14px; }
+    .arc-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .arc-step { border-top: 1.5px solid var(--col-primary); padding-top: 14px; }
+    .arc-title { font-family: var(--font-serif); font-weight: 400; font-size: 22px; line-height: 1.25; color: var(--col-primary); margin-bottom: 8px; }
+    .arc-step p { font-size: 15px; line-height: 1.6; color: var(--col-neutral); }
+
+    main { flex: 1; padding: 56px 0 72px; scroll-margin-top: 80px; }
+    .section-label { font-family: var(--font-serif); font-weight: 400; font-size: 36px; line-height: 1.2; color: var(--col-primary); margin-bottom: 28px; }
+    .cards { display: block; }
+
+    .card-meta { font-size: 14px; line-height: 1.4; color: var(--col-muted); margin-bottom: 12px; }
+    .thesis { font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.25; color: var(--col-primary); margin-bottom: 16px; }
+    p.body { font-size: 18px; line-height: 1.6; color: var(--col-neutral); max-width: 62ch; margin-bottom: 16px; }
+    .project-cta { display: inline-block; font-size: 18px; line-height: 1.4; font-weight: 500; color: var(--col-brown); text-decoration: none; }
+    .project-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .project-cta:focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; border-radius: 2px; }
+
+    /* Terminology: navy block */
+    .card-dark { background: var(--col-primary); border-radius: 2px; padding: 48px; margin-bottom: 40px; }
+    .card-dark .card-meta { color: #C5D2DA; }
+    .card-dark .thesis { font-size: 40px; color: var(--col-cream); }
+    .card-dark .hl { background: var(--col-accent-light); color: var(--col-primary); }
+    .card-dark p.body { color: var(--col-cream); }
+    .card-dark .project-cta { color: var(--col-accent-light); }
+    .card-dark .project-cta:focus-visible { outline-color: var(--col-accent-light); }
+
+    /* Other cards: one row layout */
+    .card-row { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start; border-top: 1px solid var(--col-primary); padding: 32px 0; }
+    .card-row .card-text { flex: 1.5 1 440px; }
+    .card-row .card-stat { flex: 1 1 280px; }
+    .stat { display: inline-block; font-family: var(--font-serif); font-size: 80px; line-height: 1; background: var(--col-tan); color: var(--col-primary); padding: 2px 14px; }
+    .stat-caption { font-size: 16px; line-height: 1.5; color: var(--col-neutral); margin-top: 12px; max-width: 360px; }
+    .redline { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .redline .was { font-family: var(--font-serif); font-size: 56px; line-height: 1; color: #6B6460; text-decoration: line-through; text-decoration-color: var(--col-brown); text-decoration-thickness: 2px; }
+    .redline .arrow { font-size: 32px; color: var(--col-brown); }
+    .stat-stack { display: grid; gap: 16px; }
+    .stat-line { display: flex; align-items: center; gap: 16px; }
+    .stat-line .stat { font-size: 44px; padding: 2px 10px; flex: none; }
+    .stat-line .stat-caption { margin-top: 0; }
+
+    footer { padding: 0 0 40px; }
+    footer .wrap { border-top: 1px solid var(--col-rule); padding-top: 24px; }
+    .footer-note { font-size: 13px; color: var(--col-muted); }
+    .footer-note a { color: var(--col-muted); }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 0 20px; }
+      .hero { padding: 40px 0 56px; }
+      .hero-body { font-size: 18px; }
+      .arc-steps { grid-template-columns: 1fr; gap: 24px; }
+      .card-dark { padding: 32px 24px; }
+      .card-dark .thesis { font-size: 32px; }
+      .stat { font-size: 56px; }
+      .stat-line .stat { font-size: 40px; }
+      .redline .was { font-size: 44px; }
+      .section-label { font-size: 30px; }
+      .nav-links { gap: 14px; }
+      .nav-link { font-size: 14px; white-space: nowrap; }
+    }
+    @media (max-width: 480px) {
+      .nav-links a[href="#selected-work"] { display: none; }
+    }
+    :focus-visible { outline: 2px solid var(--col-accent); outline-offset: 3px; }
+    nav :focus-visible, .hero :focus-visible { outline-color: var(--col-accent-light); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; top: -100%; left: 16px; background: var(--col-primary); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; text-decoration: none; z-index: 200; }
+    .skip-link:focus { top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  .thesis-link { text-decoration: underline; text-decoration-color: var(--col-rule); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.thesis-link:hover { text-decoration-color: var(--col-brown); }
+.card-dark .thesis-link { text-decoration-color: rgba(255,255,255,.3); }
+.contact-line { font-family: var(--font-serif); font-size: 28px; line-height: 1.3; color: var(--col-primary); margin-bottom: 20px; }
+.contact-line a { color: var(--col-brown); text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="nav-logo">Kieran Forde</a>
+    <div class="nav-links">
+      <a href="#selected-work" class="nav-link">Selected work</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="cv/kieran-forde-cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <h1 class="hero-title">Good content should be <span class="hl">unavoidable</span>.</h1>
+      <p class="hero-body">I'm Kieran, a staff content designer at HubSpot. I build the systems and AI tools that keep product language consistent across 200+ teams.</p>
+    </div>
+  </div>
+</header>
+
+<section class="arc" aria-labelledby="arc-label">
+  <div class="wrap">
+    <h2 class="arc-label" id="arc-label">Over 10 years in content design</h2>
+    <ol class="arc-steps">
+      <li class="arc-step">
+        <h3 class="arc-title">Led a publishing team</h3>
+        <p>At the Office for National Statistics, I led a 30-person content design and publishing team.</p>
+      </li>
+      <li class="arc-step">
+        <h3 class="arc-title">Got new users to value</h3>
+        <p>On HubSpot's Growth team, I redesigned sign-up and designed the onboarding and help journeys that helped new users reach value faster.</p>
+      </li>
+      <li class="arc-step">
+        <h3 class="arc-title">Building the infrastructure</h3>
+        <p>At HubSpot, in the design systems team, I build the tools and checks that make good content part of how product teams work.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<main id="main-content" tabindex="-1">
+  <div class="wrap">
+    <h2 class="section-label" id="selected-work">Selected work</h2>
+
+    <div class="cards">
+      <article class="card-dark">
+        <p class="card-meta">HubSpot · Terminology and AI tooling</p>
+        <h3 class="thesis"><a href="terminology-governance-and-ai-tooling.html" class="thesis-link">I made good terminology <span class="hl">unavoidable</span>.</a></h3>
+        <p class="body">A database of approved terms that very few people working on the product referenced. I built a terminology checker into HubSpot's production systems with engineering, then an AI agent on top of it.</p>
+      </article>
+
+      <article class="card-row">
+        <div class="card-text">
+          <p class="card-meta">HubSpot · AI agents</p>
+          <h3 class="thesis"><a href="ai-agents-concepts-names-and-structure.html" class="thesis-link">I gave HubSpot's AI agent builder its language.</a></h3>
+          <p class="body">A flagship launch with new concepts to name. I defined new terms and concepts, drafted HubSpot's first AI content guidelines and improved navigation.</p>
+        </div>
+        <div class="card-stat">
+          <div class="redline"><span class="was">25%</span><span class="arrow" aria-hidden="true">→</span><span class="stat">85%</span></div>
+          <p class="stat-caption">of people found the AI tools after I changed the navigation</p>
+        </div>
+      </article>
+
+      <article class="card-row">
+        <div class="card-text">
+          <p class="card-meta">HubSpot · Design systems</p>
+          <h3 class="thesis"><a href="design-systems.html" class="thesis-link">Design system guidance written for people and AI agents.</a></h3>
+          <p class="body">I led content design for the component documentation in HubSpot's new design system, and built a Claude skill to draft it for designers, engineers and AI agents.</p>
+        </div>
+        <div class="card-stat">
+          <span class="stat">60+</span>
+          <p class="stat-caption">component guidance pages, written by a team of three in under 2 months</p>
+        </div>
+      </article>
+
+      <article class="card-row">
+        <div class="card-text">
+          <p class="card-meta">HubSpot · Sign-up</p>
+          <h3 class="thesis"><a href="growth-sign-up-flow.html" class="thesis-link">I redesigned sign-up to feel more like a conversation.</a></h3>
+          <p class="body">I redesigned HubSpot's sign-up around what motivated people to get started. Completions fell 9%, but activation rose 25%.</p>
+        </div>
+        <div class="card-stat">
+          <span class="stat">+25%</span>
+          <p class="stat-caption">activation</p>
+        </div>
+      </article>
+
+      <article class="card-row">
+        <div class="card-text">
+          <p class="card-meta">HubSpot · Onboarding and help</p>
+          <h3 class="thesis"><a href="growth-onboarding-and-self-serve-help.html" class="thesis-link">I got new users to value faster.</a></h3>
+          <p class="body">70% of people who signed up did not go on to activate. I designed guided tours and empty states around “aha moments”.</p>
+        </div>
+        <div class="card-stat">
+          <div class="stat-stack"><div class="stat-line"><span class="stat">+14%</span><span class="stat-caption">more people using a feature for the first time</span></div><div><div class="stat-line" style="gap:12px"><span style="font-family:var(--font-serif);font-size:32px;color:#6B6460;text-decoration:line-through;text-decoration-color:var(--col-brown);text-decoration-thickness:2px">28.9%</span><span aria-hidden="true" style="color:var(--col-brown);font-size:24px">→</span><span class="stat">51.8%</span></div><p class="stat-caption">of people helped themselves after the help tool redesign</p></div></div>
+        </div>
+      </article>
+
+      <article class="card-row">
+        <div class="card-text">
+          <p class="card-meta">ONS · Team leadership</p>
+          <h3 class="thesis"><a href="ons-content-team-leadership.html" class="thesis-link">I led a 30-person team publishing the UK's official statistics.</a></h3>
+          <p class="body">Releases stayed on time through the move to home working in 2020, and every statistical team wrote to my style guide.</p>
+        </div>
+        <div class="card-stat">
+          <div class="stat-stack">
+            <div class="stat-line"><span class="stat">+40%</span><span class="stat-caption">on-time publishing</span></div>
+            <div class="stat-line"><span class="stat">+80%</span><span class="stat-caption">more statistical content in 2020 than 2019</span></div>
+            <div class="stat-line"><span class="stat">100+</span><span class="stat-caption">statistical teams adopted the house style guide</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card-row">
+        <div class="card-text">
+          <p class="card-meta">ONS · Statistical bulletins</p>
+          <h3 class="thesis"><a href="ons-statistical-bulletins.html" class="thesis-link">I redesigned statistical bulletins around what people needed from them.</a></h3>
+          <p class="body">I built a consistent structure and style based on user research, then influenced more than 100 statistical teams to write to it.</p>
+        </div>
+        <div class="card-stat">
+          <span class="stat">+33%</span>
+          <p class="stat-caption">more page views within 6 months</p>
+        </div>
+      </article>
+
+      <article class="card-row">
+        <div class="card-text">
+          <p class="card-meta">Edo · Trim</p>
+          <h3 class="thesis"><a href="trim.html" class="thesis-link">I took a content analytics product from concept to market.</a></h3>
+          <p class="body">Every content audit lived in a spreadsheet that went out of date almost as soon as it was finished. As Product Director, I made the case for Trim, led the research and took it to market.</p>
+        </div>
+        <div class="card-stat">
+          <span class="stat">100+</span>
+          <p class="stat-caption">subscribers, including the New Zealand Government, English Heritage and British Heart Foundation</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="contact-line">Hiring a content designer? Email <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a></p>
+      <p class="footer-note">Kieran Forde · Staff Content Designer · Contact: <a href="mailto:kieranforde1@gmail.com">kieranforde1@gmail.com</a> · <a href="https://www.linkedin.com/in/kieranforde/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script src="scroll-depth.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

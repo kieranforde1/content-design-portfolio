@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kieran Forde | Content designer (refined mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #FAF8F4;
+    --ink: #1C2B3A;
+    --muted: #5E6A75;
+    --rule: #E4DED3;
+    --pen: #8A5A2B;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+  .page { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  a:hover { text-decoration-color: var(--pen); }
+  :focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: 40px 0 0; font-size: 15px; }
+  .name { font-family: var(--serif); font-size: 19px; text-decoration: none; }
+  header nav { display: flex; gap: 24px; color: var(--muted); }
+  header nav a { text-decoration: none; }
+  header nav a:hover { color: var(--ink); }
+
+  .intro { padding: 112px 0 72px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 6vw, 52px); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 28px; }
+  h1 em { font-style: italic; }
+  .lead { font-family: var(--serif); font-size: 22px; line-height: 1.5; max-width: 34em; }
+  .previously { margin-top: 24px; color: var(--muted); font-size: 15px; }
+
+  h2 { font-size: 15px; font-weight: 500; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+  .work { list-style: none; }
+  .work li { padding: 32px 0; border-bottom: 1px solid var(--rule); }
+  .where { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .work h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.25; margin-bottom: 8px; }
+  .work h3 a { text-decoration: none; }
+  .work h3 a:hover { text-decoration: underline; text-decoration-color: var(--pen); }
+  .work p { color: #2E3B47; max-width: 36em; }
+  .result { margin-top: 10px; font-size: 15px; color: var(--muted); }
+  .result strong { color: var(--ink); font-weight: 500; }
+  del { color: var(--muted); text-decoration-color: var(--pen); text-decoration-thickness: 1.5px; }
+  ins { text-decoration: none; color: var(--ink); font-weight: 500; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+  footer { padding: 88px 0 64px; }
+  .contact { font-family: var(--serif); font-size: 26px; line-height: 1.35; margin-bottom: 12px; }
+  .contact a { text-decoration-color: var(--pen); }
+  .small { font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    header nav { gap: 16px; }
+    .intro { padding: 64px 0 48px; }
+    .lead { font-size: 20px; }
+    .work h3 { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="name" href="index.html">Kieran Forde</a>
+    <nav aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="cv/kieran-forde-cv.pdf">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <h1>Good content should be <em>unavoidable</em>.</h1>
+    <p class="lead">I'm Kieran, a staff content designer at HubSpot. I build the systems and AI tools that keep product language consistent across 200+ teams.</p>
+    <p class="previously">Before that, I led a 30-person content team at the Office for National Statistics, and took a content analytics product to market.</p>
+  </section>
+
+  <main>
+    <h2 id="work">Selected work</h2>
+    <ol class="work">
+      <li>
+        <p class="where">HubSpot · Terminology and AI tooling</p>
+        <h3><a href="terminology-governance-and-ai-tooling.html">I made good terminology unavoidable.</a></h3>
+        <p>I built a terminology checker into HubSpot's production systems with engineering, then an AI agent on top of it.</p>
+        <p class="result"><strong>10,000+</strong> incorrect terms found in the first full scan</p>
+      </li>
+      <li>
+        <p class="where">HubSpot · AI agents</p>
+        <h3><a href="ai-agents-concepts-names-and-structure.html">I gave HubSpot's AI agent builder its language.</a></h3>
+        <p>I defined the new concepts, drafted HubSpot's first AI content guidelines and fixed the navigation.</p>
+        <p class="result"><span class="sr">Up from </span><del>25%</del> <ins>85%</ins> of people found the AI tools</p>
+      </li>
+      <li>
+        <p class="where">HubSpot · Design systems</p>
+        <h3><a href="design-systems.html">Design system guidance written for people and AI agents.</a></h3>
+        <p>I led content design for the component documentation in HubSpot's new design system, and built a Claude skill to draft it.</p>
+        <p class="result"><strong>60+</strong> pages, written by a team of three in under 2 months</p>
+      </li>
+      <li>
+        <p class="where">HubSpot · Sign-up</p>
+        <h3><a href="growth-sign-up-flow.html">I redesigned sign-up to feel more like a conversation.</a></h3>
+        <p>Completions fell 9%, but the people who signed up were more likely to stay.</p>
+        <p class="result"><strong>+25%</strong> activation</p>
+      </li>
+      <li>
+        <p class="where">HubSpot · Onboarding and help</p>
+        <h3><a href="growth-onboarding-and-self-serve-help.html">I got new users to value faster.</a></h3>
+        <p>Guided tours and empty states built around “aha” moments, and a redesigned help tool.</p>
+        <p class="result"><span class="sr">Up from </span><del>28.9%</del> <ins>51.8%</ins> self-service · <strong>+14%</strong> first-time feature use</p>
+      </li>
+      <li>
+        <p class="where">Office for National Statistics · Team leadership</p>
+        <h3><a href="ons-content-team-leadership.html">I led a 30-person team publishing the UK's official statistics.</a></h3>
+        <p>Releases stayed on time through the move to home working in 2020, and every statistical team wrote to my style guide.</p>
+        <p class="result"><strong>+40%</strong> on-time publishing, with 80% more content</p>
+      </li>
+      <li>
+        <p class="where">Office for National Statistics · Statistical bulletins</p>
+        <h3><a href="ons-statistical-bulletins.html">I redesigned statistical bulletins around what people needed from them.</a></h3>
+        <p>A consistent structure and style based on user research, adopted by more than 100 statistical teams.</p>
+        <p class="result"><strong>+33%</strong> page views within 6 months</p>
+      </li>
+      <li>
+        <p class="where">Edo · Trim</p>
+        <h3><a href="trim.html">I took a content analytics product from concept to market.</a></h3>
+        <p>As Product Director, I made the case for Trim, led the research and took it to market.</p>
+        <p class="result"><strong>100+</strong> subscribers, including the New Zealand Government</p>
+      </li>
+    </ol>
+  </main>
+
+  <footer id="contact">
+    <p class="contact">Hiring a content designer? <a href="mailto:kieranforde1@gmail.com">Email me</a>.</p>
+    <p class="small"><a href="https://www.linkedin.com/in/kieranforde/">LinkedIn</a> · <a href="cv/kieran-forde-cv.pdf">CV (PDF)</a></p>
+  </footer>
+</div>
+</body>
+</html>

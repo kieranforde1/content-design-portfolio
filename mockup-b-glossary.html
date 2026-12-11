@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kieran Forde | Direction B: The glossary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #FBFAF7; --ink: #15202B; --soft: #5B6670; --rule: #E2DED6; --mark: #2F5D50;
+    --serif: 'Source Serif 4', Georgia, serif; --sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 18px; line-height: 1.6; font-feature-settings: "onum" 1, "kern" 1; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--mark); }
+  :focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
+  .page { max-width: 1060px; margin: 0 auto; padding: 0 40px; }
+
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: 36px 0; border-bottom: 1px solid var(--ink); font-family: var(--sans); font-size: 15px; }
+  header .run { color: var(--soft); }
+  header nav { display: flex; gap: 24px; }
+  header nav a { text-decoration: none; }
+
+  /* The headword entry */
+  .head { padding: 104px 0 80px; max-width: 760px; }
+  .hw { font-size: clamp(44px, 7vw, 76px); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+  .pron { font-size: 22px; color: var(--soft); margin-top: 14px; }
+  .pron i { color: var(--mark); margin-left: 8px; }
+  .def { margin-top: 32px; font-size: 24px; line-height: 1.5; }
+  .def ol { list-style: none; counter-reset: s; }
+  .def li { counter-increment: s; padding-left: 1.6em; position: relative; margin-bottom: 14px; }
+  .def li::before { content: counter(s); position: absolute; left: 0; font-weight: 600; font-size: 0.8em; top: 0.18em; color: var(--mark); }
+  .usage { font-style: italic; color: var(--soft); }
+  .see { margin-top: 22px; font-size: 17px; color: var(--soft); }
+  .see a { font-variant-caps: all-small-caps; letter-spacing: 0.04em; font-size: 1.05em; color: var(--ink); }
+
+  .letter { display: flex; align-items: baseline; gap: 20px; border-top: 1px solid var(--ink); padding-top: 12px; margin-bottom: 8px; font-family: var(--sans); font-size: 15px; color: var(--soft); }
+
+  /* Entries in two columns, like a dictionary page */
+  .entries { columns: 2; column-gap: 64px; column-rule: 1px solid var(--rule); padding: 24px 0 40px; }
+  .e { break-inside: avoid; padding: 0 0 36px; }
+  .e h3 { display: inline; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  .e h3 a { text-decoration: none; }
+  .e h3 a:hover { text-decoration: underline; }
+  .pos { font-style: italic; color: var(--mark); margin-left: 6px; }
+  .e .d { margin-top: 6px; }
+  .e .ex { margin-top: 8px; font-style: italic; color: var(--soft); font-size: 17px; }
+  .e .ex b { font-style: normal; font-weight: 600; color: var(--ink); }
+  .e .src { margin-top: 8px; font-family: var(--sans); font-size: 14px; color: var(--soft); }
+  .e .src a { color: var(--ink); }
+  del { text-decoration-color: var(--mark); color: var(--soft); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+  footer { border-top: 1px solid var(--ink); padding: 40px 0 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .contact { font-size: 28px; line-height: 1.3; }
+  .fine { font-family: var(--sans); font-size: 14px; color: var(--soft); align-self: end; }
+
+  @media (max-width: 760px) {
+    .page { padding: 0 22px; }
+    .entries { columns: 1; }
+    .head { padding: 56px 0 48px; }
+    .def { font-size: 20px; }
+    footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="run">Kieran Forde · a working glossary</span>
+    <nav aria-label="Main"><a href="about.html">About</a><a href="cv/kieran-forde-cv.pdf">CV</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <section class="head">
+    <h1 class="hw">Kieran Forde</h1>
+    <p class="pron">/ˈkɪə.rən fɔːd/ <i>noun</i></p>
+    <div class="def">
+      <ol>
+        <li>A staff content designer at HubSpot who builds the systems and AI tools that keep product language consistent across 200+ teams.</li>
+        <li>Formerly, the head of content design and publishing at the Office for National Statistics.</li>
+      </ol>
+      <p class="usage">“Good content should be unavoidable.”</p>
+    </div>
+    <p class="see">See also: <a href="#work">selected work</a>, <a href="about.html">about</a>, <a href="#contact">contact</a></p>
+  </section>
+
+  <div class="letter" id="work"><span>Selected work</span><span>8 entries, newest first</span></div>
+
+  <div class="entries">
+    <article class="e">
+      <h3><a href="terminology-governance-and-ai-tooling.html">unavoidable</a></h3><span class="pos">adjective</span>
+      <p class="d">Of good content: built into how product teams work, so nobody has to remember it.</p>
+      <p class="ex">I built a terminology checker into HubSpot's production systems, then an AI agent on top of it. The first scan found <b>10,000+</b> incorrect terms.</p>
+      <p class="src">HubSpot · <a href="terminology-governance-and-ai-tooling.html">Terminology and AI tooling</a></p>
+    </article>
+    <article class="e">
+      <h3><a href="ai-agents-concepts-names-and-structure.html">agent builder</a></h3><span class="pos">noun</span>
+      <p class="d">A new product that needed words before people could understand it.</p>
+      <p class="ex">I defined its concepts, drafted HubSpot's first AI content guidelines and fixed the navigation. <span class="sr">Up from 25%, </span><del aria-hidden="true">25%</del> <b>85%</b> of people found the AI tools.</p>
+      <p class="src">HubSpot · <a href="ai-agents-concepts-names-and-structure.html">AI agents</a></p>
+    </article>
+    <article class="e">
+      <h3><a href="design-systems.html">guidance</a></h3><span class="pos">noun</span>
+      <p class="d">Documentation that designers, engineers and AI agents can all follow.</p>
+      <p class="ex">I led content design for the components in HubSpot's new design system, and built a Claude skill to draft it. <b>60+</b> pages in under 2 months.</p>
+      <p class="src">HubSpot · <a href="design-systems.html">Design systems</a></p>
+    </article>
+    <article class="e">
+      <h3><a href="growth-sign-up-flow.html">sign-up</a></h3><span class="pos">noun</span>
+      <p class="d">At its best, a conversation rather than a form.</p>
+      <p class="ex">I redesigned sign-up to feel more like a conversation. Completions fell 9%, and activation rose <b>25%</b>.</p>
+      <p class="src">HubSpot · <a href="growth-sign-up-flow.html">Sign-up</a></p>
+    </article>
+    <article class="e">
+      <h3><a href="growth-onboarding-and-self-serve-help.html">aha moment</a></h3><span class="pos">noun</span>
+      <p class="d">The point where a new user first sees why the product is worth it.</p>
+      <p class="ex">I designed tours, empty states and help around it. <span class="sr">Up from 28.9%, </span><del aria-hidden="true">28.9%</del> <b>51.8%</b> of people found their own answer.</p>
+      <p class="src">HubSpot · <a href="growth-onboarding-and-self-serve-help.html">Onboarding and help</a></p>
+    </article>
+    <article class="e">
+      <h3><a href="ons-content-team-leadership.html">house style</a></h3><span class="pos">noun</span>
+      <p class="d">The rules that 100+ statistical teams wrote to.</p>
+      <p class="ex">I led a 30-person team publishing the UK's official statistics. On-time publishing rose <b>40%</b>, with 80% more content.</p>
+      <p class="src">Office for National Statistics · <a href="ons-content-team-leadership.html">Team leadership</a></p>
+    </article>
+    <article class="e">
+      <h3><a href="ons-statistical-bulletins.html">bulletin</a></h3><span class="pos">noun</span>
+      <p class="d">The most visited product on the ONS website, rebuilt around what people needed from it.</p>
+      <p class="ex">A structure and style based on user research. Page views rose <b>33%</b> within 6 months.</p>
+      <p class="src">Office for National Statistics · <a href="ons-statistical-bulletins.html">Statistical bulletins</a></p>
+    </article>
+    <article class="e">
+      <h3><a href="trim.html">content audit</a></h3><span class="pos">noun</span>
+      <p class="d">A spreadsheet that goes out of date as soon as it's finished. Compare <i>Trim</i>.</p>
+      <p class="ex">As Product Director, I took Trim from concept to market: <b>100+</b> subscribers, including the New Zealand Government.</p>
+      <p class="src">Edo · <a href="trim.html">Trim</a></p>
+    </article>
+  </div>
+
+  <footer id="contact">
+    <p class="contact">Hiring a content designer? <a href="mailto:kieranforde1@gmail.com">Email me</a>.</p>
+    <p class="fine">Set in Source Serif and Atkinson Hyperlegible. Written in Notion and built by hand, with help from Claude Code. <a href="https://www.linkedin.com/in/kieranforde/">LinkedIn</a></p>
+  </footer>
+</div>
+</body>
+</html>
